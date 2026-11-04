@@ -688,6 +688,67 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
 .show-ready { display: grid; gap: 8px; border-top: 5px solid var(--soc); }
 .portfolio { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; } .portfolio li { display: flex; gap: 12px; } .portfolio p { margin: 2px 0; }
 .qnotes li { margin: 4px 0; } .show-fb textarea { font-family: inherit; }
+
+/* Word of the Day */
+.wod-card { border-left: 4px solid var(--ela); }
+.wod-card.done { border-left-color: var(--good); }
+.wod-streak { font-weight: 700; font-size: .9rem; }
+.wod-sent { font-size: 1.1rem; margin: 6px 0 10px; }
+.wod-card .actions { align-items: center; flex-wrap: wrap; }
+.wod-in { max-width: 220px; font-size: 1.1rem; }
+.wod-word { font: 700 1.8rem/1.2 var(--f-display); letter-spacing: .04em; color: var(--ela); margin: 2px 0; }
+.wod-card .good { color: var(--good); font-weight: 700; }
+/* Elective chooser */
+.el-more { display: inline-block; }
+.el-more summary { cursor: pointer; font-size: .8rem; color: var(--ink-2); padding: 4px 6px; }
+.el-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+/* Typing */
+.typ-goal { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.typ-posture summary { cursor: pointer; font-weight: 700; }
+.typ-stage { display: grid; gap: 12px; }
+.typ-top { display: flex; justify-content: space-between; align-items: center; }
+.typ-clock { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.typ-box { position: relative; border: 2px solid var(--rule); border-radius: 12px; padding: 16px; background: var(--sheet); cursor: text; }
+.typ-box:focus-within { border-color: var(--ai); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ai) 25%, transparent); }
+.typ-text { font: 500 1.45rem/1.9 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.typ-text .tc { color: var(--ink-3); border-radius: 3px; }
+.typ-text .tc.ok { color: var(--good); }
+.typ-text .tc.bad { color: var(--bad); background: var(--bad-bg); text-decoration: underline; }
+.typ-text .tc.bad.sp { background: var(--bad); }
+.typ-text .tc.cur { background: color-mix(in srgb, var(--ai) 30%, transparent); color: var(--ink); box-shadow: inset 0 -3px 0 var(--ai); }
+.typ-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; cursor: text; font-size: 16px; }
+.typ-hint { color: var(--ink-2); min-height: 1.3em; margin: 6px 2px 0; }
+.kb { display: grid; gap: 5px; justify-content: center; user-select: none; }
+.kb-row { display: flex; gap: 5px; justify-content: center; }
+.kb-row.r1 { padding-left: 18px; } .kb-row.r2 { padding-left: 30px; } .kb-row.r3 { padding-left: 0; }
+.kb-key { min-width: 34px; height: 34px; display: grid; place-items: center; border-radius: 7px; font: 700 .85rem/1 var(--f-body); color: #17241E; border: 1px solid rgba(0,0,0,.12); position: relative; }
+.kb-key.wide { min-width: 62px; } .kb-key.space { min-width: 240px; }
+.kb-key.bump::after { content: ''; position: absolute; bottom: 5px; width: 10px; height: 2px; background: #17241E; border-radius: 2px; }
+.kb-key.next { outline: 3px solid var(--ink); outline-offset: 1px; transform: translateY(-2px); box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.f0 { background: #F6C6C1; } .f1 { background: #F8DDAA; } .f2 { background: #F4F0A8; } .f3 { background: #C9EBC0; }
+.f4 { background: #BFE3F0; } .f5 { background: #C9D3F7; } .f6 { background: #E1CCF3; } .f7 { background: #F5C7E2; } .f8 { background: #DADFDB; }
+.kb-legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
+.kb-lg { padding: 2px 8px; border-radius: 99px; color: #17241E; font-size: .72rem; }
+@media (max-width: 560px) { .kb-key { min-width: 24px; height: 28px; font-size: .7rem; } .kb-row { gap: 3px; } .kb-key.wide { min-width: 40px; } .kb-key.space { min-width: 150px; } .kb-row.r1 { padding-left: 10px; } .kb-row.r2 { padding-left: 16px; } .typ-text { font-size: 1.15rem; } }
+.typ-result.pass { border-left: 4px solid var(--good); } .typ-result.retry { border-left: 4px solid var(--warn); }
+.typ-nums { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 8px; }
+.typ-nums div { display: grid; } .typ-nums b { font-size: 2.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; } .typ-nums span { color: var(--ink-2); font-size: .85rem; }
+/* Theme weeks */
+.tw-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 12px 0 16px; }
+.tw-tab { text-align: left; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 10px; padding: 8px 10px; cursor: pointer; display: grid; gap: 2px; font: inherit; }
+.tw-tab b { font-size: .85rem; } .tw-tab span { font-size: .75rem; color: var(--ink-2); line-height: 1.25; }
+.tw-tab.on { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink) inset; }
+.tw-tab.done b { color: var(--good); }
+@media (max-width: 640px) { .tw-tabs { grid-template-columns: repeat(5, minmax(56px, 1fr)); overflow-x: auto; } .tw-tab span { display: none; } }
+.tw-step { margin-bottom: 14px; }
+.tw-read { font-size: 1.12rem; line-height: 1.7; max-width: 68ch; }
+.tw-deep { border-left: 3px solid var(--rule); padding-left: 12px; margin: 10px 0; }
+.tw-q { border: 0; padding: 0; margin: 0 0 14px; }
+.tw-q legend { font-weight: 700; margin-bottom: 6px; }
+label.tw-opt { display: flex; gap: 8px; align-items: center; font-weight: 400; color: var(--ink); font-size: 1rem; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 8px; margin: 0 0 6px; cursor: pointer; }
+label.tw-opt.right { border-color: var(--good); background: var(--good-bg); }
+label.tw-opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.tw-finish { margin: 6px 0 24px; }
 </style>
 </head>
 <body>
@@ -2771,6 +2832,111 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
   };
 })();
 
+/* Lantern Homeschool — spelling lists 7–12 for every grade (continues content-spell.js).
+   Same format: [word, sentence]. The sentence is read aloud and shown with the word blanked out. */
+(function () {
+  const S = window.LH_SPELL; if (!S) return;
+  const L = (id, t, tip, w) => ({ id, t, tip, w });
+  const add = (g, lists) => { S[g] = (S[g] || []).concat(lists); };
+
+  add(1, [
+    L('1g', 'Words that end in ck', 'After a short vowel, the /k/ sound at the end is usually spelled ck: back, duck.', [['back', 'Put it back on the shelf.'], ['duck', 'The duck swims in the pond.'], ['kick', 'Kick the ball to me.'], ['sock', 'I lost one sock.'], ['neck', 'The giraffe has a long neck.'], ['pack', 'Pack your bag for school.'], ['lock', 'Lock the door at night.'], ['rock', 'I found a smooth rock.'], ['sick', 'Stay home when you are sick.'], ['truck', 'The truck is big and red.']]),
+    L('1h', 'Blends with l', 'In a blend, you hear both sounds: b-l in black, f-l in flag.', [['black', 'My cat is black.'], ['clap', 'Clap your hands.'], ['flag', 'The flag waves in the wind.'], ['plan', 'We made a plan for the day.'], ['slip', 'Don\'t slip on the wet floor.'], ['block', 'Stack one block on top.'], ['clock', 'Look at the clock.'], ['flip', 'Flip the pancake.'], ['plug', 'Plug in the lamp.'], ['sled', 'We rode the sled down the hill.']]),
+    L('1i', 'Blends with s', 'Say each sound in the blend: s-t in stop, s-w in swim.', [['stop', 'Stop at the red light.'], ['step', 'Take one step forward.'], ['spin', 'Watch the top spin.'], ['spot', 'The dog has a black spot.'], ['snap', 'Snap your fingers.'], ['snack', 'I want a snack.'], ['swim', 'I can swim in the sea.'], ['swing', 'Push me on the swing.'], ['stick', 'The dog found a stick.'], ['spell', 'Can you spell your name?']]),
+    L('1j', 'Ending blends: nd, st, mp', 'Listen for two sounds at the end: ha-n-d, be-s-t, ju-m-p.', [['hand', 'Raise your hand.'], ['sand', 'We played in the sand.'], ['pond', 'Frogs live in the pond.'], ['best', 'You are my best friend.'], ['nest', 'The bird sits in its nest.'], ['fast', 'The horse runs fast.'], ['jump', 'Jump over the puddle.'], ['camp', 'We will camp by the river.'], ['lamp', 'Turn on the lamp.'], ['list', 'Make a list of toys.']]),
+    L('1k', 'Sight words 3', 'Sight words don\'t follow the rules, so we learn them by heart. Look, say, cover, write, check!', [['could', 'I could see the stars.'], ['would', 'Would you like a snack?'], ['should', 'You should wear a hat.'], ['there', 'Put the box over there.'], ['want', 'I want to play.'], ['when', 'When is lunch?'], ['where', 'Where is my hat?'], ['your', 'Is this your bag?'], ['who', 'Who is at the door?'], ['many', 'There are many fish in the sea.']]),
+    L('1l', 'Words that end with a vowel sound', 'When a short word ends in one vowel, it often says its name: he, go. Y at the end can say "eye": my, fly.', [['he', 'He likes to draw.'], ['she', 'She can run fast.'], ['we', 'We go to the beach.'], ['me', 'Read to me, please.'], ['be', 'I want to be a pilot.'], ['go', 'Let\'s go outside.'], ['no', 'No, thank you.'], ['so', 'I am so happy.'], ['my', 'This is my dog.'], ['fly', 'Birds can fly.']])
+  ]);
+  add(2, [
+    L('2g', 'Long o: oa and ow', 'Long o is often spelled oa in the middle (boat) and ow at the end (snow).', [['boat', 'We rode in a boat.'], ['coat', 'Wear your coat.'], ['road', 'Look both ways before you cross the road.'], ['soap', 'Wash your hands with soap.'], ['goat', 'The goat ate the grass.'], ['snow', 'The snow is cold and white.'], ['grow', 'Plants grow in the sun.'], ['show', 'Show me your picture.'], ['blow', 'Blow out the candles.'], ['slow', 'The turtle is slow.']]),
+    L('2h', 'Long i: igh and y', 'Long i can be spelled igh (night) or y at the end of a word (sky).', [['light', 'Turn off the light.'], ['night', 'The moon shines at night.'], ['right', 'Turn right at the corner.'], ['high', 'The kite flew high.'], ['bright', 'The sun is bright.'], ['sky', 'The sky is blue.'], ['try', 'Try again!'], ['cry', 'The baby began to cry.'], ['dry', 'Dry your hands.'], ['why', 'Why is the sky blue?']]),
+    L('2i', 'wh, ph, ng and nk', 'Two letters can make one sound: wh in when, ph like f in phone, ng in ring, nk in bank.', [['when', 'When can we go?'], ['whale', 'A whale is a huge animal.'], ['phone', 'Answer the phone.'], ['ring', 'I heard the bell ring.'], ['sing', 'Let\'s sing a song.'], ['long', 'The snake is long.'], ['bank', 'Save your money in a bank.'], ['pink', 'She has a pink bow.'], ['think', 'Think before you answer.'], ['thank', 'Thank you for the gift.']]),
+    L('2j', 'The two sounds of oo', 'oo can sound like the middle of book or the middle of moon.', [['book', 'Read me a book.'], ['look', 'Look at the rainbow.'], ['good', 'That was a good game.'], ['foot', 'I hurt my foot.'], ['wood', 'The table is made of wood.'], ['moon', 'The moon is full tonight.'], ['soon', 'We will eat soon.'], ['food', 'The food smells good.'], ['pool', 'We swam in the pool.'], ['spoon', 'Eat soup with a spoon.']]),
+    L('2k', 'Sight words 4', 'These everyday words have tricky spellings. Practice them until they look right.', [['again', 'Play it again!'], ['any', 'Do you have any crayons?'], ['many', 'How many apples are there?'], ['every', 'I read every night.'], ['does', 'Does your dog bark?'], ['friend', 'My friend lives next door.'], ['school', 'We learn at school.'], ['people', 'Many people came to the party.'], ['very', 'It is very hot today.'], ['pretty', 'That is a pretty flower.']]),
+    L('2l', 'Two-syllable words', 'Break long words into parts: rab-bit, bas-ket. Spell one part at a time.', [['rabbit', 'The rabbit hopped away.'], ['kitten', 'The kitten is soft.'], ['basket', 'Put the fruit in the basket.'], ['napkin', 'Use your napkin.'], ['picnic', 'We had a picnic at the park.'], ['sunset', 'The sunset was orange.'], ['music', 'I like music.'], ['tiger', 'A tiger has stripes.'], ['paper', 'Draw on this paper.'], ['happy', 'I feel happy today.']])
+  ]);
+  add(3, [
+    L('3g', 'Words that end in -le', 'Many words end with a consonant plus le: ta-ble, ap-ple.', [['table', 'Set the table for dinner.'], ['apple', 'I ate a red apple.'], ['little', 'The little bird chirped.'], ['puzzle', 'We finished the puzzle.'], ['candle', 'Light the candle.'], ['bubble', 'Blow a big bubble.'], ['simple', 'The rules are simple.'], ['turtle', 'The turtle hid in its shell.'], ['middle', 'Stand in the middle.'], ['gentle', 'Be gentle with the puppy.']]),
+    L('3h', 'Change y to i', 'When a word ends in a consonant plus y, change the y to i before adding -es, -ed, -er or -est: cry → cries.', [['cries', 'The baby cries at night.'], ['tried', 'I tried my best.'], ['stories', 'Grandpa tells great stories.'], ['copied', 'She copied the word carefully.'], ['happier', 'I feel happier today.'], ['funniest', 'That was the funniest joke.'], ['carried', 'Dad carried the bags.'], ['ponies', 'We rode the ponies.'], ['families', 'Families came to the party.'], ['worried', 'She worried about the test.']]),
+    L('3i', 'Silent letters: kn, wr, mb', 'Some letters are silent: the k in know, the w in write, the b in lamb.', [['know', 'I know the answer.'], ['knee', 'I scraped my knee.'], ['knife', 'Cut the bread with a knife.'], ['knock', 'Knock on the door.'], ['wrist', 'He wears a watch on his wrist.'], ['wrong', 'That answer is wrong.'], ['wrap', 'Wrap the present.'], ['lamb', 'The lamb follows its mother.'], ['climb', 'Climb the ladder carefully.'], ['thumb', 'Give me a thumbs up with your thumb.']]),
+    L('3j', 'ar, or, ore and oar', 'The sound in car is ar. The sound in for can be spelled or, ore or oar.', [['farm', 'Cows live on the farm.'], ['start', 'Start the race!'], ['sharp', 'The pencil is sharp.'], ['storm', 'A storm is coming.'], ['short', 'The movie was short.'], ['horse', 'I rode a horse.'], ['store', 'We went to the store.'], ['more', 'Can I have more rice?'], ['board', 'Write on the board.'], ['roar', 'The lion let out a roar.']]),
+    L('3k', 'Contractions', 'A contraction joins two words. The apostrophe takes the place of missing letters: do not → don\'t.', [['didn\'t', 'I didn\'t see it.'], ['can\'t', 'I can\'t reach the shelf.'], ['won\'t', 'The door won\'t open.'], ['isn\'t', 'It isn\'t raining.'], ['I\'m', 'I\'m ready to go.'], ['you\'re', 'You\'re a good friend.'], ['they\'re', 'They\'re coming to dinner.'], ['we\'ll', 'We\'ll be there soon.'], ['it\'s', 'It\'s my birthday!'], ['let\'s', 'Let\'s play a game.']]),
+    L('3l', 'Comparing with -er and -est', 'Add -er to compare two things and -est to compare three or more. Double a final consonant after a short vowel: hot → hotter.', [['taller', 'My brother is taller than me.'], ['tallest', 'That is the tallest tree.'], ['hotter', 'Today is hotter than yesterday.'], ['hottest', 'July is the hottest month.'], ['nicer', 'This box is nicer.'], ['nicest', 'She is the nicest teacher.'], ['louder', 'Please speak louder.'], ['loudest', 'The drum was the loudest.'], ['bigger', 'An elephant is bigger than a dog.'], ['biggest', 'The whale is the biggest animal.']])
+  ]);
+  add(4, [
+    L('4g', 'Prefixes pre-, mis- and non-', 'pre- means before, mis- means wrongly, non- means not.', [['preview', 'We saw a preview of the movie.'], ['prepay', 'You can prepay for your ticket.'], ['preschool', 'My cousin goes to preschool.'], ['misspell', 'Don\'t misspell your name.'], ['mislead', 'The sign might mislead drivers.'], ['mistake', 'Everyone makes a mistake sometimes.'], ['nonstop', 'The flight was nonstop.'], ['nonsense', 'That story is nonsense!'], ['nonfiction', 'A science book is nonfiction.'], ['misplace', 'I always misplace my keys.']]),
+    L('4h', 'The suffix -ment', 'The suffix -ment turns a verb into a noun: pay → payment.', [['payment', 'The payment is due today.'], ['movement', 'The dancer\'s movement was smooth.'], ['enjoyment', 'Reading brings me enjoyment.'], ['argument', 'They settled the argument.'], ['equipment', 'Put the sports equipment away.'], ['agreement', 'We came to an agreement.'], ['statement', 'Write a clear statement.'], ['treatment', 'The doctor gave him treatment.'], ['excitement', 'The kids shouted with excitement.'], ['measurement', 'Write down each measurement.']]),
+    L('4i', 'ough and augh', 'ough and augh make different sounds, so these words need extra practice: though, thought, enough, caught.', [['though', 'It was cold, though sunny.'], ['ought', 'You ought to rest.'], ['thought', 'I thought about the question.'], ['bought', 'Mom bought new shoes.'], ['brought', 'She brought cookies.'], ['fought', 'The knights fought bravely.'], ['cough', 'Cover your mouth when you cough.'], ['rough', 'The sandpaper feels rough.'], ['taught', 'Mom taught me to swim.'], ['daughter', 'Their daughter is five.']]),
+    L('4j', 'qu and squ', 'In English, q is almost always followed by u: quick, square.', [['quick', 'Take a quick look.'], ['quiet', 'Please be quiet in the library.'], ['quite', 'The test was quite easy.'], ['quiz', 'We have a math quiz.'], ['queen', 'The queen wore a crown.'], ['question', 'Raise your hand to ask a question.'], ['square', 'A square has four equal sides.'], ['squirrel', 'A squirrel ran up the tree.'], ['squeeze', 'Squeeze the lemon.'], ['equal', 'Share the snack in equal parts.']]),
+    L('4k', 'Plurals with -es', 'Add -es to make words ending in s, x, ch or sh plural: box → boxes.', [['boxes', 'Stack the boxes.'], ['wishes', 'Make three wishes.'], ['churches', 'The town has two churches.'], ['glasses', 'Grandpa wears glasses.'], ['foxes', 'Foxes live in dens.'], ['buses', 'The buses are yellow.'], ['dishes', 'I helped wash the dishes.'], ['inches', 'The worm is six inches long.'], ['beaches', 'The island has many beaches.'], ['lunches', 'We packed our lunches.']]),
+    L('4l', 'Math and science words', 'Spell the words you use in math and science class correctly.', [['fraction', 'One half is a fraction.'], ['decimal', 'Write the number as a decimal.'], ['divide', 'Divide the cookies evenly.'], ['multiply', 'Multiply four by six.'], ['measure', 'Measure the table with a ruler.'], ['energy', 'Food gives us energy.'], ['magnet', 'The magnet picked up the nail.'], ['liquid', 'Water is a liquid.'], ['solid', 'Ice is a solid.'], ['weather', 'The weather is sunny.']])
+  ]);
+  add(5, [
+    L('5g', 'Prefixes inter-, over-, under-, sub-', 'inter- means between, over- means above or too much, under- means below, sub- means under.', [['interview', 'The reporter did an interview.'], ['international', 'It was an international meeting.'], ['overcome', 'She worked hard to overcome her fear.'], ['overlap', 'The two circles overlap.'], ['underline', 'Underline the main idea.'], ['underwater', 'Fish breathe underwater.'], ['subway', 'We rode the subway downtown.'], ['submarine', 'The submarine dove deep.'], ['subtract', 'Subtract nine from twenty.'], ['subject', 'Science is my favorite subject.']]),
+    L('5h', '-ture and -sure', '-ture sounds like "cher" (picture); -sure sounds like "zher" (treasure).', [['picture', 'Draw a picture.'], ['nature', 'We took a walk in nature.'], ['future', 'What do you want to be in the future?'], ['adventure', 'Our trip was an adventure.'], ['mixture', 'Stir the mixture well.'], ['creature', 'A strange creature lived in the cave.'], ['treasure', 'The pirates buried their treasure.'], ['measure', 'We measure rain with a gauge.'], ['pleasure', 'It was a pleasure to meet you.'], ['closure', 'The road closure slowed traffic.']]),
+    L('5i', 'Silent letters 2', 'These words have letters you don\'t hear: the s in island, the t in castle, the h in hour.', [['island', 'Hispaniola is an island.'], ['castle', 'The king lived in a castle.'], ['listen', 'Listen to the music.'], ['doubt', 'I doubt it will rain.'], ['debt', 'He paid off his debt.'], ['honest', 'Always be honest.'], ['hour', 'The movie lasts an hour.'], ['ghost', 'She dressed up as a ghost.'], ['rhyme', 'Cat and hat rhyme.'], ['answer', 'Write your answer here.']]),
+    L('5j', 'U.S. history words', 'Words from the story of the United States.', [['colony', 'Virginia was an English colony.'], ['settler', 'The settler built a cabin.'], ['government', 'The government makes laws.'], ['citizen', 'A citizen can vote.'], ['constitution', 'The Constitution set up the government.'], ['independence', 'The colonies declared independence.'], ['revolution', 'The American Revolution began in 1775.'], ['territory', 'The territory later became a state.'], ['frontier', 'Pioneers moved to the frontier.'], ['democracy', 'In a democracy, people vote.']]),
+    L('5k', 'Tricky words 5', 'These words are often misspelled. Look for the tricky part in each one.', [['believe', 'I believe in you.'], ['beginning', 'Start at the beginning.'], ['carry', 'Help me carry the bags.'], ['guess', 'Guess what I found!'], ['minute', 'Wait one minute.'], ['tomorrow', 'See you tomorrow.'], ['clothes', 'Fold your clothes.'], ['vegetable', 'A carrot is a vegetable.'], ['restaurant', 'We ate at a restaurant.'], ['straight', 'Draw a straight line.']]),
+    L('5l', 'Adverbs with -ly', 'Add -ly to make an adverb. If the word ends in y, change it to i: happy → happily.', [['carefully', 'Carry the eggs carefully.'], ['quickly', 'She finished quickly.'], ['finally', 'We finally arrived.'], ['usually', 'I usually walk to the park.'], ['especially', 'I love fruit, especially mangoes.'], ['actually', 'It was actually easy.'], ['suddenly', 'Suddenly, the lights went out.'], ['gently', 'Pet the kitten gently.'], ['happily', 'The dog wagged its tail happily.'], ['easily', 'He won the race easily.']])
+  ]);
+  add(6, [
+    L('6g', 'Greek roots: graph, phon, photo, tele', 'graph = write, phon = sound, photo = light, tele = far.', [['autograph', 'The player signed my autograph book.'], ['paragraph', 'Indent each paragraph.'], ['biography', 'I read a biography of Roberto Clemente.'], ['telephone', 'Answer the telephone politely.'], ['symphony', 'The orchestra played a symphony.'], ['photograph', 'Take a photograph of the sunset.'], ['telescope', 'We looked at Saturn through a telescope.'], ['television', 'Turn off the television.'], ['microphone', 'Speak into the microphone.'], ['photosynthesis', 'Plants make food by photosynthesis.']]),
+    L('6h', 'Latin roots: port, rupt, struct, dict', 'port = carry, rupt = break, struct = build, dict = say.', [['transport', 'Trucks transport goods.'], ['import', 'Countries import oil.'], ['export', 'The island exports bananas.'], ['erupt', 'The volcano may erupt.'], ['interrupt', 'Please don\'t interrupt.'], ['construct', 'They will construct a bridge.'], ['structure', 'The structure is made of steel.'], ['instruct', 'The coach will instruct the team.'], ['predict', 'Predict what happens next.'], ['dictionary', 'Look up the word in a dictionary.']]),
+    L('6i', 'Suffixes -ive, -ent and -ant', 'These suffixes make adjectives and nouns. Learn which words use -ent and which use -ant.', [['active', 'Stay active every day.'], ['creative', 'She has a creative idea.'], ['expensive', 'That bike is expensive.'], ['attractive', 'The poster is attractive.'], ['excellent', 'You did excellent work.'], ['important', 'Sleep is important.'], ['assistant', 'The doctor\'s assistant called us.'], ['pleasant', 'We had a pleasant walk.'], ['confident', 'Be confident in your answer.'], ['elegant', 'The dress is elegant.']]),
+    L('6j', 'Ancient history words', 'Words from ancient civilizations.', [['civilization', 'Egypt was an ancient civilization.'], ['pharaoh', 'The pharaoh ruled Egypt.'], ['pyramid', 'The pyramid is made of stone.'], ['empire', 'Rome built a huge empire.'], ['emperor', 'The emperor led the army.'], ['archaeologist', 'The archaeologist dug up pottery.'], ['artifact', 'The museum displayed an ancient artifact.'], ['dynasty', 'The Han dynasty ruled China.'], ['chariot', 'The chariot raced around the track.'], ['senate', 'The Roman senate made laws.']]),
+    L('6k', 'The f sound: ph and gh', 'The /f/ sound can be spelled ph (dolphin) or gh (laugh).', [['alphabet', 'Say the alphabet.'], ['elephant', 'The elephant has a long trunk.'], ['dolphin', 'A dolphin jumped out of the water.'], ['trophy', 'Our team won a trophy.'], ['phrase', 'Repeat the phrase in Spanish.'], ['sphere', 'A ball is a sphere.'], ['laugh', 'His jokes make me laugh.'], ['cough', 'Cover your mouth when you cough.'], ['tough', 'The steak was tough.'], ['laughter', 'The room filled with laughter.']]),
+    L('6l', 'Tricky words 6', 'Find the tricky part of each word and practice it.', [['opportunity', 'This is a great opportunity.'], ['occasion', 'A birthday is a special occasion.'], ['immediately', 'Come here immediately.'], ['accidentally', 'I accidentally dropped my cup.'], ['mosquito', 'A mosquito bit my arm.'], ['calendar', 'Mark the date on the calendar.'], ['vacuum', 'Vacuum the living room.'], ['beautiful', 'What a beautiful beach.'], ['guard', 'The guard stood at the gate.'], ['villain', 'The villain was caught.']])
+  ]);
+  add(7, [
+    L('7g', '-ology and -ist', '-ology means the study of; -ist means a person who does or studies something.', [['biology', 'Biology is the study of life.'], ['geology', 'Geology is the study of rocks.'], ['zoology', 'She wants to study zoology.'], ['ecology', 'Ecology looks at how living things interact.'], ['technology', 'Technology changes quickly.'], ['scientist', 'The scientist ran a test.'], ['biologist', 'A biologist studied the frogs.'], ['geologist', 'The geologist examined the volcano.'], ['tourist', 'The tourist took photos.'], ['artist', 'The artist painted a mural.']]),
+    L('7h', 'Life science words', 'Words from life science.', [['organism', 'A bacterium is a tiny organism.'], ['chlorophyll', 'Chlorophyll makes leaves green.'], ['bacteria', 'Some bacteria help us digest food.'], ['nucleus', 'The nucleus controls the cell.'], ['membrane', 'The cell membrane lets some things in.'], ['cytoplasm', 'Organelles float in the cytoplasm.'], ['vertebrate', 'A fish is a vertebrate.'], ['mitochondria', 'Mitochondria release energy in cells.'], ['ecosystem', 'A coral reef is an ecosystem.'], ['symbiosis', 'Clownfish and anemones live in symbiosis.']]),
+    L('7i', 'Medieval world words', 'Words from the Middle Ages.', [['feudalism', 'Feudalism organized medieval society.'], ['knight', 'The knight wore armor.'], ['monastery', 'Monks lived in the monastery.'], ['crusade', 'The crusade lasted years.'], ['peasant', 'The peasant farmed the land.'], ['merchant', 'The merchant sold silk.'], ['guild', 'The bakers formed a guild.'], ['plague', 'The plague spread through Europe.'], ['renaissance', 'Art flourished during the Renaissance.'], ['manor', 'The lord lived in the manor.']]),
+    L('7j', '-cial and -tial', 'The "shul" sound is spelled -cial (special) or -tial (partial). -cial often follows a vowel; -tial often follows a consonant.', [['special', 'Today is a special day.'], ['social', 'Humans are social animals.'], ['official', 'The official blew the whistle.'], ['crucial', 'Sleep is crucial for learning.'], ['artificial', 'The flowers are artificial.'], ['partial', 'We saw a partial eclipse.'], ['initial', 'My initial guess was wrong.'], ['essential', 'Water is essential.'], ['potential', 'She has great potential.'], ['residential', 'We live in a residential area.']]),
+    L('7k', 'Silent letters 3', 'These words hide a silent letter: rhythm, scissors, muscle, autumn.', [['rhythm', 'Clap to the rhythm.'], ['scissors', 'Cut the paper with scissors.'], ['muscle', 'Exercise builds muscle.'], ['column', 'Add the numbers in each column.'], ['autumn', 'Leaves fall in autumn.'], ['solemn', 'It was a solemn ceremony.'], ['salmon', 'Salmon swim upstream.'], ['yacht', 'A yacht sailed into the harbor.'], ['guarantee', 'The store gave a guarantee.'], ['foreign', 'She speaks a foreign language.']]),
+    L('7l', 'Tricky words 7', 'Commonly misspelled words for 7th grade.', [['lightning', 'Lightning flashed across the sky.'], ['conscience', 'Let your conscience guide you.'], ['conscious', 'He was conscious after the fall.'], ['existence', 'Scientists debate the existence of life on Mars.'], ['grammar', 'Check your grammar.'], ['independent', 'She is very independent.'], ['judgment', 'Use good judgment.'], ['privilege', 'Voting is a privilege and a right.'], ['recommend', 'I recommend this book.'], ['sincerely', 'Sign the letter "Sincerely."']])
+  ]);
+  add(8, [
+    L('8g', 'Physical science words', 'Words from physical science and chemistry.', [['acceleration', 'Acceleration is a change in velocity.'], ['velocity', 'Velocity includes speed and direction.'], ['momentum', 'The truck had great momentum.'], ['friction', 'Friction slows the sled.'], ['gravitational', 'The Moon\'s gravitational pull causes tides.'], ['kinetic', 'A moving car has kinetic energy.'], ['molecule', 'A water molecule has three atoms.'], ['compound', 'Salt is a compound.'], ['element', 'Oxygen is an element.'], ['electricity', 'Copper wires carry electricity.']]),
+    L('8h', 'U.S. history words 2', 'Words from 8th grade U.S. history.', [['amendment', 'The First Amendment protects free speech.'], ['abolition', 'Douglass fought for abolition.'], ['confederacy', 'Eleven states formed the Confederacy.'], ['emancipation', 'Lincoln issued the Emancipation Proclamation.'], ['federalism', 'Federalism divides power.'], ['legislature', 'The legislature passed the bill.'], ['ratify', 'States voted to ratify the Constitution.'], ['reconstruction', 'Reconstruction followed the Civil War.'], ['sovereignty', 'Nations protect their sovereignty.'], ['tariff', 'Congress raised the tariff.']]),
+    L('8i', 'Suffixes -ize and -ise', 'Most American verbs use -ize (organize), but a few always use -ise (exercise, advertise, compromise, supervise).', [['organize', 'Organize your notes.'], ['recognize', 'I didn\'t recognize you!'], ['apologize', 'Apologize when you are wrong.'], ['realize', 'I didn\'t realize it was late.'], ['criticize', 'Don\'t criticize without helping.'], ['emphasize', 'Emphasize the key point.'], ['advertise', 'They advertise on the radio.'], ['exercise', 'Exercise every day.'], ['compromise', 'They reached a compromise.'], ['supervise', 'An adult must supervise the lab.']]),
+    L('8j', 'Literary terms 1', 'Words for talking about stories.', [['protagonist', 'The protagonist faced a hard choice.'], ['antagonist', 'The antagonist tried to stop her.'], ['conflict', 'Every story needs a conflict.'], ['climax', 'The climax was thrilling.'], ['resolution', 'The resolution tied up the story.'], ['foreshadowing', 'The storm was foreshadowing trouble.'], ['symbolism', 'The author used symbolism.'], ['metaphor', '"Time is a thief" is a metaphor.'], ['simile', '"As brave as a lion" is a simile.'], ['personification', 'The wind whispered: that\'s personification.']]),
+    L('8k', 'Vocabulary power', 'Strong vocabulary words that show up on tests and in good writing.', [['abundant', 'Mangoes are abundant in summer.'], ['ambiguous', 'The ending was ambiguous.'], ['benevolent', 'The benevolent king helped the poor.'], ['candid', 'Thank you for your candid answer.'], ['diligent', 'A diligent student checks her work.'], ['eloquent', 'She gave an eloquent speech.'], ['frugal', 'Being frugal helps you save.'], ['meticulous', 'He kept meticulous notes.'], ['resilient', 'Coral reefs can be resilient.'], ['skeptical', 'Be skeptical of rumors.']]),
+    L('8l', 'Grammar words', 'The names of grammar terms, spelled correctly.', [['adjective', 'Blue is an adjective.'], ['adverb', 'Quickly is an adverb.'], ['preposition', 'Under is a preposition.'], ['conjunction', 'And is a conjunction.'], ['pronoun', 'She is a pronoun.'], ['participle', 'Broken is a participle.'], ['gerund', 'Swimming can be a gerund.'], ['infinitive', 'To run is an infinitive.'], ['clause', 'A clause has a subject and a verb.'], ['apostrophe', 'Use an apostrophe in contractions.']])
+  ]);
+  add(9, [
+    L('9g', 'Algebra words', 'Words from Algebra 1.', [['variable', 'Solve for the variable x.'], ['coefficient', 'The coefficient of 5x is 5.'], ['exponent', 'The exponent tells how many times to multiply.'], ['equation', 'Balance both sides of the equation.'], ['inequality', 'Graph the inequality on a number line.'], ['polynomial', 'Add the polynomial terms.'], ['quadratic', 'A quadratic has an x squared term.'], ['parabola', 'The graph is a parabola.'], ['function', 'Each input of a function has one output.'], ['intercept', 'Find the y-intercept.']]),
+    L('9h', 'World history words', 'Words from 9th grade world history.', [['monotheism', 'Judaism taught monotheism.'], ['reformation', 'The Reformation split the church.'], ['enlightenment', 'The Enlightenment valued reason.'], ['imperialism', 'Imperialism spread European control.'], ['nationalism', 'Nationalism united Italy.'], ['industrialization', 'Industrialization built cities.'], ['colonization', 'Colonization changed the Americas.'], ['totalitarian', 'A totalitarian state controls everything.'], ['alliance', 'The nations formed an alliance.'], ['treaty', 'The treaty ended the war.']]),
+    L('9i', 'Roots: bene, mal, cred, spect', 'bene = good, mal = bad, cred = believe, spect = look.', [['beneficial', 'Exercise is beneficial.'], ['benefactor', 'A benefactor paid for the library.'], ['malfunction', 'The printer had a malfunction.'], ['malicious', 'Report malicious messages.'], ['credible', 'Use credible sources.'], ['credentials', 'The doctor showed her credentials.'], ['spectator', 'Each spectator cheered.'], ['inspection', 'The car passed inspection.'], ['perspective', 'Consider another perspective.'], ['spectacular', 'The fireworks were spectacular.']]),
+    L('9j', 'Double trouble', 'These words have one or more double letters that are easy to miss.', [['accommodate', 'The hotel can accommodate fifty guests.'], ['occurrence', 'Rain is a common occurrence here.'], ['committee', 'The committee voted.'], ['millennium', 'A millennium is a thousand years.'], ['possession', 'Keep your possession safe.'], ['aggressive', 'The dog was not aggressive.'], ['dilemma', 'She faced a dilemma.'], ['parallel', 'Draw two parallel lines.'], ['embarrassment', 'His face turned red with embarrassment.'], ['tomorrow', 'The essay is due tomorrow.']]),
+    L('9k', 'Writing and research words', 'Words you use when writing essays and research papers.', [['bibliography', 'List your sources in a bibliography.'], ['citation', 'Add a citation after the quote.'], ['paraphrase', 'Paraphrase the passage in your own words.'], ['plagiarism', 'Plagiarism is copying without credit.'], ['thesis', 'State your thesis clearly.'], ['analysis', 'Your analysis should explain the evidence.'], ['hypothesis', 'Test your hypothesis.'], ['evidence', 'Support your claim with evidence.'], ['synthesis', 'A synthesis combines sources.'], ['conclusion', 'Restate your main point in the conclusion.']]),
+    L('9l', 'Tricky words 9', 'Commonly misspelled words for high school writers.', [['perceive', 'How do you perceive the problem?'], ['conscientious', 'She is a conscientious worker.'], ['hygiene', 'Good hygiene prevents illness.'], ['fluorescent', 'The fluorescent lights buzzed.'], ['liaison', 'She acts as a liaison between teams.'], ['maintenance', 'The car needs maintenance.'], ['mischievous', 'The mischievous puppy hid my shoe.'], ['noticeable', 'The change was noticeable.'], ['pronunciation', 'Check the pronunciation.'], ['questionable', 'That source is questionable.']])
+  ]);
+  add(10, [
+    L('10g', 'Geometry words', 'Words from geometry.', [['perpendicular', 'The lines are perpendicular.'], ['congruent', 'The triangles are congruent.'], ['hypotenuse', 'The hypotenuse is the longest side.'], ['isosceles', 'An isosceles triangle has two equal sides.'], ['trapezoid', 'A trapezoid has one pair of parallel sides.'], ['circumference', 'Find the circle\'s circumference.'], ['diameter', 'The diameter goes through the center.'], ['theorem', 'Prove the theorem.'], ['transversal', 'A transversal crosses two lines.'], ['quadrilateral', 'A square is a quadrilateral.']]),
+    L('10h', 'Literary analysis words', 'Words for analyzing literature.', [['allusion', 'The poem makes an allusion to the Bible.'], ['ambiguity', 'The ambiguity invites discussion.'], ['archetype', 'The wise mentor is an archetype.'], ['juxtaposition', 'The juxtaposition of rich and poor is striking.'], ['motif', 'Light is a motif in the novel.'], ['satire', 'The story is a satire of politics.'], ['soliloquy', 'Hamlet delivers a soliloquy.'], ['connotation', 'The word has a negative connotation.'], ['denotation', 'Check the denotation in a dictionary.'], ['epiphany', 'She had an epiphany at the end.']]),
+    L('10i', 'Words from French', 'English borrowed these words from French, so they keep French spellings.', [['reservoir', 'The reservoir holds the town\'s water.'], ['lieutenant', 'The lieutenant gave orders.'], ['rendezvous', 'We set a rendezvous at noon.'], ['silhouette', 'We saw his silhouette in the window.'], ['chauffeur', 'The chauffeur drove the car.'], ['souvenir', 'I bought a souvenir.'], ['cuisine', 'Dominican cuisine is delicious.'], ['genre', 'Mystery is my favorite genre.'], ['etiquette', 'Learn good table etiquette.'], ['surveillance', 'The cameras provide surveillance.']]),
+    L('10j', 'Technology words', 'Words from computing and media.', [['algorithm', 'The app uses an algorithm.'], ['encryption', 'Encryption protects your data.'], ['bandwidth', 'Video needs more bandwidth.'], ['database', 'The database stores records.'], ['software', 'Update your software.'], ['cybersecurity', 'Cybersecurity keeps networks safe.'], ['privacy', 'Protect your privacy online.'], ['analytics', 'The analytics showed more visitors.'], ['digital', 'We read a digital book.'], ['interface', 'The interface is easy to use.']]),
+    L('10k', 'Government words', 'Words for how governments work.', [['legislative', 'Congress is the legislative branch.'], ['executive', 'The president leads the executive branch.'], ['judicial', 'Courts make up the judicial branch.'], ['bicameral', 'Congress is bicameral, with two houses.'], ['veto', 'The president may veto the bill.'], ['filibuster', 'The senator led a filibuster.'], ['gerrymander', 'Courts struck down the gerrymander.'], ['referendum', 'Voters decided by referendum.'], ['constituent', 'The senator met a constituent.'], ['impeachment', 'The House voted on impeachment.']]),
+    L('10l', 'SAT words 3', 'High-value vocabulary for reading and writing.', [['alleviate', 'Medicine can alleviate pain.'], ['anomaly', 'The cold day was an anomaly.'], ['benign', 'The tumor was benign.'], ['conundrum', 'The puzzle was a real conundrum.'], ['deter', 'Fences deter deer.'], ['ephemeral', 'Fame can be ephemeral.'], ['futile', 'Arguing was futile.'], ['impartial', 'A judge must be impartial.'], ['lucid', 'Her explanation was lucid.'], ['pragmatic', 'Take a pragmatic approach.']])
+  ]);
+  add(11, [
+    L('11g', 'Statistics words', 'Words from statistics and data analysis.', [['probability', 'The probability of heads is one half.'], ['deviation', 'Find the standard deviation.'], ['distribution', 'The distribution is skewed.'], ['correlation', 'There is a strong correlation.'], ['variance', 'The variance measures spread.'], ['regression', 'Run a linear regression.'], ['percentile', 'She scored in the ninetieth percentile.'], ['median', 'Find the median of the data.'], ['sampling', 'Random sampling reduces bias.'], ['outlier', 'That value is an outlier.']]),
+    L('11h', 'American literature words', 'Words from American literature.', [['transcendentalism', 'Emerson wrote about transcendentalism.'], ['romanticism', 'Romanticism valued emotion.'], ['realism', 'Realism showed everyday life.'], ['modernism', 'Modernism broke old rules.'], ['naturalism', 'Naturalism stressed fate and environment.'], ['Puritan', 'The Puritan writers valued faith.'], ['vernacular', 'Twain wrote in the vernacular.'], ['dialect', 'The characters speak in dialect.'], ['regionalism', 'Regionalism captured local life.'], ['expatriate', 'Hemingway lived as an expatriate in Paris.']]),
+    L('11i', 'SAT words 4', 'High-value vocabulary for reading and writing.', [['acquiesce', 'He chose to acquiesce to the plan.'], ['adversity', 'She overcame adversity.'], ['astute', 'That was an astute observation.'], ['cogent', 'He made a cogent argument.'], ['disparate', 'The data came from disparate sources.'], ['empirical', 'We need empirical evidence.'], ['fortuitous', 'Meeting her was fortuitous.'], ['incessant', 'The incessant rain flooded the road.'], ['mitigate', 'Trees mitigate erosion.'], ['ostensible', 'The ostensible reason was money.']]),
+    L('11j', 'Health careers words', 'Words used in health and medicine.', [['anesthesia', 'The patient was under anesthesia.'], ['cardiology', 'Cardiology studies the heart.'], ['diagnosis', 'The doctor made a diagnosis.'], ['epidemic', 'The flu became an epidemic.'], ['immunity', 'Vaccines build immunity.'], ['physician', 'The physician listened carefully.'], ['pharmaceutical', 'She works in the pharmaceutical industry.'], ['prescription', 'Pick up the prescription.'], ['surgeon', 'The surgeon washed her hands.'], ['therapist', 'The therapist helped him walk again.']]),
+    L('11k', 'Commonly confused 2', 'Pairs that sound alike but mean different things. Learn both spellings.', [['adverse', 'The drug had adverse effects.'], ['averse', 'She is averse to risk.'], ['elicit', 'The joke didn\'t elicit a laugh.'], ['illicit', 'The police stopped the illicit trade.'], ['eminent', 'An eminent scientist spoke.'], ['imminent', 'The storm is imminent.'], ['discreet', 'Please be discreet.'], ['discrete', 'The data falls into discrete groups.'], ['censor', 'The government tried to censor the news.'], ['sensor', 'The sensor detects motion.']]),
+    L('11l', 'Words from Latin', 'Latin words and phrases used in English.', [['bona fide', 'It is a bona fide offer.'], ['ad hoc', 'They formed an ad hoc team.'], ['per capita', 'Income per capita rose.'], ['status quo', 'Some wanted to keep the status quo.'], ['vice versa', 'I help him and vice versa.'], ['et cetera', 'Bring paper, pens, et cetera.'], ['verbatim', 'Copy the quote verbatim.'], ['alibi', 'The suspect had an alibi.'], ['agenda', 'Check the meeting agenda.'], ['consensus', 'The group reached a consensus.']])
+  ]);
+  add(12, [
+    L('12g', 'Calculus words', 'Words from precalculus and calculus.', [['derivative', 'The derivative measures change.'], ['integral', 'The integral finds the area.'], ['logarithm', 'Use a logarithm to solve for the exponent.'], ['asymptote', 'The graph approaches an asymptote.'], ['trigonometry', 'Trigonometry studies triangles.'], ['sinusoidal', 'Tides follow a sinusoidal pattern.'], ['limit', 'Find the limit as x approaches zero.'], ['continuity', 'Check the function\'s continuity.'], ['exponential', 'Bacteria show exponential growth.'], ['vector', 'A vector has size and direction.']]),
+    L('12h', 'Personal finance words', 'Words every adult needs for money decisions.', [['amortization', 'The amortization table shows each payment.'], ['collateral', 'The house is collateral for the loan.'], ['dividend', 'The stock paid a dividend.'], ['equity', 'They built equity in their home.'], ['fiduciary', 'A fiduciary must act in your interest.'], ['liability', 'A car loan is a liability.'], ['mortgage', 'They took out a mortgage.'], ['portfolio', 'Diversify your portfolio.'], ['deductible', 'The insurance deductible is high.'], ['solvency', 'The bank proved its solvency.']]),
+    L('12i', 'SAT words 5', 'Advanced vocabulary for college-level reading.', [['circumvent', 'They tried to circumvent the rules.'], ['condone', 'We don\'t condone cheating.'], ['egregious', 'It was an egregious error.'], ['esoteric', 'The lecture was esoteric.'], ['idiosyncrasy', 'Humming is his idiosyncrasy.'], ['insidious', 'The disease was insidious.'], ['obsequious', 'The obsequious waiter bowed.'], ['perfunctory', 'He gave a perfunctory nod.'], ['quintessential', 'It was the quintessential beach day.'], ['vindicate', 'New evidence may vindicate him.']]),
+    L('12j', 'Research words', 'Words from scientific research.', [['methodology', 'Describe your methodology.'], ['quantitative', 'Quantitative data uses numbers.'], ['qualitative', 'Interviews give qualitative data.'], ['replicable', 'Good results are replicable.'], ['longitudinal', 'It was a longitudinal study.'], ['correlational', 'A correlational study can\'t prove cause.'], ['specimen', 'Label each specimen.'], ['catalyst', 'Heat acted as a catalyst.'], ['anomalous', 'Discard anomalous results only with a reason.'], ['experimental', 'The experimental group got the drug.']]),
+    L('12k', 'Words from mythology', 'English words that come from Greek and Roman myths.', [['narcissistic', 'His narcissistic boasting annoyed everyone.'], ['odyssey', 'The road trip became an odyssey.'], ['herculean', 'Cleaning the garage was a herculean task.'], ['titanic', 'It was a titanic struggle.'], ['mentor', 'My mentor gave great advice.'], ['nemesis', 'The rival team was our nemesis.'], ['panic', 'Don\'t panic during the test.'], ['echo', 'We heard an echo in the cave.'], ['tantalize', 'The smell of bread will tantalize you.'], ['chronological', 'List the events in chronological order.']]),
+    L('12l', 'Tricky words 12', 'Some of the hardest common words to spell.', [['bourgeois', 'The novel mocks bourgeois life.'], ['connoisseur', 'He is a coffee connoisseur.'], ['hemorrhage', 'The doctors stopped the hemorrhage.'], ['inoculate', 'Nurses inoculate patients.'], ['millionaire', 'The millionaire funded a school.'], ['minuscule', 'The error was minuscule.'], ['questionnaire', 'Fill out the questionnaire.'], ['reconnaissance', 'The scouts did reconnaissance.'], ['sacrilegious', 'The act was seen as sacrilegious.'], ['perseverance', 'Perseverance leads to success.']])
+  ]);
+})();
+
 /* Lantern Homeschool — free books, grades 1–12.
    Every link was checked on October 13, 2026: Project Gutenberg IDs against the official catalog
    (pg_catalog.csv), Storyline Online pages by loading each one.
@@ -3342,6 +3508,139 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
     ]
   };
 })();
+
+/* Lantern Homeschool — Typing course (touch typing, home row first).
+   Each lesson adds a few keys. Lines only use keys taught so far. */
+window.LH_TYPING = {
+  // Grade-band goals for the 1-minute speed check: [words per minute, accuracy %]
+  goals: [[8, 85], [15, 90], [25, 92], [35, 94]],
+  posture: ['Sit up tall with both feet flat on the floor.', 'Rest your fingers lightly on the home row: A S D F for the left hand, J K L ; for the right.', 'Feel the little bumps on F and J. They help you find home without looking.', 'Eyes on the screen, not on your hands.', 'Thumbs rest on the space bar.', 'Accuracy first. Speed comes with practice.'],
+  lessons: [
+    { id: 't1', t: 'Home row: F and J', keys: 'fj ', tip: 'Index fingers sit on F and J. Feel the bumps!', lines: ['f j f j ff jj ff jj', 'fj fj jf jf fff jjj', 'f jj ff j fj jf fj'] },
+    { id: 't2', t: 'Home row: D and K', keys: 'dkfj ', tip: 'Middle fingers rest on D and K.', lines: ['d k d k dd kk dk kd', 'fd jk df kj dfd kjk', 'dk fj kd jf ddd kkk'] },
+    { id: 't3', t: 'Home row: S and L', keys: 'sldkfj ', tip: 'Ring fingers rest on S and L.', lines: ['s l s l ss ll sl ls', 'sd lk fs jl sds lkl', 'sdf jkl fds lkj sll'] },
+    { id: 't4', t: 'Home row: A and ;', keys: 'asdfjkl; ', tip: 'Pinky fingers rest on A and the semicolon (;).', lines: ['a ; a ; aa ;; a; ;a', 'asdf jkl; asdf jkl;', 'fdsa ;lkj fdsa ;lkj'] },
+    { id: 't5', t: 'Home row words', keys: 'asdfjkl; ', tip: 'Now you can type real words with only the home row!', lines: ['dad sad lad add all', 'ask fall flask alas', 'a lad asks dad; all fall'] },
+    { id: 't6', t: 'New keys: E and I', keys: 'asdfjkl;ei ', tip: 'Reach up with your middle finger for E and I. Go back home after each reach.', lines: ['e i e i ded kik eid', 'see did lid side file', 'a kid likes a fake sled'] },
+    { id: 't7', t: 'New keys: R and U', keys: 'asdfjkl;eiru ', tip: 'Index fingers reach up for R and U.', lines: ['r u r u frf juj ruf', 'red fur rule sure rude', 'a kid fears a real fire'] },
+    { id: 't8', t: 'New keys: T and Y', keys: 'asdfjkl;eiruty ', tip: 'Index fingers reach a little farther for T and Y.', lines: ['t y t y ftf jyj ty yt', 'try tray yet stay tusk', 'kitty tries tasty treats'] },
+    { id: 't9', t: 'New keys: G and H', keys: 'asdfjkl;eirutygh ', tip: 'G and H are in the middle. Slide your index finger over, then go home.', lines: ['g h g h fgf jhj gh hg', 'high hug gift sigh shy', 'the girl sighed at the high hill'] },
+    { id: 't10', t: 'New keys: O and W', keys: 'asdfjkl;eirutyghow ', tip: 'O is the right ring finger. W is the left ring finger.', lines: ['o w o w lol sws ow wo', 'row slow world wood owl', 'two owls flew to the woods'] },
+    { id: 't11', t: 'Capitals and periods', keys: 'asdfjkl;eirutyghow. ', shift: true, tip: 'Hold Shift with the pinky of the OTHER hand. The period is the right ring finger, one row down.', lines: ['Sara likes the stars.', 'Dad is here. He is tall.', 'Tia drew a red kite.'] },
+    { id: 't12', t: 'New keys: C and N', keys: 'asdfjkl;eirutyghow.cn ', shift: true, tip: 'C is the left middle finger, one row down. N is the right index finger, one row down.', lines: ['c n c n dcd jnj can', 'nice can run cent coin', 'Cats can rest in the sun.'] },
+    { id: 't13', t: 'New keys: V and M', keys: 'asdfjkl;eirutyghow.cnvm ', shift: true, tip: 'V is the left index finger. M is the right index finger. Both are one row down.', lines: ['v m v m fvf jmj vm mv', 'move very mom vine mint', 'Mom has a van and a cat.'] },
+    { id: 't14', t: 'New keys: B and X', keys: 'asdfjkl;eirutyghow.cnvmbx ', shift: true, tip: 'B is a long reach for the left index finger. X is the left ring finger.', lines: ['b x b x fbf sxs bx xb', 'box bus fox bike next', 'Ben got six books in a box.'] },
+    { id: 't15', t: 'New keys: P, Q and Z', keys: 'asdfjkl;eirutyghow.cnvmbxpqz ', shift: true, tip: 'P is the right pinky. Q and Z are the left pinky.', lines: ['p q z ;p; aqa aza', 'pizza quiz zip quick prize', 'The quiz was quick and fun.'] },
+    { id: 't16', t: 'Commas and question marks', keys: 'asdfjkl;eirutyghow.cnvmbxpqz,? ', shift: true, tip: 'The comma is the right middle finger, one row down. Hold Shift and press / for a question mark.', lines: ['yes, no, maybe, okay', 'Can you see it? Yes, I can.', 'Where is the beach? It is near.'] },
+    { id: 't17', t: 'Number row', keys: 'asdfjkl;eirutyghow.cnvmbxpqz,?1234567890 ', shift: true, tip: 'Reach up two rows. Each finger takes the numbers above its home key.', lines: ['1 2 3 4 5 6 7 8 9 0', 'I have 3 cats and 2 dogs.', 'There are 12 months and 365 days.'] },
+    { id: 't18', t: 'Sentence practice', keys: '*', shift: true, tip: 'Keep a steady rhythm. Smooth is fast!', lines: ['The quick brown fox jumps over the lazy dog.', 'Puerto Plata has a cable car up a green mountain.', 'Practice a little every day and you will improve.'] },
+    { id: 't19', t: 'Paragraph practice', keys: '*', shift: true, tip: 'Look at the words, not your fingers. If you make a mistake, keep going.', lines: ['Hummingbirds can fly forward, backward and even upside down.', 'Their wings beat so fast that they make a humming sound.', 'The smallest one in the world weighs less than a coin.'] },
+    { id: 't20', t: 'Typing like a pro', keys: '*', shift: true, tip: 'Try for your goal speed while keeping your accuracy high.', lines: ['Good typists keep their eyes on the screen and trust their fingers.', 'Every key has a home finger, and every finger returns home.', 'With steady practice, typing becomes as easy as talking.'] }
+  ],
+  // 1-minute speed checks by grade band
+  tests: [
+    ['The sun is hot. The sea is blue. I see a big red boat. A crab is on the sand. We dig a hole and find a shell. Mom and I swim in the sea. It is a fun day at the beach.'],
+    ['Frogs start life as tiny eggs in the water. The eggs hatch into tadpoles that swim with long tails. Little by little, the tadpoles grow legs and lose their tails. Soon they hop onto land as young frogs, ready to catch insects with their sticky tongues.'],
+    ['The island of Hispaniola is shared by two countries, the Dominican Republic and Haiti. Its highest mountain, Pico Duarte, rises more than three thousand meters above the sea. Rivers that begin in the mountains water farms of rice, cacao and plantains, and the coast is lined with beaches, reefs and busy port towns.'],
+    ['Touch typing is a skill that pays off for the rest of your life. Students who type quickly can spend more energy on ideas and less on finding keys. In college and at work, much of your writing, research and communication will happen at a keyboard, so building accuracy and rhythm now is a smart investment in your future.']
+  ]
+};
+
+/* Lantern Homeschool — Theme Weeks (interactive unit studies).
+   Each theme is one week: Days 1–4 = Read + Watch + Make, Day 5 = Show what you know (quiz) + share.
+   read = core text for everyone; deep = extra paragraph for older learners (grade 4+).
+   vid = a YouTube search for a short video from a trusted kids' channel (preview first). */
+window.LH_THEMES = [
+  { id: 'dino', t: 'Dinosaurs', e: '🦕', s: 'sci', blurb: 'Dig into the world of dinosaurs: fossils, giants, and how they disappeared.',
+    days: [
+      { t: 'What were dinosaurs?', read: 'Dinosaurs were reptiles that lived on Earth for about 165 million years. The first ones appeared about 230 million years ago. Some were as small as a chicken. Others, like Argentinosaurus, were longer than two school buses! Dinosaurs walked with their legs straight under their bodies, not sprawled out to the side like a lizard.', deep: 'Scientists split dinosaurs into two big groups by the shape of their hip bones: the "lizard-hipped" saurischians (which include meat-eaters like T. rex and long-necked giants like Brachiosaurus) and the "bird-hipped" ornithischians (like Triceratops and Stegosaurus). Surprisingly, birds evolved from the lizard-hipped group.', vid: 'SciShow Kids dinosaurs', make: { t: 'Salt-dough dinosaur', need: ['1 cup flour', '1/2 cup salt', '1/2 cup water', 'Toothpicks', 'Paint (optional)'], steps: ['Mix flour, salt and water into a dough.', 'Shape your favorite dinosaur. Add spikes, plates or horns.', 'Use a toothpick to draw scales and eyes.', 'Let it dry for a day (or bake at low heat with a grown-up), then paint it.'] } },
+      { t: 'Fossils: clues in the rock', read: 'We know about dinosaurs because of fossils. When a dinosaur died, sometimes mud or sand covered its bones quickly. Over millions of years, the mud turned to rock and minerals slowly replaced the bones. Fossils can be bones, teeth, footprints, eggs, and even dinosaur poop! Scientists who study fossils are called paleontologists.', deep: 'Fossils form best in places where sediment builds up fast, such as riverbanks and lake beds. Paleontologists use the layers of rock to estimate age: deeper layers are usually older. They also use radiometric dating of volcanic ash layers above and below a fossil to find a date range in millions of years.', vid: 'fossils for kids how fossils form', make: { t: 'Make your own fossil', need: ['Play dough or salt dough', 'A shell, leaf or toy dinosaur', 'Glue and water (optional)'], steps: ['Flatten a ball of dough.', 'Press your shell, leaf or toy foot into it and lift it out.', 'Look at the print: this is a "trace fossil."', 'Let it dry. Trade with a family member and guess what made each print.'] } },
+      { t: 'Meat-eaters and plant-eaters', read: 'Most dinosaurs ate plants. Plant-eaters, called herbivores, had flat or peg-like teeth for stripping leaves. Some had long necks to reach treetops. Meat-eaters, called carnivores, had sharp, curved teeth. T. rex had teeth as long as bananas! You can often tell what an animal ate by looking at its teeth.', deep: 'Many herbivores defended themselves with armor (Ankylosaurus had a bony tail club), horns (Triceratops) or sheer size (sauropods). Some carnivores, like Velociraptor, were small and fast and were covered in feathers. Scientists study tooth wear and fossilized stomach contents to learn about diets.', vid: 'Crash Course Kids dinosaur teeth herbivore carnivore', make: { t: 'Dinosaur diet sort', need: ['Paper and crayons', 'Scissors', 'Pictures of animals or dinosaurs'], steps: ['Draw or print 8 dinosaurs.', 'Look at each one\'s teeth, neck and legs.', 'Sort them into two piles: plant-eaters and meat-eaters.', 'Explain one clue you used for each.'] } },
+      { t: 'Where did they go?', read: 'About 66 million years ago, a huge asteroid crashed into Earth near what is now Mexico. It threw dust and smoke into the sky, which blocked sunlight. Plants died, and then many animals had no food. Most dinosaurs went extinct. But not all of them! Birds are living dinosaurs, so you can see one every day.', deep: 'The impact left the Chicxulub crater, about 180 kilometers wide, buried under the Yucatán Peninsula. A thin layer of clay rich in iridium, an element common in asteroids, is found in rocks of that age all around the world. Huge volcanic eruptions in India may also have added to the climate change.', vid: 'how did the dinosaurs go extinct for kids', make: { t: 'Crater experiment', need: ['A tray or pan', 'Flour', 'Cocoa powder or cinnamon', 'Marbles or small rocks'], steps: ['Fill the tray with 3 cm of flour and sprinkle cocoa on top.', 'Drop a marble from different heights.', 'Measure each crater with a ruler.', 'What happens when the "asteroid" is bigger or falls from higher?'] } }
+    ],
+    quiz: [['How long ago did the first dinosaurs appear?', 'About 230 million years ago', 'About 2,000 years ago', 'About 1 million years ago', 'About 5 billion years ago'], ['What is a scientist who studies fossils called?', 'A paleontologist', 'An astronaut', 'A geographer', 'A botanist'], ['An animal that eats only plants is called a…', 'herbivore', 'carnivore', 'predator', 'fossil'], ['What most likely caused most dinosaurs to go extinct?', 'An asteroid impact', 'A very long winter of snow', 'People hunting them', 'Too much rain'], ['Which animals living today are dinosaurs?', 'Birds', 'Frogs', 'Sharks', 'Cats'], ['Which of these can be a fossil?', 'A footprint in stone', 'A plastic toy', 'A fresh leaf', 'A rain cloud']] },
+
+  { id: 'space', t: 'Space', e: '🚀', s: 'sci', blurb: 'Blast off to explore the Sun, the planets, the Moon and the stars.',
+    days: [
+      { t: 'Our Sun, a star', read: 'The Sun is a star, a giant ball of hot, glowing gas. It is so big that about one million Earths could fit inside it. The Sun gives us light and heat, and plants use its light to make food. It looks bigger than other stars only because it is much closer to us.', deep: 'The Sun makes energy through nuclear fusion: in its core, hydrogen atoms smash together to form helium, releasing huge amounts of energy. Sunlight takes about 8 minutes to travel the 150 million kilometers to Earth. Never look directly at the Sun; it can damage your eyes.', vid: 'SciShow Kids the sun', make: { t: 'Sun prints', need: ['Dark construction paper', 'Leaves, keys or cut-out shapes', 'A sunny window or spot outside'], steps: ['Place objects on the dark paper.', 'Leave it in bright sun for 2–4 hours.', 'Remove the objects. What do you see?', 'Talk about how sunlight changed the paper.'] } },
+      { t: 'The planets', read: 'Eight planets travel around the Sun. In order, they are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. The first four are small and rocky. The last four are giant planets made mostly of gas or ice. Jupiter is the biggest. Saturn has the most famous rings.', deep: 'A memory trick: "My Very Educated Mother Just Served Us Nachos." Each planet orbits the Sun on a path called an orbit, held by gravity. A year is the time it takes a planet to go around once: Mercury takes 88 Earth days, while Neptune takes about 165 Earth years.', vid: 'planets for kids solar system', make: { t: 'Solar system mobile', need: ['Paper plates or cardboard', 'Paint or markers', 'String', 'A hanger or stick'], steps: ['Draw and cut out 8 planets and a Sun. Make Jupiter the biggest!', 'Color each one.', 'Tie them to the hanger in order from the Sun.', 'Hang it up and name each planet out loud.'] } },
+      { t: 'The Moon', read: 'The Moon travels around Earth about once a month. It does not make its own light; it reflects light from the Sun. As it moves, we see different amounts of its sunny side. These shapes are called phases: new moon, crescent, half moon, gibbous and full moon. In 1969, astronauts first walked on the Moon.', deep: 'The Moon\'s gravity pulls on Earth\'s oceans, creating tides. The same side of the Moon always faces Earth because the Moon spins once for every trip around us. Its craters were made by space rocks; with no wind or rain, they stay for billions of years.', vid: 'moon phases for kids', make: { t: 'Cookie moon phases', need: ['8 sandwich cookies (or paper circles)', 'A plastic knife', 'A paper plate'], steps: ['Twist open each cookie.', 'Scrape the cream to make each phase shape.', 'Arrange them in a circle: new, crescent, quarter, gibbous, full, and back.', 'Look at the real Moon tonight. Which phase is it?'] } },
+      { t: 'Stars and astronauts', read: 'At night we see thousands of stars. Long ago, people connected stars to make pictures called constellations. Sailors used stars to find their way. Today, astronauts live and work on the International Space Station, which circles Earth about every 90 minutes. They float because they are always falling around Earth!', deep: 'Stars are born in huge clouds of gas and dust called nebulae. Their color tells their temperature: red stars are cooler and blue stars are hotter. Light from distant stars can take thousands of years to reach us, so we see them as they were long ago.', vid: 'International Space Station for kids astronauts', make: { t: 'Constellation viewer', need: ['A paper cup or toilet paper tube', 'A pushpin or pencil', 'A flashlight'], steps: ['Draw a constellation, like the Big Dipper, on the bottom of the cup.', 'With a grown-up, poke holes at each star.', 'In a dark room, shine the flashlight through the cup onto the ceiling.', 'Go outside on a clear night and look for it in the sky.'] } }
+    ],
+    quiz: [['What is the Sun?', 'A star', 'A planet', 'A moon', 'A comet'], ['Which planet is the biggest?', 'Jupiter', 'Earth', 'Mars', 'Mercury'], ['How many planets travel around our Sun?', '8', '5', '12', '20'], ['Why does the Moon shine?', 'It reflects sunlight', 'It is on fire', 'It has lights', 'It is a star'], ['Pictures made by connecting stars are called…', 'constellations', 'craters', 'orbits', 'phases'], ['In what year did astronauts first walk on the Moon?', '1969', '1492', '2010', '1900']] },
+
+  { id: 'ocean', t: 'Oceans', e: '🌊', s: 'sci', blurb: 'Dive into the sea: coral reefs, whales, tides and how to protect the ocean.',
+    days: [
+      { t: 'Our blue planet', read: 'Oceans cover about 71 percent of Earth. There are five oceans: the Pacific, Atlantic, Indian, Southern and Arctic. The Pacific is the biggest and deepest. Ocean water is salty because rivers carry tiny bits of salt from rocks into the sea. The Dominican Republic is between the Atlantic Ocean and the Caribbean Sea.', deep: 'The ocean makes more than half of the oxygen we breathe, thanks to tiny floating plants called phytoplankton. It also stores heat and moves it around the planet in giant currents, like the Gulf Stream, which shape weather and climate on land.', vid: 'oceans for kids five oceans', make: { t: 'Ocean in a bottle', need: ['A clear plastic bottle', 'Water', 'Blue food coloring', 'Cooking oil', 'Glitter or small shells'], steps: ['Fill the bottle two-thirds with water and add a drop of blue coloring.', 'Add glitter or tiny shells.', 'Fill the rest with oil and close the lid tightly.', 'Tip it slowly side to side to make waves. Why don\'t the oil and water mix?'] } },
+      { t: 'Coral reefs', read: 'Coral reefs look like rocks or plants, but corals are tiny animals! They build hard skeletons that pile up over many years to form reefs. Reefs are like underwater cities. Fish, turtles, crabs and sea stars live there. Reefs need clean, warm, clear water to stay healthy.', deep: 'Corals get most of their food from algae that live inside their bodies and make sugar from sunlight. When water gets too hot, corals push the algae out and turn white, called coral bleaching. Reefs cover less than one percent of the ocean floor but are home to about a quarter of all marine species.', vid: 'coral reefs for kids', make: { t: 'Paper-plate coral reef', need: ['A paper plate or cardboard', 'Pipe cleaners, yarn or paper strips', 'Markers and glue'], steps: ['Color the plate blue for water.', 'Twist pipe cleaners and glue paper strips to make corals.', 'Draw fish, a turtle and a sea star and glue them on.', 'Label 3 animals that live on a reef.'] } },
+      { t: 'Ocean animals', read: 'The blue whale is the biggest animal that has ever lived, even bigger than any dinosaur. Whales and dolphins are mammals, so they breathe air and feed milk to their babies. Sharks are fish that breathe through gills. Every winter, humpback whales visit Samaná Bay in the Dominican Republic to have their calves.', deep: 'Ocean animals live in zones. The sunlit zone near the surface has the most life. Below 1,000 meters, in the midnight zone, there is no sunlight at all; many animals there make their own light, called bioluminescence. The deepest point, the Challenger Deep, is nearly 11 kilometers down.', vid: 'humpback whales for kids', make: { t: 'Whale-sized measuring', need: ['String or measuring tape', 'Chalk or sticks', 'A long hallway or yard'], steps: ['A blue whale can be about 30 meters long. Measure 30 meters outside.', 'Mark how long YOU are next to it.', 'How many of you fit in one blue whale?', 'Draw a picture comparing the two.'] } },
+      { t: 'Protecting the ocean', read: 'People can hurt the ocean. Plastic trash can wash into the sea, and animals like turtles may eat it by mistake. We can help by using less plastic, picking up litter at the beach, and never leaving trash behind. Small choices by many people make a big difference.', deep: 'Plastic breaks into tiny pieces called microplastics, which have been found from the Arctic to the deepest trenches. Overfishing and warming water are also problems. Marine protected areas, where fishing is limited, help fish populations recover and spill over into nearby waters.', vid: 'ocean plastic pollution for kids', make: { t: 'Beach or neighborhood clean-up', need: ['Gloves', 'A bag', 'A grown-up'], steps: ['With a grown-up, spend 15 minutes collecting litter outside.', 'Sort what you found: plastic, glass, paper, other.', 'Make a tally chart. What was most common?', 'Think of one way your family could use less plastic.'] } }
+    ],
+    quiz: [['About how much of Earth is covered by ocean?', 'About 71%', 'About 10%', 'About 25%', 'All of it'], ['Which ocean is the largest?', 'Pacific', 'Atlantic', 'Arctic', 'Indian'], ['Corals are…', 'tiny animals', 'rocks', 'plants', 'fish'], ['Which is a mammal that lives in the ocean?', 'A whale', 'A shark', 'A tuna', 'A crab'], ['Where do humpback whales visit in the Dominican Republic?', 'Samaná Bay', 'Pico Duarte', 'Lake Enriquillo', 'Santo Domingo Zoo'], ['What is one way to help the ocean?', 'Use less plastic', 'Throw trash in the sea', 'Catch all the fish', 'Break the coral']] },
+
+  { id: 'rain', t: 'Rainforests', e: '🌴', s: 'sci', blurb: 'Explore the layers, animals and plants of the world\'s rainforests.',
+    days: [
+      { t: 'What is a rainforest?', read: 'A rainforest is a thick forest that gets lots of rain, often more than 200 centimeters a year. Tropical rainforests are warm all year. The Amazon in South America is the biggest rainforest on Earth. The Dominican Republic has rainforest too, in mountains like Los Haitises.', deep: 'Rainforests cover only about 6 percent of Earth\'s land but hold more than half of its plant and animal species. Trees release water vapor through their leaves, which helps form clouds and rain, so rainforests partly make their own weather.', vid: 'rainforest for kids', make: { t: 'Rainforest in a jar', need: ['A clear jar', 'Small rocks', 'Soil', 'A small plant or seeds', 'Water'], steps: ['Put rocks in the bottom of the jar, then soil on top.', 'Plant a small plant or seeds and water lightly.', 'Close the lid and put it near a window (not direct sun).', 'Watch for "rain" drops on the glass over the next days.'] } },
+      { t: 'The four layers', read: 'A rainforest has four layers. The emergent layer has the tallest trees poking out at the top. The canopy is a thick roof of leaves where most animals live. The understory is shady and dim. The forest floor is dark and covered with fallen leaves.', deep: 'Very little sunlight reaches the forest floor, often less than 2 percent. Fallen leaves rot quickly in the heat and damp, so nutrients are recycled fast; rainforest soil itself is usually thin and poor. Epiphytes, like orchids and bromeliads, grow on tree branches to reach the light.', vid: 'rainforest layers for kids', make: { t: 'Layers poster', need: ['A long sheet of paper', 'Markers or paint', 'Magazine pictures (optional)'], steps: ['Divide the paper into 4 layers from top to bottom.', 'Label them: emergent, canopy, understory, forest floor.', 'Draw animals in the right layer: eagle, monkey, jaguar, ants.', 'Tell someone why each animal lives there.'] } },
+      { t: 'Amazing animals', read: 'Rainforests are full of surprising animals. Sloths move so slowly that algae grows on their fur. Poison dart frogs are bright colors that warn, "Don\'t eat me!" Toucans use their big beaks to reach fruit. The Hispaniolan parrot, or cotorra, lives in Dominican forests.', deep: 'Many rainforest animals use camouflage to hide or warning colors to protect themselves. Some animals depend on each other; for example, certain plants can only be pollinated by one kind of bee or bat. When one species disappears, others may be affected too.', vid: 'rainforest animals for kids', make: { t: 'Camouflage creature', need: ['Paper', 'Crayons or markers', 'Scissors'], steps: ['Pick a spot in your house, like a plant or a rug.', 'Design a creature with colors and patterns that match it.', 'Cut it out and hide it there.', 'Can your family find it? Time them!'] } },
+      { t: 'Rainforest gifts', read: 'Many things we use come from rainforests: chocolate (cacao), bananas, coffee, and some medicines. The Dominican Republic grows a lot of cacao! But people are cutting down rainforests for farms and wood. Protecting forests keeps animals safe and helps clean our air.', deep: 'Deforestation releases stored carbon into the air, adding to climate change. Solutions include protected parks, sustainable farming like shade-grown cacao and coffee, and replanting trees. Choosing products with sustainability labels can support farmers who protect forests.', vid: 'cacao to chocolate for kids', make: { t: 'Chocolate taste test', need: ['2–3 kinds of chocolate or cocoa', 'A plate', 'A notebook'], steps: ['Look at the labels. Where was the cacao grown?', 'Taste each one slowly. Describe it: sweet, bitter, smooth?', 'Rank your favorites.', 'Draw the journey from cacao pod to chocolate bar.'] } }
+    ],
+    quiz: [['Which is the biggest rainforest on Earth?', 'The Amazon', 'The Sahara', 'Los Haitises', 'The Arctic'], ['Where do most rainforest animals live?', 'The canopy', 'The forest floor', 'Underground', 'In rivers'], ['Why are poison dart frogs brightly colored?', 'To warn predators', 'To find food', 'To stay warm', 'To swim faster'], ['Which food comes from the rainforest?', 'Cacao (chocolate)', 'Wheat', 'Apples', 'Potatoes'], ['What is the darkest layer of the rainforest?', 'The forest floor', 'The emergent layer', 'The canopy', 'The sky'], ['What is the Hispaniolan parrot called in the Dominican Republic?', 'Cotorra', 'Tucán', 'Gaviota', 'Pelícano']] },
+
+  { id: 'volcano', t: 'Volcanoes & Earthquakes', e: '🌋', s: 'sci', blurb: 'Discover what is under our feet and why the ground sometimes shakes and erupts.',
+    days: [
+      { t: 'Inside the Earth', read: 'Earth has layers like a peach. The crust is the thin outside skin where we live. Under it is the mantle, made of hot rock that moves very slowly. In the middle is the core, which is hotter than the surface of the Sun! The crust is broken into giant pieces called plates.', deep: 'The inner core is solid iron and nickel because of enormous pressure, while the outer core is liquid metal. Movement in the outer core creates Earth\'s magnetic field, which protects us from harmful particles from the Sun.', vid: 'layers of the earth for kids', make: { t: 'Clay Earth layers', need: ['Play dough in 4 colors', 'A plastic knife', 'Dental floss or string'], steps: ['Make a small ball for the inner core.', 'Wrap it in a layer for the outer core, then a thick mantle, then a thin crust.', 'Cut it in half with floss.', 'Label each layer.'] } },
+      { t: 'Volcanoes', read: 'A volcano is an opening in Earth\'s crust where melted rock, called magma, comes out. When it reaches the surface, it is called lava. Volcanoes can build mountains over time. Some islands, like Hawaii, were made by volcanoes.', deep: 'Volcanoes form at plate boundaries and at hot spots. The type of magma matters: runny magma flows gently, as in Hawaii, while thick, gassy magma causes explosive eruptions, like Mount St. Helens in 1980. Scientists called volcanologists watch for small earthquakes and gas changes to predict eruptions.', vid: 'volcanoes for kids how volcanoes erupt', make: { t: 'Baking soda volcano', need: ['A small bottle', 'Play dough or foil to build a cone', 'Baking soda', 'Vinegar', 'Dish soap and red food coloring', 'A tray'], steps: ['Build a volcano shape around the bottle on a tray.', 'Put 2 spoons of baking soda, a squirt of soap and coloring in the bottle.', 'Pour in vinegar and step back!', 'Explain: the reaction makes a gas that pushes the "lava" up.'] } },
+      { t: 'Earthquakes', read: 'Earth\'s plates are always moving, very slowly. Sometimes they get stuck, then slip suddenly. That makes the ground shake: an earthquake. Hispaniola sits where two plates meet, so earthquakes happen here sometimes. Knowing what to do keeps you safe.', deep: 'Earthquake strength is measured on the moment magnitude scale; each whole number is about 32 times more energy than the one before. Engineers design buildings with flexible frames and strong foundations so they sway instead of collapsing.', vid: 'earthquakes for kids', make: { t: 'Shake table test', need: ['A tray or baking pan', 'Marbles or round pencils', 'Sugar cubes, blocks or marshmallows and toothpicks'], steps: ['Build a small tower with blocks or marshmallows and toothpicks.', 'Put the tray on marbles and the tower on the tray.', 'Shake the tray gently, then harder.', 'Rebuild it stronger. What design survived best?'] } },
+      { t: 'Staying safe', read: 'If the ground shakes, remember: Drop, Cover and Hold On. Drop to your hands and knees, cover your head under a sturdy table, and hold on until the shaking stops. Families should have a plan and a kit with water, a flashlight and a first-aid kit.', deep: 'After an earthquake, stay away from damaged buildings and fallen power lines, and expect aftershocks. Near the coast, a strong quake can cause a tsunami; if you feel one at the beach, move to high ground right away.', vid: 'drop cover and hold on for kids', make: { t: 'Family safety plan', need: ['Paper and markers', 'A family meeting'], steps: ['Practice Drop, Cover and Hold On together.', 'Pick the safest spot in each room.', 'Choose a family meeting place outside.', 'List what goes in an emergency kit and check what you already have.'] } }
+    ],
+    quiz: [['What is the thin outer layer of Earth called?', 'The crust', 'The core', 'The mantle', 'The plate'], ['What is melted rock called when it comes out of a volcano?', 'Lava', 'Magma', 'Ash', 'Crust'], ['What causes most earthquakes?', 'Moving plates slipping', 'Strong wind', 'Heavy rain', 'Ocean waves'], ['What should you do in an earthquake?', 'Drop, Cover and Hold On', 'Run outside fast', 'Stand in a doorway and wave', 'Use the elevator'], ['Which islands were made by volcanoes?', 'Hawaii', 'Greenland', 'Antarctica', 'Madagascar'], ['What is in the very center of Earth?', 'The core', 'Water', 'The crust', 'Air']] },
+
+  { id: 'weather', t: 'Weather & Hurricanes', e: '🌦️', s: 'sci', blurb: 'Become a weather scientist: clouds, the water cycle and hurricane safety.',
+    days: [
+      { t: 'The water cycle', read: 'Water moves in a never-ending circle called the water cycle. The Sun heats water in oceans and rivers, and it rises as water vapor; that is evaporation. High in the sky, the vapor cools into tiny drops that form clouds; that is condensation. When drops get heavy, they fall as rain; that is precipitation.', deep: 'Water also moves through plants, which release vapor through their leaves (transpiration), and through the ground as groundwater. The same water has been cycling for billions of years, so the water you drink may once have been drunk by a dinosaur!', vid: 'water cycle for kids', make: { t: 'Water cycle in a bag', need: ['A zip-top bag', 'Water', 'Blue food coloring', 'Tape', 'A marker'], steps: ['Draw a sun and clouds on the bag.', 'Pour in a little colored water and seal it.', 'Tape it to a sunny window.', 'Check it each day. Where do you see drops forming and falling?'] } },
+      { t: 'Clouds', read: 'Clouds come in different shapes. Cumulus clouds are puffy like cotton. Stratus clouds are flat gray blankets. Cirrus clouds are thin and wispy, high in the sky. Cumulonimbus clouds are huge storm clouds that bring thunder and lightning.', deep: 'Cloud names come from Latin: cumulus means "heap," stratus means "layer," cirrus means "curl," and nimbus means "rain." Meteorologists use clouds, along with air pressure, temperature and wind, to forecast the weather.', vid: 'types of clouds for kids', make: { t: 'Cotton-ball cloud chart', need: ['Blue paper', 'Cotton balls', 'Glue', 'Gray marker'], steps: ['Make cumulus by gluing puffy cotton balls.', 'Stretch cotton thin for cirrus; flatten it for stratus.', 'Color some gray for a cumulonimbus storm cloud.', 'Go outside and match today\'s clouds to your chart.'] } },
+      { t: 'Hurricanes', read: 'A hurricane is a giant spinning storm that forms over warm ocean water. It brings strong winds, heavy rain and big waves. The word hurricane comes from the Taíno word "huracán." In the Caribbean, hurricane season runs from June 1 to November 30.', deep: 'Hurricanes are rated 1 to 5 on the Saffir-Simpson scale by wind speed; Category 3 and up are "major." The calm center is the eye, surrounded by the eyewall, where the strongest winds are. Storm surge, ocean water pushed onto land, is often the most dangerous part.', vid: 'how hurricanes form for kids', make: { t: 'Hurricane in a jar', need: ['A jar with a lid', 'Water', 'A drop of dish soap', 'Glitter'], steps: ['Fill the jar three-quarters with water.', 'Add a drop of soap and some glitter. Close it tightly.', 'Swirl it fast in circles, then stop.', 'Look for the funnel and the calm "eye" in the middle.'] } },
+      { t: 'Be a weather watcher', read: 'Meteorologists are scientists who study and predict weather. They use tools like thermometers for temperature, rain gauges for rain, and wind vanes for wind direction. You can be a weather watcher too! Keep a weather journal and look for patterns.', deep: 'Forecasts use computer models that solve physics equations with data from satellites, weather balloons and ground stations. A "30% chance of rain" means that, in similar conditions, it rained 3 out of 10 times somewhere in the forecast area.', vid: 'meteorologist weather tools for kids', make: { t: 'Homemade rain gauge', need: ['A clear plastic bottle', 'Scissors (grown-up)', 'Ruler and marker', 'Small rocks'], steps: ['A grown-up cuts the top off the bottle; flip it upside down into the bottom like a funnel.', 'Put rocks in the bottom and add water up to a starting line.', 'Mark centimeters up the side with a ruler.', 'Put it outside and record the rain every day for a week.'] } }
+    ],
+    quiz: [['When water turns into vapor and rises, it is called…', 'evaporation', 'precipitation', 'condensation', 'erosion'], ['Which clouds are puffy like cotton?', 'Cumulus', 'Stratus', 'Cirrus', 'Fog'], ['Where do hurricanes form?', 'Over warm ocean water', 'Over deserts', 'Over snowy mountains', 'In caves'], ['Which language gave us the word "hurricane"?', 'Taíno', 'English', 'Latin', 'Chinese'], ['What tool measures temperature?', 'A thermometer', 'A rain gauge', 'A ruler', 'A compass'], ['When does Caribbean hurricane season end?', 'November 30', 'January 1', 'March 15', 'July 4']] },
+
+  { id: 'bugs', t: 'Insects & Bugs', e: '🐞', s: 'sci', blurb: 'Get up close with the tiny creatures that run the world.',
+    days: [
+      { t: 'What makes an insect?', read: 'Insects are small animals with six legs and three body parts: a head, a thorax and an abdomen. Most have antennae to smell and feel, and many have wings. Spiders are not insects; they have eight legs and two body parts. There are more kinds of insects than any other animal!', deep: 'Insects have an exoskeleton, a hard outer shell made of chitin, instead of bones. To grow, they must molt, shedding the old exoskeleton. Scientists have named about one million insect species, and there may be millions more still undiscovered.', vid: 'what is an insect for kids', make: { t: 'Egg-carton insect', need: ['An egg carton', 'Pipe cleaners', 'Paint or markers', 'Googly eyes or paper'], steps: ['Cut a strip of 3 egg cups: head, thorax, abdomen.', 'Paint it any color.', 'Poke in 6 pipe-cleaner legs on the thorax and 2 antennae on the head.', 'Name your insect and tell its 3 body parts.'] } },
+      { t: 'Life cycles', read: 'Many insects change shape as they grow. A butterfly starts as an egg, hatches into a caterpillar, makes a chrysalis, and comes out as a butterfly. This big change is called metamorphosis. Grasshoppers change less: young ones, called nymphs, look like small adults.', deep: 'Complete metamorphosis has four stages (egg, larva, pupa, adult) and is found in butterflies, beetles, bees and flies. Incomplete metamorphosis has three (egg, nymph, adult) and is found in grasshoppers and dragonflies. Larvae and adults often eat different foods, so they don\'t compete.', vid: 'butterfly life cycle for kids', make: { t: 'Pasta life cycle', need: ['A paper plate', 'Rice, spiral pasta, shell pasta, bow-tie pasta', 'Glue and markers'], steps: ['Divide the plate into 4 parts with arrows going around.', 'Glue: rice = egg, spiral = caterpillar, shell = chrysalis, bow-tie = butterfly.', 'Label each stage.', 'Explain metamorphosis to someone in your family.'] } },
+      { t: 'Busy bees and helpers', read: 'Insects help people in many ways. Bees carry pollen from flower to flower, which helps plants make fruit and seeds. Without pollinators, we would have far fewer fruits and vegetables. Ladybugs eat aphids that hurt plants. Ants and beetles clean up dead plants and animals.', deep: 'Honeybees live in colonies with one queen, thousands of female workers and some male drones. They communicate the location of flowers with a "waggle dance." About one-third of the food we eat depends on pollinators, which is why declining bee populations worry farmers and scientists.', vid: 'bees pollination for kids', make: { t: 'Pollinator hand puppet', need: ['Cheese puffs or chalk dust', 'Two paper flowers', 'A clean glove or your fingers'], steps: ['Put cheese-puff dust ("pollen") in the middle of one paper flower.', 'Be a bee: touch the first flower, then the second.', 'Look! Pollen moved to the second flower.', 'Wash hands, then draw how a bee helps a plant make fruit.'] } },
+      { t: 'Bug hunt!', read: 'Entomologists are scientists who study insects. You can be one too! Look under rocks, on leaves and near flowers. Use a magnifying glass to look closely. Be gentle, and always put bugs back where you found them. Never touch bugs that sting or bite.', deep: 'Scientists use field notes with the date, place, weather and a sketch to record observations. Counting insects in the same spot over time can show how an ecosystem changes. Citizen-science apps let you share photos so experts can help identify species.', vid: 'bug hunt for kids entomologist', make: { t: 'Backyard bug survey', need: ['A magnifying glass (optional)', 'A notebook', 'A pencil'], steps: ['Pick a small area outside, about 1 meter by 1 meter.', 'Spend 15 minutes looking for bugs.', 'Draw each one and count its legs. Insect or not?', 'Make a tally chart of what you found.'] } }
+    ],
+    quiz: [['How many legs does an insect have?', '6', '8', '4', '10'], ['Is a spider an insect?', 'No, it has 8 legs', 'Yes, it has 6 legs', 'Yes, it has wings', 'No, it is a fish'], ['The big change from caterpillar to butterfly is called…', 'metamorphosis', 'pollination', 'evaporation', 'hibernation'], ['How do bees help plants?', 'They carry pollen', 'They eat the leaves', 'They dig the soil', 'They make rain'], ['What is a scientist who studies insects called?', 'An entomologist', 'A geologist', 'An astronomer', 'A chef'], ['What are the three body parts of an insect?', 'Head, thorax, abdomen', 'Head, wings, tail', 'Arms, legs, feet', 'Shell, fins, gills']] },
+
+  { id: 'egypt', t: 'Ancient Egypt', e: '🏺', s: 'soc', blurb: 'Travel back 5,000 years to the land of pharaohs, pyramids and hieroglyphs.',
+    days: [
+      { t: 'Gift of the Nile', read: 'Ancient Egypt grew up along the Nile River in Africa, more than 5,000 years ago. Most of Egypt is desert, but every year the Nile flooded and left rich, black mud on its banks. Farmers grew wheat, barley and flax in that soil. That is why people called Egypt "the gift of the Nile."', deep: 'Egyptians divided the year into three seasons based on the river: Akhet (flood), Peret (growing) and Shemu (harvest). The Nile was also a highway for boats carrying stone, grain and trade goods. A strong central government under the pharaoh organized farming, taxes and huge building projects.', vid: 'ancient egypt Nile river for kids', make: { t: 'Nile river model', need: ['A baking tray', 'Soil or sand', 'Foil', 'Water', 'Seeds (optional)'], steps: ['Make a river channel of foil through the soil.', 'Plant seeds near the river and in the "desert" far away.', 'Pour water to "flood" the river banks.', 'Over a week, see which seeds grow best and why.'] } },
+      { t: 'Pharaohs and pyramids', read: 'Egypt was ruled by kings called pharaohs. People believed the pharaoh was part god. The Great Pyramid of Giza was built about 4,500 years ago as a tomb for Pharaoh Khufu. It is made of more than two million stone blocks! Thousands of skilled workers built it.', deep: 'The Great Pyramid was the tallest human-made structure in the world for about 3,800 years. Archaeologists found the workers\' village nearby, showing they were paid laborers, not slaves, who ate bread, beer and meat. Later pharaohs, like Tutankhamun, were buried in hidden tombs in the Valley of the Kings.', vid: 'pyramids of Giza for kids', make: { t: 'Sugar-cube pyramid', need: ['Sugar cubes or LEGO bricks', 'Glue or frosting', 'A piece of cardboard'], steps: ['Make a square base of 5 by 5 cubes.', 'Add a 4 by 4 layer on top, then 3 by 3, 2 by 2, and 1.', 'Count how many cubes you used.', 'Imagine moving 2 million blocks! How would you do it?'] } },
+      { t: 'Hieroglyphs', read: 'Egyptians wrote with pictures called hieroglyphs. There were hundreds of symbols. Some stood for sounds and some for whole words. Scribes went to school for years to learn them. They wrote on papyrus, a kind of paper made from a river plant.', deep: 'For centuries no one could read hieroglyphs. Then, in 1799, the Rosetta Stone was found. It had the same message in hieroglyphs, a later Egyptian script, and ancient Greek. In 1822, Jean-François Champollion used it to crack the code.', vid: 'hieroglyphics for kids Rosetta Stone', make: { t: 'Write your name in hieroglyphs', need: ['Brown paper bag or paper', 'Markers', 'A hieroglyph alphabet chart (search one with a grown-up)'], steps: ['Crumple the paper and smooth it out to look like papyrus.', 'Find the symbols for the sounds in your name.', 'Draw your name inside an oval called a cartouche.', 'Write a secret message for someone to decode.'] } },
+      { t: 'Daily life and mummies', read: 'Egyptian kids played with dolls, balls and board games like Senet. Families ate bread, fish, onions and figs. Egyptians believed in life after death, so they preserved bodies as mummies. They dried the body with salt, wrapped it in linen, and placed it in a tomb with things it might need.', deep: 'The mummy-making process took about 70 days. The salt used, natron, came from dry lakebeds. Tombs were decorated with paintings of daily life, which is how historians know so much about farming, food and festivals in ancient Egypt.', vid: 'daily life in ancient egypt for kids', make: { t: 'Play Senet', need: ['Paper with 30 squares (3 rows of 10)', '5 coins or game pieces per player', '4 popsicle sticks colored on one side'], steps: ['Draw the 3×10 board.', 'Toss the sticks: count the colored sides to move.', 'Race your pieces along the S-shaped path and off the board.', 'First to get all pieces off wins!'] } }
+    ],
+    quiz: [['Which river was the center of ancient Egypt?', 'The Nile', 'The Amazon', 'The Mississippi', 'The Yaque del Norte'], ['What were Egyptian kings called?', 'Pharaohs', 'Caciques', 'Emperors', 'Presidents'], ['The Great Pyramid was built as a…', 'tomb', 'school', 'market', 'lighthouse'], ['What were Egyptian picture symbols called?', 'Hieroglyphs', 'Emojis', 'Petroglyphs', 'Letters'], ['What helped people finally read hieroglyphs?', 'The Rosetta Stone', 'A treasure map', 'A pharaoh\'s diary', 'A computer'], ['Why did Egyptians make mummies?', 'They believed in life after death', 'To scare robbers', 'For a museum', 'To keep them warm']] },
+
+  { id: 'taino', t: 'The Taíno & Our Island', e: '🛶', s: 'soc', blurb: 'Meet the first people of Hispaniola and discover the Taíno heritage all around us.',
+    days: [
+      { t: 'The first people of Quisqueya', read: 'Long before 1492, the Taíno people lived on the islands of the Caribbean, including Hispaniola, which they called Ayiti or Quisqueya. They lived in villages called yucayeques. Families slept in round houses called bohíos, made of wood and palm leaves. Each region was led by a chief called a cacique.', deep: 'The Taíno descended from people who canoed north from South America over many centuries. When Europeans arrived, Hispaniola was divided into several cacicazgos, or chiefdoms, such as Marién, Maguá, Maguana, Jaragua and Higüey. Women could also be leaders; Anacaona was a famous cacica of Jaragua.', vid: 'Taino people for kids Caribbean', make: { t: 'Mini bohío', need: ['Cardboard tube or cup', 'Sticks or popsicle sticks', 'Dried grass, raffia or paper strips', 'Glue'], steps: ['Use the tube as the round wall and glue sticks around it.', 'Make a cone-shaped roof from paper.', 'Glue on grass or paper strips like palm thatch.', 'Add a door and tell who might live there.'] } },
+      { t: 'Yuca, casabe and canoes', read: 'The Taíno were skilled farmers and fishers. They grew yuca, corn, sweet potatoes, peppers and peanuts in mounds of soil called conucos. From yuca they made a flat bread called casabe, which Dominicans still eat today! They carved canoes from tree trunks and used them to fish and travel between islands.', deep: 'Bitter yuca is poisonous when raw, so the Taíno grated it and squeezed out the juice with a woven tube before cooking. Casabe could be stored for months without spoiling, which made it perfect for long canoe trips. Some Taíno canoes could carry more than 50 people.', vid: 'how casabe is made cassava bread', make: { t: 'Casabe tasting and food map', need: ['Casabe from the store (or crackers)', 'Paper and crayons'], steps: ['Taste casabe. Describe it: crunchy, plain, salty?', 'Draw a map of a conuco with yuca, corn, sweet potatoes and peppers.', 'Circle foods you have eaten this week.', 'Ask a grown-up about a family dish made with yuca.'] } },
+      { t: 'Taíno words we still use', read: 'Many words we say every day come from the Taíno language! Hamaca (hammock), canoa (canoe), huracán (hurricane), barbacoa (barbecue), and tabaco are all Taíno words. So are many Dominican place names, like Higüey, Jarabacoa, Bánica and Mao.', deep: 'Taíno also gave us words for local plants and animals, such as guayaba (guava), maíz (maize), iguana and manatí (manatee). Spanish speakers borrowed these words because Europe had no names for things it had never seen. Languages often borrow words when cultures meet.', vid: 'Taino words in Spanish and English', make: { t: 'Taíno word book', need: ['Paper folded into a little book', 'Markers'], steps: ['Pick 6 Taíno words: hamaca, canoa, huracán, barbacoa, iguana, maíz.', 'Write one word on each page in English and Spanish.', 'Draw a picture for each.', 'Read your book to someone and teach them the words.'] } },
+      { t: 'Art, music and what happened', read: 'The Taíno carved stone and wooden figures called cemís, which were important in their beliefs. They held ceremonies with music, dance and songs called areítos. They played a ball game in a plaza called a batey. After Columbus arrived in 1492, Spanish colonists forced the Taíno to work, and many died from new diseases.', deep: 'Under the encomienda system, Taíno people were forced to labor in mines and fields. The cacique Enriquillo led a rebellion from the Bahoruco mountains from 1519 to 1533 and won a peace agreement. Today, DNA studies show that many Dominicans and Puerto Ricans have Taíno ancestors, and Taíno heritage lives on in food, words and art.', vid: 'Taino petroglyphs art for kids', make: { t: 'Petroglyph stone', need: ['A smooth stone or salt dough', 'A pencil or toothpick', 'Brown or black paint'], steps: ['Look at pictures of Taíno petroglyphs (rock carvings) with a grown-up.', 'Draw a simple design: a sun, a frog (coquí) or a face.', 'Scratch or paint it onto your stone.', 'Tell what your symbol means to you.'] } }
+    ],
+    quiz: [['What did the Taíno call Hispaniola?', 'Ayiti or Quisqueya', 'Egypt', 'Amazonia', 'Atlantis'], ['What was a Taíno chief called?', 'A cacique', 'A pharaoh', 'A king', 'A mayor'], ['What bread did the Taíno make from yuca?', 'Casabe', 'Pan de agua', 'Tortilla', 'Croissant'], ['Which word comes from the Taíno language?', 'Hammock (hamaca)', 'Computer', 'Pizza', 'Bicycle'], ['What were Taíno ceremonies with song and dance called?', 'Areítos', 'Fiestas patronales', 'Carnavales', 'Merengues'], ['Which cacique led a rebellion from the Bahoruco mountains?', 'Enriquillo', 'Khufu', 'Columbus', 'Duarte']] },
+
+  { id: 'explore', t: 'Maps & Explorers', e: '🧭', s: 'soc', blurb: 'Learn to read maps, use a compass, and follow famous explorers around the globe.',
+    days: [
+      { t: 'Reading a map', read: 'A map is a drawing of a place from above. A map key, or legend, explains what the symbols mean. A compass rose shows the directions: north, south, east and west. A scale tells how far a distance on the map is in real life.', deep: 'Lines of latitude run east–west and measure distance north or south of the equator; lines of longitude run north–south and measure distance from the Prime Meridian. Together they make a grid, so any place on Earth has an address. Puerto Plata is near 19.8° N, 70.7° W.', vid: 'map skills for kids compass rose map key', make: { t: 'Map of your home', need: ['Graph paper or plain paper', 'Ruler and colored pencils'], steps: ['Draw your home from above, like a bird would see it.', 'Add a compass rose. Which way is north?', 'Make a map key with symbols for bed, table, door and window.', 'Hide a small toy and have someone find it using your map.'] } },
+      { t: 'Continents and oceans', read: 'Earth has seven continents: Africa, Antarctica, Asia, Australia, Europe, North America and South America. Asia is the biggest. The Dominican Republic is in North America, on an island in the Caribbean Sea. A globe is a round map, the most accurate shape for showing Earth.', deep: 'Flat maps always stretch something, because you can\'t flatten a sphere without distortion. The common Mercator map makes places near the poles, like Greenland, look much bigger than they are; Africa is actually about 14 times larger than Greenland.', vid: 'seven continents song for kids', make: { t: 'Orange-peel globe', need: ['An orange', 'A marker'], steps: ['Draw the continents roughly on the orange.', 'Peel it carefully and try to lay the peel flat.', 'What happens? It tears and stretches!', 'Talk about why flat maps are never perfect.'] } },
+      { t: 'Great explorers', read: 'Explorers travel to learn about new places. Long ago, Polynesian sailors crossed the Pacific in canoes using stars, waves and birds to navigate. Ibn Battuta traveled through Africa and Asia in the 1300s. Today, explorers study the deep ocean and outer space.', deep: 'In 1492 Christopher Columbus, sailing for Spain, reached the Caribbean and landed on Hispaniola, where he founded La Isabela in 1494, near today\'s Puerto Plata. His voyages connected Europe and the Americas, which led to trade but also to conquest and terrible suffering for the Taíno. Historians study events from many points of view.', vid: 'Polynesian navigation for kids', make: { t: 'Make a compass', need: ['A sewing needle', 'A magnet', 'A small piece of cork or leaf', 'A bowl of water'], steps: ['With a grown-up, stroke the needle with the magnet 30 times in one direction.', 'Lay the needle on the cork floating in the water.', 'Watch it turn to point north–south.', 'Check it with a phone compass. Did it work?'] } },
+      { t: 'Your own expedition', read: 'Every explorer plans a route, packs supplies, and keeps a journal. You can explore your neighborhood, too! Notice landmarks, like a big tree, a church or a colmado. Mapmakers, called cartographers, use these landmarks to help people find their way.', deep: 'Modern maps use GPS, a system of satellites that tells a receiver its exact location. Geographers combine maps with data, like population or rainfall, in tools called GIS to solve real problems, such as where to build a new school or how to plan for floods.', vid: 'how GPS works for kids', make: { t: 'Neighborhood expedition', need: ['A notebook', 'A pencil', 'A grown-up'], steps: ['With a grown-up, walk a short route near home.', 'Write down 5 landmarks and which direction you turned.', 'At home, draw a map of your route with a key.', 'Write a journal entry about your expedition.'] } }
+    ],
+    quiz: [['What part of a map explains the symbols?', 'The map key (legend)', 'The scale', 'The title', 'The equator'], ['How many continents are there?', '7', '5', '9', '12'], ['Which continent is the Dominican Republic in?', 'North America', 'Africa', 'Europe', 'Asia'], ['What shows north, south, east and west on a map?', 'A compass rose', 'A map key', 'A scale bar', 'A grid'], ['How did Polynesian sailors find their way?', 'Stars, waves and birds', 'GPS phones', 'Paper road maps', 'Street signs'], ['What is a mapmaker called?', 'A cartographer', 'A carpenter', 'An astronaut', 'A pharaoh']] }
+];
 
 /* Lantern Homeschool — 2nd grade, expanded to the full grade-level course (Common Core math & ELA, NGSS science,
    and the social studies most strong schools teach in 2nd grade). New lessons are appended so saved progress
@@ -5092,7 +5391,7 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
   ];
   const EXTRA = [
     { k: 'read', n: 'Independent reading' }, { k: 'pe', n: 'Physical education' }, { k: 'art', n: 'Art & music' },
-    { k: 'field', n: 'Field trip' }, { k: 'life', n: 'Life skills' }, { k: 'span', n: 'Spanish' }, { k: 'quest', n: 'Projects (Quests)' }, { k: 'cte', n: 'Career & technical (trades)' }, { k: 'code', n: 'Coding' }, { k: 'other', n: 'Other' }
+    { k: 'field', n: 'Field trip' }, { k: 'life', n: 'Life skills' }, { k: 'span', n: 'Spanish' }, { k: 'quest', n: 'Projects (Quests)' }, { k: 'cte', n: 'Career & technical (trades)' }, { k: 'code', n: 'Coding' }, { k: 'type', n: 'Keyboarding' }, { k: 'other', n: 'Other' }
   ];
   const SUBJ_NAME = Object.fromEntries([...SUBJ, ...EXTRA].map((s) => [s.k, s.n]));
   const COLORS = ['#3461C1', '#C2453A', '#2F8A57', '#7B4FA6', '#C27A12', '#1F8A8A', '#B23A7A', '#5B6B2F'];
@@ -5121,7 +5420,10 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
     { id: 'weekly', n: 'Friday champion', d: 'Scored 80% or more on 4 weekly quizzes' },
     { id: 'trades', n: 'Trades explorer', d: 'Finished a Career Paths trade pathway' },
     { id: 'coder', n: 'Young coder', d: 'Finished 5 Code Lab lessons' },
-    { id: 'hablo', n: '¡Hablo español!', d: 'Mastered every Spanish 2 lesson' }
+    { id: 'hablo', n: '¡Hablo español!', d: 'Mastered every Spanish 2 lesson' },
+    { id: 'wordday', n: 'Word wizard', d: 'Did 20 Words of the Day' },
+    { id: 'typist', n: 'Keyboard pro', d: 'Passed 10 typing lessons' },
+    { id: 'themer', n: 'Theme explorer', d: 'Finished 3 theme weeks' }
   ];
 
   /* ─────────────── tiny helpers ─────────────── */
@@ -5348,6 +5650,7 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
     const dd = dayDoc(kidId); earn('planner', Object.values(dd.days || {}).filter((r) => r.celebrated).length >= 5); earn('thinker', Object.keys(dd.con || {}).length >= 4); earn('quest', ((dd.q || {}).hist || []).length >= 1);
     { const cd = dd.code || {}, L = window.LH_CODE || { blocks: [], python: [] }; const nb = L.blocks.filter((x) => { const r = (cd.b || {})[x.id]; return r && r.best >= pass && (r.un || r.cdo); }).length; const np = L.python.filter((x) => x.ex.every((e) => (((cd.p || {})[x.id] || {})[e.id] || {}).ok)).length; earn('coder', nb + np >= 5); }
     earn('trades', Object.values(dd.car || {}).some((t) => t && t.done));
+    earn('wordday', ((lit.wod || {}).n || 0) >= 20); earn('typist', Object.values((dd.typ || {}).l || {}).filter((x) => x && x.ok).length >= 10); earn('themer', twWeeksDone(kidId) >= 3);
     earn('weekly', Object.values(dd.weeks || {}).filter((w) => w.quiz && w.quiz.first.score >= 80).length >= 4);
     if (got.length) { saveKid(kidId); got.forEach((id) => { toast('Badge earned: ' + BADGES.find((b) => b.id === id).n, 'badge'); THEMES.filter((t) => t.b === id).forEach((t) => toast('New background unlocked: ' + t.n + '! Pick it in My themes.', 'badge')); }); }
   }
@@ -5398,7 +5701,7 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
     const root = $('#app'); root.innerHTML = '';
     const scr = {
       loading: viewLoading, auth: viewAuth, setup: viewSetup, picker: viewPicker, pin: viewPin,
-      home: viewKidHome, course: viewCourse, lesson: viewLesson, quiz: viewQuiz, result: viewResult, parent: viewParent, spell: viewSpell, reading: viewReading, journal: viewJournal, spanish: viewSpanish, mq: viewMQ, conundrum: viewConundrum, quest: viewQuest, career: viewCareer, code: viewCode
+      home: viewKidHome, course: viewCourse, lesson: viewLesson, quiz: viewQuiz, result: viewResult, parent: viewParent, spell: viewSpell, reading: viewReading, journal: viewJournal, spanish: viewSpanish, mq: viewMQ, conundrum: viewConundrum, quest: viewQuest, career: viewCareer, code: viewCode, typing: viewTyping, theme: viewTheme
     }[S.screen] || viewPicker;
     if (S.who) Player.applyKid(S.who);
     root.appendChild(scr());
@@ -5636,7 +5939,7 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
         h('div', { class: 'stat-row' },
           stat(st + (st === 1 ? ' day' : ' days'), 'streak'), stat(fmtHours(wk) + ' / ' + goalFor(k.id) + ' h', 'this week'), stat(Object.keys(kd.badges || {}).length + '/' + BADGES.length, 'badges')),
         settings().freeRoam ? h('div', { class: 'grade-switch' }, h('label', { for: 'gsel' }, 'Grade'), h('select', { id: 'gsel', onchange: (e) => { S.view.grade = Number(e.target.value); render(); } }, Array.from({ length: 12 }, (_, i) => h('option', { value: i + 1, selected: g === i + 1 ? true : null }, GRADE_NAME(i + 1) + (i + 1 === k.grade ? ' (my grade)' : ''))))) : null)));
-    if (g === k.grade) { main.appendChild(todayCard(k)); main.appendChild(h('div', { class: 'two-col' }, weekCard(k), questCard(k))); if (carOn(k)) main.appendChild(carCard(k)); const cc = codeCard(k); if (cc) main.appendChild(cc); }
+    if (g === k.grade) { main.appendChild(todayCard(k)); main.appendChild(h('div', { class: 'two-col' }, weekCard(k), questCard(k))); const tc = themeCard(k); if (tc) main.appendChild(tc); if (carOn(k)) main.appendChild(carCard(k)); const cc = codeCard(k), yc = typCard(k); if (cc || yc) main.appendChild(h('div', { class: 'two-col' }, cc, yc)); }
     main.appendChild(h('h2', { class: 'sec' }, 'Your subjects'));
     main.appendChild(h('div', { class: 'subjects' }, SUBJ.map((s, i) => {
       const c = course(g, s.k), cs = gs.courses[i]; const nextU = cs.next >= 0 ? c.u[cs.next] : null;
@@ -5694,6 +5997,7 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
     const id = g + '-' + s + '-' + i; const kd = kidDoc(kidId); const path = coursePath(c), pos = path.indexOf(i), prevI = pos > 0 ? path[pos - 1] : null, nextI = pos < path.length - 1 ? path[pos + 1] : null;
     if (!kd.viewed[id]) { kd.viewed[id] = Date.now(); saveKid(kidId); checkBadges(kidId); }
     if (!Timer.on || Timer.on.kidId !== kidId || Timer.on.subj !== s) Timer.start(kidId, s);
+    if (s === 'ai' || s === 'fin') markAct(kidId, 'fun');
     const st = unitStatus(kidId, g, s, i); const res = (u.r || []).concat(c.r.filter((r) => !(u.r || []).some((x) => x[1] === r[1]))).slice(0, 3);
     const main = h('main', { class: 'wrap lesson' },
       h('button', { class: 'btn ghost sm back', onclick: () => go('course', { g, s }) }, '← ' + c.t),
@@ -5784,7 +6088,7 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
 
   /* ── parent portal ── */
   function viewParent() {
-    const tabs = [['overview', 'Overview'], ['week', 'Weekly check-in'], ['reports', 'Report cards'], ['hours', 'Hours log'], ['literacy', 'Reading & languages'], ['curriculum', 'Curriculum'], ['careers', 'Careers & coding'], ['tutor', 'AI tutor'], ['settings', 'Settings']];
+    const tabs = [['overview', 'Overview'], ['week', 'Weekly check-in'], ['reports', 'Report cards'], ['hours', 'Hours log'], ['literacy', 'Reading & languages'], ['curriculum', 'Curriculum'], ['careers', 'Electives & careers'], ['tutor', 'AI tutor'], ['settings', 'Settings']];
     const main = h('main', { class: 'wrap' }, modeBanner(),
       h('nav', { class: 'tabs', role: 'tablist' }, tabs.map(([k, n]) => h('button', { role: 'tab', 'aria-selected': S.ptab === k ? 'true' : 'false', class: 'tab' + (S.ptab === k ? ' on' : ''), onclick: () => { S.ptab = k; render(); } }, n))));
     const body = { overview: pOverview, week: pWeek, reports: pReports, hours: pHours, literacy: pLiteracy, curriculum: pCurriculum, careers: pCareers, tutor: pTutor, settings: pSettings }[S.ptab]();
@@ -6357,7 +6661,7 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
     go('spell', { play: 1 });
   }
   function spellAnswer(val) {
-    const sp = S.sp, w = sp.words[sp.at][0]; val = String(val || '').trim();
+    const sp = S.sp, w = sp.words[sp.at][0]; val = normSp(val);
     if (!val) return;
     if (sp.phase === 'fix') { if (val.toLowerCase() === w.toLowerCase()) spellNext(); else { sp.fixErr = true; render(); } return; }
     sp.last = val;
@@ -6401,6 +6705,7 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
     main.appendChild(h('header', { class: 'lit-head' }, h('p', { class: 'eyebrow' }, 'Spelling'), h('h1', null, 'Spelling practice'),
       h('p', { class: 'lede' }, 'Listen to each word in a sentence, then type it. Words you miss come back for review a few days later until you\'ve got them.'),
       h('div', { class: 'grade-switch' }, h('label', { for: 'sp-g' }, 'Word lists for'), h('select', { id: 'sp-g', onchange: (e) => { L.sg = Number(e.target.value); saveLit(k.id); render(); } }, Array.from({ length: maxG }, (_, i) => h('option', { value: i + 1, selected: g === i + 1 ? true : null }, GRADE_NAME(i + 1) + (i + 1 === k.grade ? ' (my grade)' : '')))))));
+    { const wc = wodCard(k); if (wc) main.appendChild(wc); }
     if (!Player.synth) main.appendChild(h('div', { class: 'banner' }, 'This browser can\'t read words aloud, so each word will flash for a few seconds instead. Look at it, then type it from memory.'));
     const due = trickyDue(k.id), allT = Object.keys(L.tricky || {});
     if (allT.length) main.appendChild(h('article', { class: 'card tricky-card' }, h('div', null, h('h3', null, 'My tricky words'), h('p', { class: 'muted small' }, due.length ? due.length + ' ready to review today · ' + allT.length + ' on your list' : 'Nothing due today. ' + allT.length + ' word' + (allT.length === 1 ? '' : 's') + ' will come back soon.')),
@@ -6925,8 +7230,9 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
   const checkState = (kidId, key) => ((dayDoc(kidId).checks || {})[key]) || null;
 
   /* today's plan: built once per day from where the learner is, sized to the grade band */
+  const PLAN_V = 2;
   function buildPlan(k) {
-    const r = dayRec(k.id); if (r.plan) return r.plan;
+    const r = dayRec(k.id); if (r.plan && r.pv === PLAN_V) return r.plan;
     const g = k.grade, pb = planBand(g), dow = new Date().getDay(), doy = Math.floor(Date.now() / 864e5);
     const items = [];
     if (dueChecks(k.id).length) items.push({ id: 'warm', kind: 'warm', t: 'Warm-up: quick check on past lessons', min: 5 });
@@ -6936,20 +7242,23 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
       if (n >= want) break; const nx = nextUnitFor(k, s); if (!nx) continue;
       items.push({ id: 'u:' + nx.key, kind: 'unit', key: nx.key, t: nx.t, min: [20, 25, 25, 30][pb] }); n++;
     }
+    if (twOn(k) && dow >= 1 && dow <= 5) { const th = twTheme(), nt = twNext(twPeek(k.id, th));
+      if (nt != null) items.push({ id: 'theme', kind: 'theme', t: 'Theme week ' + th.e + ' ' + th.t + ': ' + (nt < 4 ? 'Day ' + (nt + 1) + ', ' + th.days[nt].t : 'Day 5, show what you know'), min: [25, 25, 30, 30][pb] }); }
     if (dow === 2 || dow === 4) { const qp = questProgress(k.id);
       if (qp && qp.next >= 0) items.push({ id: 'quest', kind: 'quest', t: 'Quest: ' + qp.q.steps[qp.next].t, min: [15, 20, 25, 30][pb] });
       else if (!qp && !(questDoc(k.id).hist || []).length) items.push({ id: 'quest', kind: 'quest', t: 'Choose your first Quest', min: 10 }); }
     if ((dow === 1 || dow === 3) && carOn(k)) { const cn = carNext(k); if (cn) items.push({ id: 'trade', kind: 'trade', t: 'Trades: ' + cn.m.t, min: [15, 20, 20, 25][pb] }); }
     items.push({ id: 'read', kind: 'read', t: 'Read a book', min: [15, 20, 25, 30][pb] });
     if (pb < 3 || trickyDue(k.id).length) items.push({ id: 'spell', kind: 'spell', t: trickyDue(k.id).length ? 'Spelling: review tricky words' : 'Spelling practice', min: 10 });
+    if ((SPELL[k.grade] || []).length) items.push({ id: 'wod', kind: 'wod', t: 'Word of the Day: hear it, spell it', min: 2 });
     const wk = weekStart(), cu = conundrumFor(k);
     if (dow === 3 && cu && !(dayDoc(k.id).con || {})[cu.id]) items.push({ id: 'con', kind: 'con', t: 'Conundrum of the week: ' + cu.t, min: 15 });
     else if (pb > 0 || [1, 3, 5].includes(dow)) items.push({ id: 'write', kind: 'write', t: 'Journal: write about today\'s prompt', min: [10, 10, 15, 15][pb] });
     items.push({ id: 'span', kind: 'span', t: langDue(k.id).length ? 'Spanish: review words' : 'Spanish practice', min: 10 });
-    if (pb > 0) items.push({ id: 'fun', kind: 'fun', t: 'Fun pick: you choose!', min: [0, 10, 10, 20][pb] });
+    { const el = electiveFor(k, dow); items.push({ id: 'fun', kind: 'fun', el, t: 'Elective: ' + ELECT[el][0], min: [10, 10, 15, 20][pb] }); }
     if (dow === WQ_DAY) items.push({ id: 'wq', kind: 'wq', t: 'Weekly quiz: everything you learned this week', min: [10, 10, 15, 15][pb] });
     else items.push({ id: 'chal', kind: 'chal', t: 'Daily challenge (5 questions)', min: 5 });
-    r.plan = items; r.wk = wk; saveDay(k.id);
+    r.plan = items; r.pv = PLAN_V; r.wk = wk; saveDay(k.id);
     return items;
   }
   // The next lesson in a subject follows the difficulty path. A lesson only comes back on purpose:
@@ -6983,6 +7292,9 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
     if (it.kind === 'span') { S.es = null; return go('spanish'); }
     if (it.kind === 'con') return go('conundrum');
     if (it.kind === 'quest') return go('quest');
+    if (it.kind === 'wod') { S.sp = null; return go('spell'); }
+    if (it.kind === 'theme') { S.twDay = null; return go('theme'); }
+    if (it.kind === 'fun' && it.el && ELECT[it.el]) return ELECT[it.el][1](k);
     if (it.kind === 'trade') { const cn = carNext(k); S.carT = cn ? CAR.tracks.indexOf(cn.tr) : 0; S.carM = cn ? cn.i : null; return go('career'); }
   }
   function todayCard(k) {
@@ -7000,7 +7312,12 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
     items.forEach((it) => {
       const ok = itemDone(k, it);
       const li = h('li', { class: 'plan-item' + (ok ? ' done' : '') }, h('span', { class: 'tick', 'aria-hidden': 'true' }, ok ? '✓' : ''), h('span', { class: 'pi-t' }, it.t, h('small', null, ' · ' + it.min + ' min')));
-      if (it.kind === 'fun') {
+      if (it.kind === 'fun' && it.el && ELECT[it.el]) {
+        li.appendChild(ok ? h('span', { class: 'small muted' }, 'Done') : h('span', { class: 'fun-picks' },
+          h('button', { type: 'button', class: 'btn primary xs', onclick: () => ELECT[it.el][1](k) }, 'Start'),
+          h('details', { class: 'el-more' }, h('summary', null, 'Choose another'), h('span', { class: 'el-chips' }, electAvail(k).filter((x) => x !== it.el).map((x) => h('button', { type: 'button', class: 'chip-btn', onclick: () => ELECT[x][1](k) }, ELECT[x][0])))),
+          h('button', { type: 'button', class: 'btn ghost xs', onclick: () => { markAct(k.id, 'fun'); render(); } }, 'I did it ✓')));
+      } else if (it.kind === 'fun') {
         li.appendChild(ok ? h('span', { class: 'small muted' }, 'Done') : h('span', { class: 'fun-picks' },
           [['Code Lab', () => { S.codeL = null; go('code'); }], ['AI & Me', () => go('course', { g: k.grade, s: 'ai' })], ['Money Smart', () => go('course', { g: k.grade, s: 'fin' })], ['A book', () => go('reading')], ['More Spanish', () => { S.es = null; go('spanish'); }]].map(([n, f]) => h('button', { type: 'button', class: 'chip-btn', onclick: f }, n)),
           h('button', { type: 'button', class: 'btn ghost xs', onclick: () => { markAct(k.id, 'fun'); render(); } }, 'I did it ✓')));
@@ -7412,6 +7729,7 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
       wrap.appendChild(box);
     });
     wrap.appendChild(pCode());
+    wrap.appendChild(pElectives());
     return wrap;
   }
 
@@ -7613,6 +7931,300 @@ ul.chips .chip-word { padding: 4px 10px; border-radius: 99px; border: 1px solid 
         !p ? h('p', { class: 'small muted' }, 'Off') : h('p', { class: 'small' }, (p.t === 'blocks' ? '🧩 Blocks' : '🐍 Python') + ' · ' + p.done + ' of ' + p.total + ' lessons complete' + (p.done < p.total ? ' · next: ' + (p.list.find((L) => !(p.t === 'blocks' ? bDone(codeDoc(k.id).b[L.id]) : pDone(k.id, L))) || {}).t : ''))));
     });
     return box;
+  }
+
+  /* ─────────────── Word of the Day (one new spelling word a day) ─────────────── */
+  const normSp = (v) => String(v || '').trim().replace(/[‘’]/g, "'");
+  const wodPool = (g) => (SPELL[g] || []).flatMap((l) => l.w.map((x) => ({ w: x[0], s: x[1], id: l.id })));
+  function wodToday(k) {
+    const L = litDoc(k.id), t = todayStr(); L.wod = L.wod || { hist: {}, streak: 0, n: 0 }; const W = L.wod; W.hist = W.hist || {};
+    if (W.day === t && W.w) return W;
+    const sp = L.spell || {}, pass = settings().passMark; let cand = null;
+    for (let g = k.grade; g <= 12 && !cand; g++) {
+      const pool = wodPool(g).filter((x) => !W.hist[x.w]); if (!pool.length) continue;
+      const ids = [...new Set(pool.map((x) => x.id))], fresh = ids.find((id) => !((sp[id] || {}).best >= pass)) || ids[0];
+      cand = pool.filter((x) => x.id === fresh);
+    }
+    if (!cand) { W.hist = {}; cand = wodPool(k.grade); }
+    if (!cand || !cand.length) return null;
+    const p = cand[Math.floor(Date.now() / 864e5) % cand.length];
+    Object.assign(W, { day: t, w: p.w, s: p.s, id: p.id, ok: null, fix: false, done: false }); saveLit(k.id);
+    return W;
+  }
+  function wodFinish(k, W, firstTry) {
+    const L = litDoc(k.id), y = (() => { const d = new Date(); d.setDate(d.getDate() - 1); return todayStr(d); })();
+    W.streak = W.last === y ? (W.streak || 0) + 1 : W.last === W.day ? (W.streak || 1) : 1; W.last = W.day; W.done = true; W.ok = firstTry; W.hist[W.w] = W.day; W.n = (W.n || 0) + 1;
+    if (!firstTry) { L.tricky = L.tricky || {}; const t = L.tricky[W.w]; L.tricky[W.w] = { id: W.id, box: 0, due: addDays(1), miss: ((t && t.miss) || 0) + 1 }; }
+    saveLit(k.id); markAct(k.id, 'wod'); checkBadges(k.id);
+  }
+  function wodCard(k) {
+    const W = wodToday(k); if (!W) return null;
+    const head = h('div', { class: 'card-head' }, h('div', null, h('p', { class: 'eyebrow' }, 'Word of the Day'), h('h3', null, W.done ? W.w : 'Can you spell today\'s word?')), W.streak > 1 && W.last ? h('span', { class: 'wod-streak', title: 'Days in a row' }, '🔥 ' + W.streak + ' days') : null);
+    const box = h('section', { class: 'card wod-card' + (W.done ? ' done' : '') }, head);
+    if (W.done) {
+      box.appendChild(h('p', null, W.s));
+      box.appendChild(h('p', { class: 'small ' + (W.ok ? 'good' : 'muted') }, W.ok ? '✓ You spelled it on the first try! A new word comes tomorrow.' : 'You practiced it. It\'s on your tricky words list so it will come back for review.'));
+      if (Player.synth) box.appendChild(h('button', { type: 'button', class: 'btn ghost sm', onclick: () => say(W.w + '. ' + W.s, 0.85) }, icon('voice'), ' Hear it again'));
+      return box;
+    }
+    const hear = () => say(W.w + '. ' + W.s + ' ' + W.w + '.', 0.8);
+    const inp = h('input', { type: 'text', class: 'wod-in', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'Type the word of the day' });
+    const msg = h('p', { class: 'small', 'aria-live': 'polite' });
+    const check = () => {
+      const v = normSp(inp.value); if (!v) { inp.focus(); return; }
+      const right = v.toLowerCase() === W.w.toLowerCase();
+      if (W.fix) { if (right) { wodFinish(k, W, false); toast('Nice fix! See you tomorrow for a new word.'); render(); } else { msg.textContent = 'Not quite. Look carefully: ' + W.w; inp.select(); } return; }
+      if (right) { wodFinish(k, W, true); toast('✓ Correct! Word of the Day done.'); render(); return; }
+      W.fix = true; saveLit(k.id); render();
+    };
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+    box.appendChild(h('p', { class: 'wod-sent' }, blankOut(W.s, W.w)));
+    if (W.fix) box.appendChild(h('div', { class: 'wod-fix' }, h('p', { class: 'small' }, 'Almost! The word is:'), h('p', { class: 'wod-word' }, W.w), h('p', { class: 'small muted' }, 'Type it correctly to finish. It will come back on your tricky words list.')));
+    const peek = h('button', { type: 'button', class: 'btn ghost sm', onclick: () => { peek.textContent = W.w; setTimeout(() => { peek.textContent = 'Show me the word (3 seconds)'; }, 3000); } }, 'Show me the word (3 seconds)');
+    box.appendChild(h('div', { class: 'actions' }, Player.synth ? h('button', { type: 'button', class: 'btn ghost sm', onclick: hear }, icon('voice'), ' Hear the word') : (W.fix ? null : peek), inp, h('button', { type: 'button', class: 'btn primary sm', onclick: check }, 'Check')));
+    box.appendChild(msg);
+    return box;
+  }
+
+  /* ─────────────── Typing (elective) ─────────────── */
+  const TYP = window.LH_TYPING || { lessons: [], tests: [[]], goals: [[8, 85]], posture: [] };
+  const typOn = (k) => !!k && TYP.lessons.length > 0 && kidPlan(k.id).typing !== false;
+  const typDoc = (kidId) => { const d = dayDoc(kidId); d.typ = d.typ || {}; d.typ.l = d.typ.l || {}; d.typ.t = d.typ.t || []; return d.typ; };
+  const typGoal = (k) => TYP.goals[planBand(k.grade)] || TYP.goals[0];
+  const typPassed = (kidId, L) => !!(typDoc(kidId).l[L.id] || {}).ok;
+  const typOpen = (k, i) => i === 0 || settings().freeRoam || typPassed(k.id, TYP.lessons[i - 1]);
+  function typProgress(k) {
+    const T = typDoc(k.id), done = TYP.lessons.filter((L) => typPassed(k.id, L)).length;
+    const best = T.t.reduce((a, t) => (!a || t.wpm > a.wpm ? t : a), null);
+    return { done, total: TYP.lessons.length, best, next: TYP.lessons.findIndex((L) => !typPassed(k.id, L)) };
+  }
+  const KB_ROWS = ['1234567890', 'qwertyuiop', 'asdfghjkl;', 'zxcvbnm,./'];
+  const FINGER = {}; ['1qaz', '2wsx', '3edc', '45rtfgvb', '67yuhjnm', '8ik,', '9ol.', '0p;/'].forEach((s, i) => { for (const c of s) FINGER[c] = i; }); FINGER[' '] = 8;
+  const FINGER_NAME = ['left pinky', 'left ring finger', 'left middle finger', 'left index finger', 'right index finger', 'right middle finger', 'right ring finger', 'right pinky', 'thumb'];
+  const SHIFTED = { '?': '/', '!': '1', ':': ';' };
+  function keyFor(ch) { if (ch === ' ') return { k: ' ', sh: false }; if (SHIFTED[ch]) return { k: SHIFTED[ch], sh: true }; const lo = ch.toLowerCase(); return { k: lo, sh: ch !== lo }; }
+  function fingerTip(ch) { const kf = keyFor(ch), f = FINGER[kf.k]; if (f == null) return ''; return 'use your ' + FINGER_NAME[f] + (kf.sh ? ' + Shift (' + (f < 4 ? 'right' : 'left') + ' pinky)' : ''); }
+  function keyboardEl() {
+    const kb = h('div', { class: 'kb', 'aria-hidden': 'true' });
+    KB_ROWS.forEach((row, ri) => {
+      const r = h('div', { class: 'kb-row r' + ri });
+      if (ri === 3) r.appendChild(h('span', { class: 'kb-key wide f0', 'data-k': 'shiftL' }, 'Shift'));
+      for (const c of row) r.appendChild(h('span', { class: 'kb-key f' + FINGER[c] + (c === 'f' || c === 'j' ? ' bump' : ''), 'data-k': c }, /[a-z]/.test(c) ? c.toUpperCase() : c));
+      if (ri === 3) r.appendChild(h('span', { class: 'kb-key wide f7', 'data-k': 'shiftR' }, 'Shift'));
+      kb.appendChild(r);
+    });
+    kb.appendChild(h('div', { class: 'kb-row' }, h('span', { class: 'kb-key space f8', 'data-k': ' ' }, 'space')));
+    kb.appendChild(h('div', { class: 'kb-legend small' }, ['L pinky', 'L ring', 'L middle', 'L index', 'R index', 'R middle', 'R ring', 'R pinky', 'Thumbs'].map((n, i) => h('span', { class: 'kb-lg f' + i }, n))));
+    return kb;
+  }
+  function highlightKey(kb, ch) {
+    kb.querySelectorAll('.kb-key.next').forEach((e) => e.classList.remove('next'));
+    if (ch == null) return; const kf = keyFor(ch), f = FINGER[kf.k];
+    kb.querySelectorAll('.kb-key').forEach((e) => { const d = e.getAttribute('data-k'); if (d === kf.k || (kf.sh && d === (f < 4 ? 'shiftR' : 'shiftL'))) e.classList.add('next'); });
+  }
+  function typeBox(text, opt) {
+    const spans = [...text].map((c) => h('span', { class: 'tc' + (c === ' ' ? ' sp' : '') }, c));
+    const st = { pos: 0, keys: 0, err: 0, t0: 0, t1: 0, done: false };
+    const inp = h('input', { class: 'typ-input', type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'Type the text shown' });
+    const box = h('div', { class: 'typ-box' }, h('div', { class: 'typ-text' }, spans), inp);
+    const hint = h('p', { class: 'typ-hint small' });
+    const stats = () => { const ok = spans.filter((s) => s.classList.contains('ok')).length, ms = Math.max(1000, (st.t1 || Date.now()) - (st.t0 || Date.now())); return { ok, keys: st.keys, err: st.err, ms, wpm: Math.round((ok / 5) / (ms / 60000)), acc: st.keys ? Math.round(((st.keys - st.err) / st.keys) * 100) : 0 }; };
+    const paint = () => { spans.forEach((s, i) => s.classList.toggle('cur', i === st.pos)); const ch = text[st.pos]; if (opt.kb) highlightKey(opt.kb, ch); hint.textContent = ch == null ? '' : 'Next: ' + (ch === ' ' ? 'space' : ch) + ' — ' + fingerTip(ch); };
+    const finish = () => { if (st.done) return; st.done = true; st.t1 = Date.now(); inp.blur(); if (opt.kb) highlightKey(opt.kb, null); opt.onDone(stats()); };
+    const typeCh = (c) => {
+      if (st.done || st.pos >= text.length) return;
+      if (!st.t0) { st.t0 = Date.now(); if (opt.onStart) opt.onStart(); }
+      st.keys++; const good = c === text[st.pos]; if (!good) st.err++;
+      spans[st.pos].classList.remove('ok', 'bad'); spans[st.pos].classList.add(good ? 'ok' : 'bad'); st.pos++; paint();
+      if (st.pos >= text.length) finish();
+    };
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Backspace') { e.preventDefault(); if (st.pos > 0 && !st.done) { st.pos--; spans[st.pos].classList.remove('ok', 'bad'); paint(); } } else if (e.key === 'Enter' || e.key === 'Tab') e.preventDefault(); });
+    inp.addEventListener('input', () => { const v = inp.value; inp.value = ''; for (const c of v) typeCh(c === '’' ? "'" : c); });
+    box.addEventListener('click', () => inp.focus());
+    paint();
+    return { el: h('div', { class: 'typ-wrap' }, box, hint), focus: () => inp.focus(), finish, stats, st };
+  }
+  function typCard(k) {
+    if (!typOn(k)) return null; const p = typProgress(k), g = typGoal(k);
+    return h('section', { class: 'card car-card' }, h('div', { class: 'card-head' }, h('h3', null, 'Typing'), h('span', { class: 'bonus-tag' }, 'Elective')),
+      h('div', { class: 'quest-row' }, h('span', { class: 'quest-e', 'aria-hidden': 'true' }, '⌨️'), h('div', null, h('b', null, p.done + ' of ' + p.total + ' lessons'), h('div', { class: 'small muted' }, p.best ? 'Best speed: ' + p.best.wpm + ' WPM · goal ' + g[0] + ' WPM' : 'Goal: ' + g[0] + ' words per minute at ' + g[1] + '% accuracy'))),
+      bar(Math.round((p.done / p.total) * 100), 'ela'), h('button', { class: 'btn primary sm', onclick: () => { S.typL = null; S.typRun = null; go('typing'); } }, 'Open Typing'));
+  }
+  function viewTyping() {
+    const k = kidById(S.who); if (!k) return viewPicker();
+    if (!Timer.on || Timer.on.kidId !== k.id || Timer.on.subj !== 'type') Timer.start(k.id, 'type');
+    const main = h('main', { class: 'wrap typing' }), T = typDoc(k.id), goal = typGoal(k), p = typProgress(k);
+    if (!typOn(k)) { main.appendChild(h('p', null, 'Typing is turned off. Ask your grown-up.')); return h('div', null, kidBar(), main); }
+    if (S.typL == null) {
+      main.appendChild(h('button', { class: 'btn ghost sm back', onclick: () => go('home') }, '← Dashboard'));
+      main.appendChild(h('header', { class: 'lit-head' }, h('p', { class: 'eyebrow' }, 'Elective'), h('h1', null, '⌨️ Typing'), h('p', { class: 'lede' }, 'Learn to type without looking at the keys. Each lesson adds a few new keys. Pass a lesson with ' + goal[1] + '% accuracy to unlock the next one.')));
+      main.appendChild(h('details', { class: 'card typ-posture' }, h('summary', null, 'How to sit and where to put your fingers'), h('ul', { class: 'points' }, TYP.posture.map((x) => h('li', null, x)))));
+      main.appendChild(h('section', { class: 'card typ-goal' }, h('div', null, h('h3', null, 'Speed check'), h('p', { class: 'small' }, 'Your ' + GRADE_NAME(k.grade) + ' goal: ' + goal[0] + ' words per minute with ' + goal[1] + '% accuracy.' + (p.best ? ' Your best: ' + p.best.wpm + ' WPM at ' + p.best.acc + '%.' : ''))),
+        h('button', { class: 'btn primary sm', onclick: () => { S.typL = 'test'; S.typRun = null; render(); } }, '1-minute speed check')));
+      main.appendChild(h('div', { class: 'car-prog' }, bar(Math.round((p.done / p.total) * 100), 'ela'), h('span', { class: 'small' }, p.done + ' of ' + p.total + ' lessons passed')));
+      main.appendChild(h('ol', { class: 'units' }, TYP.lessons.map((L, i) => {
+        const r = T.l[L.id], open = typOpen(k, i);
+        const st = r && r.ok ? ['mastered', 'Passed · ' + r.acc + '% · ' + r.wpm + ' WPM'] : !open ? ['new', '🔒 Pass the previous lesson first'] : r ? ['trying', 'Best ' + r.acc + '% accuracy'] : ['new', 'Not started'];
+        return h('li', { class: 'unit ' + st[0] }, h('button', { class: 'unit-btn', disabled: open ? null : true, onclick: () => { S.typL = i; S.typRun = null; render(); } }, h('span', { class: 'unit-n' }, 'Lesson ' + (i + 1)), h('span', { class: 'unit-t' }, L.t), h('span', { class: 'watched-tag' }), h('span', { class: 'pill ' + st[0] }, st[1])));
+      })));
+      return h('div', null, kidBar(), main);
+    }
+    main.appendChild(h('button', { class: 'btn ghost sm back', onclick: () => { S.typL = null; S.typRun = null; render(); } }, '← All typing lessons'));
+    const kb = keyboardEl();
+    if (S.typL === 'test') {
+      const run = S.typRun || (S.typRun = {});
+      main.appendChild(h('header', { class: 'lit-head' }, h('p', { class: 'eyebrow' }, 'Typing · Speed check'), h('h1', null, '1-minute speed check'), h('p', { class: 'lede' }, 'The clock starts when you type the first letter. Type as much as you can in one minute. Accuracy matters!')));
+      if (run.res) { main.appendChild(typResult(k, run.res, true)); return h('div', null, kidBar(), main); }
+      const band = TYP.tests[planBand(k.grade)] || TYP.tests[0], text = (band[T.t.length % band.length] + ' ').repeat(3).trim();
+      const clock = h('b', { class: 'typ-clock' }, '1:00');
+      let iv = null; const end = () => { clearInterval(iv); tb.finish(); };
+      const tb = typeBox(text, { kb, onStart: () => { const t0 = Date.now(); iv = setInterval(() => { const left = Math.max(0, 60 - Math.floor((Date.now() - t0) / 1000)); clock.textContent = '0:' + String(left).padStart(2, '0'); if (!document.body.contains(clock)) clearInterval(iv); if (left <= 0) end(); }, 250); },
+        onDone: (s) => { clearInterval(iv); const res = { wpm: s.wpm, acc: s.acc, at: Date.now() }; T.t.push(res); if (T.t.length > 40) T.t.shift(); saveDay(k.id); markAct(k.id, 'fun'); Timer.accrue(); Timer.flush(); checkBadges(k.id); run.res = res; render(); } });
+      main.appendChild(h('section', { class: 'card typ-stage' }, h('div', { class: 'typ-top' }, h('span', { class: 'small muted' }, 'Time left'), clock), tb.el, kb));
+      setTimeout(() => tb.focus(), 60);
+      return h('div', null, kidBar(), main);
+    }
+    const i = S.typL, L = TYP.lessons[i]; const run = S.typRun || (S.typRun = { line: 0, ok: 0, keys: 0, err: 0, ms: 0 });
+    main.appendChild(h('header', { class: 'lit-head' }, h('p', { class: 'eyebrow' }, 'Typing · Lesson ' + (i + 1) + ' of ' + TYP.lessons.length), h('h1', null, L.t), h('p', { class: 'lede' }, L.tip)));
+    if (run.res) { main.appendChild(typResult(k, run.res, false, i)); return h('div', null, kidBar(), main); }
+    const tb = typeBox(L.lines[run.line], { kb, onDone: (s) => {
+      run.ok += s.ok; run.keys += s.keys; run.err += s.err; run.ms += s.ms; run.line++;
+      if (run.line < L.lines.length) { render(); return; }
+      const acc = run.keys ? Math.round(((run.keys - run.err) / run.keys) * 100) : 0, wpm = Math.round((run.ok / 5) / (run.ms / 60000)), ok = acc >= goal[1];
+      const prev = T.l[L.id] || {}; T.l[L.id] = { ok: !!prev.ok || ok, acc: Math.max(prev.acc || 0, acc), wpm: Math.max(prev.wpm || 0, wpm), at: Date.now() };
+      saveDay(k.id); markAct(k.id, 'fun'); Timer.accrue(); Timer.flush(); checkBadges(k.id); run.res = { acc, wpm, ok }; render();
+    } });
+    main.appendChild(h('section', { class: 'card typ-stage' }, h('div', { class: 'typ-top' }, h('span', { class: 'small muted' }, 'Line ' + (run.line + 1) + ' of ' + L.lines.length), h('span', { class: 'small muted' }, 'Backspace fixes a mistake')), tb.el, kb));
+    setTimeout(() => tb.focus(), 60);
+    return h('div', null, kidBar(), main);
+  }
+  function typResult(k, res, test, i) {
+    const goal = typGoal(k), hitSpeed = res.wpm >= goal[0], hitAcc = res.acc >= goal[1];
+    const box = h('section', { class: 'card typ-result' + (test ? '' : res.ok ? ' pass' : ' retry') },
+      h('div', { class: 'typ-nums' }, h('div', null, h('b', null, res.wpm), h('span', null, 'words per minute')), h('div', null, h('b', null, res.acc + '%'), h('span', null, 'accuracy'))),
+      h('p', null, test ? (hitSpeed && hitAcc ? '🎉 You reached your ' + GRADE_NAME(k.grade) + ' goal!' : hitAcc ? 'Great accuracy! Keep practicing lessons and your speed will grow. Goal: ' + goal[0] + ' WPM.' : 'Slow down a little and aim for ' + goal[1] + '% accuracy first. Speed comes next.')
+        : res.ok ? '✓ Lesson passed! The next lesson is unlocked.' : 'Almost! You need ' + goal[1] + '% accuracy to pass. Go a little slower and keep your fingers on the home row.'));
+    const acts = h('div', { class: 'actions' }, h('button', { class: 'btn ' + (test || !res.ok ? 'primary' : 'ghost'), onclick: () => { S.typRun = null; render(); } }, test ? 'Try again' : res.ok ? 'Practice again' : 'Try again'));
+    if (!test && res.ok && i + 1 < TYP.lessons.length) acts.appendChild(h('button', { class: 'btn primary', onclick: () => { S.typL = i + 1; S.typRun = null; render(); } }, 'Next lesson →'));
+    acts.appendChild(h('button', { class: 'btn ghost', onclick: () => { S.typL = null; S.typRun = null; render(); } }, 'All lessons'));
+    box.appendChild(acts);
+    return box;
+  }
+
+  /* ─────────────── Elective rotation ─────────────── */
+  function electiveFor(k, dow) {
+    const code = !!codeProgress(k), typ = typOn(k), wkn = Math.floor(Date.parse(weekStart()) / 6048e5);
+    let x = { 1: 'type', 2: 'code', 3: 'type', 4: 'aifin', 5: 'type' }[dow] || 'type';
+    if (x === 'type' && !typ) x = code ? 'code' : 'aifin';
+    if (x === 'code' && !code) x = typ ? 'type' : 'aifin';
+    if (x === 'aifin') x = wkn % 2 ? 'ai' : 'fin';
+    return x;
+  }
+  const ELECT = {
+    type: ['Typing', () => { S.typL = null; S.typRun = null; go('typing'); }],
+    code: ['Code Lab', () => { S.codeL = null; go('code'); }],
+    ai: ['AI & Me', (k) => go('course', { g: k.grade, s: 'ai' })],
+    fin: ['Money Smart', (k) => go('course', { g: k.grade, s: 'fin' })],
+    read: ['A book', () => go('reading')],
+    span: ['More Spanish', () => { S.es = null; go('spanish'); }]
+  };
+  const electAvail = (k) => Object.keys(ELECT).filter((x) => (x !== 'type' || typOn(k)) && (x !== 'code' || codeProgress(k)));
+
+  /* ─────────────── Theme Weeks (unit studies) ─────────────── */
+  const TW = window.LH_THEMES || [];
+  const twOn = (k) => !!k && TW.length > 0 && (kidPlan(k.id).themes === true || (kidPlan(k.id).themes !== false && k.grade <= 5));
+  const twById = (id) => TW.find((t) => t.id === id);
+  function twTheme() {
+    const f = fam(), wk = weekStart(); f.tw = f.tw || {}; f.tw.pick = f.tw.pick || {};
+    let id = f.tw.pick[wk];
+    if (!id || !twById(id)) {
+      const used = Object.keys(f.tw.pick).sort().map((w) => f.tw.pick[w]);
+      const t = TW.find((x) => !used.includes(x.id)) || TW.slice().sort((a, b) => used.lastIndexOf(a.id) - used.lastIndexOf(b.id))[0];
+      id = t.id; f.tw.pick[wk] = id; saveFamily();
+    }
+    return twById(id);
+  }
+  const twKey = (th) => weekStart() + '|' + th.id;
+  const twPeek = (kidId, th) => ((dayDoc(kidId).tw || {})[twKey(th)]) || { d: {} };
+  function twRec(kidId, th) { const d = dayDoc(kidId); d.tw = d.tw || {}; return d.tw[twKey(th)] || (d.tw[twKey(th)] = { d: {} }); }
+  const twCount = (r) => Object.keys((r && r.d) || {}).length;
+  const twNext = (r) => { const i = [0, 1, 2, 3, 4].find((x) => !((r && r.d) || {})[x]); return i == null ? null : i; };
+  const twWeeksDone = (kidId) => Object.values(dayDoc(kidId).tw || {}).filter((r) => twCount(r) >= 5).length;
+  const ytSearch = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  const seededShuffle = (arr, seed) => { let x = 0; for (const c of seed) x = (x * 31 + c.charCodeAt(0)) >>> 0; return arr.map((v, i) => [((x ^ (i * 2654435761)) >>> 0) % 1000, v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]); };
+  function themeCard(k) {
+    if (!twOn(k)) return null; const th = twTheme(), r = twPeek(k.id, th), n = twCount(r);
+    return h('section', { class: 'card car-card tw-card' }, h('div', { class: 'card-head' }, h('h3', null, 'Theme week'), h('span', { class: 'small muted' }, n + ' of 5 days')),
+      h('div', { class: 'quest-row' }, h('span', { class: 'quest-e', 'aria-hidden': 'true' }, th.e), h('div', null, h('b', null, th.t), h('div', { class: 'small muted' }, th.blurb))),
+      bar(n * 20, th.s), h('button', { class: 'btn primary sm', onclick: () => { S.twDay = null; go('theme'); } }, n >= 5 ? 'Look back at this week' : 'Open theme week'));
+  }
+  function viewTheme() {
+    const k = kidById(S.who); if (!k) return viewPicker();
+    const th = twTheme(); if (!Timer.on || Timer.on.kidId !== k.id || Timer.on.subj !== th.s) Timer.start(k.id, th.s);
+    const main = h('main', { class: 'wrap theme-week' }), r = twPeek(k.id, th);
+    if (S.twDay == null) { const n = twNext(r); S.twDay = n == null ? 4 : n; }
+    const di = S.twDay;
+    main.appendChild(h('button', { class: 'btn ghost sm back', onclick: () => go('home') }, '← Dashboard'));
+    main.appendChild(h('header', { class: 'lit-head tw-head' }, h('p', { class: 'eyebrow' }, 'Theme week · ' + (th.s === 'sci' ? 'Science' : 'Social studies')), h('h1', null, h('span', { 'aria-hidden': 'true' }, th.e + ' '), th.t), h('p', { class: 'lede' }, th.blurb)));
+    main.appendChild(h('div', { class: 'tw-tabs', role: 'tablist' }, [0, 1, 2, 3, 4].map((i) => h('button', { type: 'button', role: 'tab', 'aria-selected': i === di ? 'true' : 'false', class: 'tw-tab' + (i === di ? ' on' : '') + (r.d[i] ? ' done' : ''), onclick: () => { S.twDay = i; render(); } },
+      h('b', null, (r.d[i] ? '✓ ' : '') + 'Day ' + (i + 1)), h('span', null, i < 4 ? th.days[i].t : 'Show what you know')))));
+    const finishDay = (i) => { const rec = twRec(k.id, th); rec.d[i] = Date.now(); saveDay(k.id); markAct(k.id, 'theme'); Timer.accrue(); Timer.flush(); checkBadges(k.id);
+      if (twCount(rec) >= 5) { confetti(); toast('Theme week complete! 🎉'); } else toast('Day ' + (i + 1) + ' done!'); const n = twNext(rec); S.twDay = n == null ? i : n; render(); };
+    if (di < 4) {
+      const d = th.days[di], older = k.grade >= 4;
+      main.appendChild(h('section', { class: 'card tw-step' }, h('h2', { class: 'mini' }, '📖 Read: ' + d.t), h('p', { class: 'tw-read' }, d.read),
+        older && d.deep ? h('div', { class: 'tw-deep' }, h('h3', { class: 'mini' }, 'Go deeper'), h('p', null, d.deep)) : null,
+        Player.synth ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => say(d.read + (older && d.deep ? ' ' + d.deep : ''), 0.92) }, icon('voice'), ' Read it to me') : null));
+      main.appendChild(h('section', { class: 'card tw-step' }, h('h2', { class: 'mini' }, '🎬 Watch'), h('p', { class: 'small' }, 'Watch one short video (under 10 minutes) with a grown-up. Good channels: SciShow Kids, Crash Course Kids, National Geographic Kids, PBS. A grown-up should pick the video.'),
+        h('a', { class: 'btn ghost sm', href: ytSearch(d.vid), target: '_blank', rel: 'noopener noreferrer' }, 'Find a video: ' + d.vid + ' ↗')));
+      main.appendChild(h('section', { class: 'card tw-step' }, h('h2', { class: 'mini' }, '✂️ Make: ' + d.make.t), h('h3', { class: 'mini' }, 'You need'), h('ul', { class: 'points' }, d.make.need.map((x) => h('li', null, x))), h('h3', { class: 'mini' }, 'Steps'), h('ol', { class: 'points' }, d.make.steps.map((x) => h('li', null, x)))));
+      main.appendChild(h('div', { class: 'actions tw-finish' }, r.d[di] ? h('span', { class: 'done-pill' }, '✓ Day ' + (di + 1) + ' done') : h('button', { class: 'btn primary', onclick: () => finishDay(di) }, 'I read, watched and made it! Finish Day ' + (di + 1) + ' ✓')));
+      return h('div', null, kidBar(), main);
+    }
+    const qz = r.quiz, ans = S.twAns && S.twAns.id === twKey(th) ? S.twAns : (S.twAns = { id: twKey(th), a: {} });
+    const qs = th.quiz.map((q) => ({ q: q[0], a: q[1], opts: seededShuffle(q.slice(1), q[0]) }));
+    const sec = h('section', { class: 'card tw-step tw-quiz' }, h('h2', { class: 'mini' }, '🧠 Show what you know'), h('p', { class: 'small' }, qz ? 'You scored ' + qz.score + '%. Here are the answers.' : 'Answer the questions about this week\'s theme, then check your answers.'));
+    qs.forEach((q, qi) => {
+      const fs = h('fieldset', { class: 'tw-q' }, h('legend', null, (qi + 1) + '. ' + q.q));
+      q.opts.forEach((o) => { const right = o === q.a, chosen = qz ? (qz.a || {})[qi] === o : ans.a[qi] === o;
+        fs.appendChild(h('label', { class: 'tw-opt' + (qz ? (right ? ' right' : chosen ? ' wrong' : '') : '') }, h('input', { type: 'radio', name: 'twq' + qi, value: o, disabled: qz ? true : null, checked: chosen ? true : null, onchange: () => { ans.a[qi] = o; } }), ' ' + o + (qz && right ? ' ✓' : ''))); });
+      sec.appendChild(fs);
+    });
+    if (!qz) sec.appendChild(h('button', { class: 'btn primary', onclick: () => {
+      if (Object.keys(ans.a).length < qs.length) { toast('Answer every question first.'); return; }
+      const right = qs.filter((q, qi) => ans.a[qi] === q.a).length; const rec = twRec(k.id, th); rec.quiz = { score: Math.round((right / qs.length) * 100), a: Object.assign({}, ans.a), at: Date.now() }; saveDay(k.id); render(); } }, 'Check my answers'));
+    main.appendChild(sec);
+    main.appendChild(h('section', { class: 'card tw-step' }, h('h2', { class: 'mini' }, '🎤 Show and tell'), h('p', null, 'Show your family your favorite thing you made this week. Tell them 3 facts you learned about ' + th.t.toLowerCase() + ' and one question you still wonder about.')));
+    main.appendChild(h('div', { class: 'actions tw-finish' }, r.d[4] ? h('span', { class: 'done-pill' }, '✓ Theme week finished') : h('button', { class: 'btn primary', disabled: qz ? null : true, onclick: () => finishDay(4) }, qz ? 'I did show and tell! Finish the week ✓' : 'Check your quiz answers first')));
+    return h('div', null, kidBar(), main);
+  }
+  function pElectives() {
+    const wrap = h('section', null);
+    const th = twTheme(), wk = weekStart(), f = fam();
+    const tbox = h('article', { class: 'card' }, h('h2', null, 'Theme weeks'),
+      h('p', { class: 'small' }, 'Each week is a science or social studies theme. Days 1–4: read, watch one short video, and make something hands-on. Day 5: a quick quiz and show-and-tell. Time counts toward science or social studies. On by default for grades 1–5.'),
+      h('p', { class: 'small muted' }, 'Videos open as a YouTube search, so please pick and preview the video with your child.'),
+      h('div', { class: 'grade-switch' }, h('label', { for: 'tw-pick' }, 'This week\'s theme'), h('select', { id: 'tw-pick', onchange: (e) => { f.tw.pick[wk] = e.target.value; saveFamily(); toast('This week\'s theme is now ' + twById(e.target.value).t + '.'); render(); } }, TW.map((t) => h('option', { value: t.id, selected: t.id === th.id ? true : null }, t.e + ' ' + t.t + (t.s === 'sci' ? ' (science)' : ' (social studies)'))))));
+    kids().forEach((k) => {
+      const on = twOn(k), r = twPeek(k.id, th);
+      tbox.appendChild(h('div', { class: 'code-kid' }, h('div', { class: 'card-head' }, h('h3', null, k.name + ' · ' + GRADE_NAME(k.grade)),
+        h('label', { class: 'check small' }, h('input', { type: 'checkbox', checked: on ? true : null, onchange: (e) => { k.plan = Object.assign(kidPlan(k.id), { themes: e.target.checked }); saveFamily(); render(); } }), ' Theme weeks')),
+        on ? h('p', { class: 'small' }, 'This week: ' + twCount(r) + ' of 5 days' + (r.quiz ? ' · quiz ' + r.quiz.score + '%' : '') + ' · ' + twWeeksDone(k.id) + ' theme week' + (twWeeksDone(k.id) === 1 ? '' : 's') + ' finished in all') : h('p', { class: 'small muted' }, 'Off')));
+    });
+    const past = Object.keys(f.tw.pick).filter((w) => w < wk).sort().reverse().slice(0, 8);
+    if (past.length) tbox.appendChild(h('details', null, h('summary', null, 'Past theme weeks'), h('ul', { class: 'points small' }, past.map((w) => { const t = twById(f.tw.pick[w]); return h('li', null, fmtDate(w) + ': ' + (t ? t.e + ' ' + t.t : '—') + ' · ' + kids().map((k) => k.name + ' ' + twCount((dayDoc(k.id).tw || {})[w + '|' + f.tw.pick[w]]) + '/5').join(', ')); }))));
+    wrap.appendChild(tbox);
+    const ybox = h('article', { class: 'card' }, h('h2', null, 'Typing & the elective rotation'),
+      h('p', { class: 'small' }, 'Every day\'s plan has one elective: Monday Typing · Tuesday Code Lab · Wednesday Typing · Thursday AI & Me or Money Smart (alternating weeks) · Friday Typing. Your child can choose another elective from the plan.'),
+      h('p', { class: 'small muted' }, 'Typing teaches touch typing from the home row up, with an on-screen keyboard that shows which finger to use. Goals by grade band: grades 1–2: 8 WPM, 3–5: 15 WPM, 6–8: 25 WPM, 9–12: 35 WPM. Time is logged as Keyboarding.'));
+    kids().forEach((k) => {
+      const on = typOn(k), p = on ? typProgress(k) : null;
+      ybox.appendChild(h('div', { class: 'code-kid' }, h('div', { class: 'card-head' }, h('h3', null, k.name),
+        h('label', { class: 'check small' }, h('input', { type: 'checkbox', checked: kidPlan(k.id).typing !== false ? true : null, onchange: (e) => { k.plan = Object.assign(kidPlan(k.id), { typing: e.target.checked }); saveFamily(); render(); } }), ' Typing')),
+        p ? h('p', { class: 'small' }, p.done + ' of ' + p.total + ' lessons passed' + (p.best ? ' · best speed ' + p.best.wpm + ' WPM at ' + p.best.acc + '% (goal ' + typGoal(k)[0] + ')' : ' · no speed check yet')) : h('p', { class: 'small muted' }, 'Off')));
+    });
+    wrap.appendChild(ybox);
+    return wrap;
   }
 
   function questProgress(kidId) { const a = questDoc(kidId).active; if (!a) return null; const q = questById(a.id); if (!q) return null; const done = q.steps.filter((s, i) => a.steps[i]).length; return { q, a, done, total: q.steps.length, next: q.steps.findIndex((s, i) => !a.steps[i]) }; }

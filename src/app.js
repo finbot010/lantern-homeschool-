@@ -31,7 +31,7 @@
   ];
   const EXTRA = [
     { k: 'read', n: 'Independent reading' }, { k: 'pe', n: 'Physical education' }, { k: 'art', n: 'Art & music' },
-    { k: 'field', n: 'Field trip' }, { k: 'life', n: 'Life skills' }, { k: 'span', n: 'Spanish' }, { k: 'quest', n: 'Projects (Quests)' }, { k: 'cte', n: 'Career & technical (trades)' }, { k: 'code', n: 'Coding' }, { k: 'other', n: 'Other' }
+    { k: 'field', n: 'Field trip' }, { k: 'life', n: 'Life skills' }, { k: 'span', n: 'Spanish' }, { k: 'quest', n: 'Projects (Quests)' }, { k: 'cte', n: 'Career & technical (trades)' }, { k: 'code', n: 'Coding' }, { k: 'type', n: 'Keyboarding' }, { k: 'other', n: 'Other' }
   ];
   const SUBJ_NAME = Object.fromEntries([...SUBJ, ...EXTRA].map((s) => [s.k, s.n]));
   const COLORS = ['#3461C1', '#C2453A', '#2F8A57', '#7B4FA6', '#C27A12', '#1F8A8A', '#B23A7A', '#5B6B2F'];
@@ -60,7 +60,10 @@
     { id: 'weekly', n: 'Friday champion', d: 'Scored 80% or more on 4 weekly quizzes' },
     { id: 'trades', n: 'Trades explorer', d: 'Finished a Career Paths trade pathway' },
     { id: 'coder', n: 'Young coder', d: 'Finished 5 Code Lab lessons' },
-    { id: 'hablo', n: '¡Hablo español!', d: 'Mastered every Spanish 2 lesson' }
+    { id: 'hablo', n: '¡Hablo español!', d: 'Mastered every Spanish 2 lesson' },
+    { id: 'wordday', n: 'Word wizard', d: 'Did 20 Words of the Day' },
+    { id: 'typist', n: 'Keyboard pro', d: 'Passed 10 typing lessons' },
+    { id: 'themer', n: 'Theme explorer', d: 'Finished 3 theme weeks' }
   ];
 
   /* ─────────────── tiny helpers ─────────────── */
@@ -287,6 +290,7 @@
     const dd = dayDoc(kidId); earn('planner', Object.values(dd.days || {}).filter((r) => r.celebrated).length >= 5); earn('thinker', Object.keys(dd.con || {}).length >= 4); earn('quest', ((dd.q || {}).hist || []).length >= 1);
     { const cd = dd.code || {}, L = window.LH_CODE || { blocks: [], python: [] }; const nb = L.blocks.filter((x) => { const r = (cd.b || {})[x.id]; return r && r.best >= pass && (r.un || r.cdo); }).length; const np = L.python.filter((x) => x.ex.every((e) => (((cd.p || {})[x.id] || {})[e.id] || {}).ok)).length; earn('coder', nb + np >= 5); }
     earn('trades', Object.values(dd.car || {}).some((t) => t && t.done));
+    earn('wordday', ((lit.wod || {}).n || 0) >= 20); earn('typist', Object.values((dd.typ || {}).l || {}).filter((x) => x && x.ok).length >= 10); earn('themer', twWeeksDone(kidId) >= 3);
     earn('weekly', Object.values(dd.weeks || {}).filter((w) => w.quiz && w.quiz.first.score >= 80).length >= 4);
     if (got.length) { saveKid(kidId); got.forEach((id) => { toast('Badge earned: ' + BADGES.find((b) => b.id === id).n, 'badge'); THEMES.filter((t) => t.b === id).forEach((t) => toast('New background unlocked: ' + t.n + '! Pick it in My themes.', 'badge')); }); }
   }
@@ -337,7 +341,7 @@
     const root = $('#app'); root.innerHTML = '';
     const scr = {
       loading: viewLoading, auth: viewAuth, setup: viewSetup, picker: viewPicker, pin: viewPin,
-      home: viewKidHome, course: viewCourse, lesson: viewLesson, quiz: viewQuiz, result: viewResult, parent: viewParent, spell: viewSpell, reading: viewReading, journal: viewJournal, spanish: viewSpanish, mq: viewMQ, conundrum: viewConundrum, quest: viewQuest, career: viewCareer, code: viewCode
+      home: viewKidHome, course: viewCourse, lesson: viewLesson, quiz: viewQuiz, result: viewResult, parent: viewParent, spell: viewSpell, reading: viewReading, journal: viewJournal, spanish: viewSpanish, mq: viewMQ, conundrum: viewConundrum, quest: viewQuest, career: viewCareer, code: viewCode, typing: viewTyping, theme: viewTheme
     }[S.screen] || viewPicker;
     if (S.who) Player.applyKid(S.who);
     root.appendChild(scr());
@@ -575,7 +579,7 @@
         h('div', { class: 'stat-row' },
           stat(st + (st === 1 ? ' day' : ' days'), 'streak'), stat(fmtHours(wk) + ' / ' + goalFor(k.id) + ' h', 'this week'), stat(Object.keys(kd.badges || {}).length + '/' + BADGES.length, 'badges')),
         settings().freeRoam ? h('div', { class: 'grade-switch' }, h('label', { for: 'gsel' }, 'Grade'), h('select', { id: 'gsel', onchange: (e) => { S.view.grade = Number(e.target.value); render(); } }, Array.from({ length: 12 }, (_, i) => h('option', { value: i + 1, selected: g === i + 1 ? true : null }, GRADE_NAME(i + 1) + (i + 1 === k.grade ? ' (my grade)' : ''))))) : null)));
-    if (g === k.grade) { main.appendChild(todayCard(k)); main.appendChild(h('div', { class: 'two-col' }, weekCard(k), questCard(k))); if (carOn(k)) main.appendChild(carCard(k)); const cc = codeCard(k); if (cc) main.appendChild(cc); }
+    if (g === k.grade) { main.appendChild(todayCard(k)); main.appendChild(h('div', { class: 'two-col' }, weekCard(k), questCard(k))); const tc = themeCard(k); if (tc) main.appendChild(tc); if (carOn(k)) main.appendChild(carCard(k)); const cc = codeCard(k), yc = typCard(k); if (cc || yc) main.appendChild(h('div', { class: 'two-col' }, cc, yc)); }
     main.appendChild(h('h2', { class: 'sec' }, 'Your subjects'));
     main.appendChild(h('div', { class: 'subjects' }, SUBJ.map((s, i) => {
       const c = course(g, s.k), cs = gs.courses[i]; const nextU = cs.next >= 0 ? c.u[cs.next] : null;
@@ -633,6 +637,7 @@
     const id = g + '-' + s + '-' + i; const kd = kidDoc(kidId); const path = coursePath(c), pos = path.indexOf(i), prevI = pos > 0 ? path[pos - 1] : null, nextI = pos < path.length - 1 ? path[pos + 1] : null;
     if (!kd.viewed[id]) { kd.viewed[id] = Date.now(); saveKid(kidId); checkBadges(kidId); }
     if (!Timer.on || Timer.on.kidId !== kidId || Timer.on.subj !== s) Timer.start(kidId, s);
+    if (s === 'ai' || s === 'fin') markAct(kidId, 'fun');
     const st = unitStatus(kidId, g, s, i); const res = (u.r || []).concat(c.r.filter((r) => !(u.r || []).some((x) => x[1] === r[1]))).slice(0, 3);
     const main = h('main', { class: 'wrap lesson' },
       h('button', { class: 'btn ghost sm back', onclick: () => go('course', { g, s }) }, '← ' + c.t),
@@ -723,7 +728,7 @@
 
   /* ── parent portal ── */
   function viewParent() {
-    const tabs = [['overview', 'Overview'], ['week', 'Weekly check-in'], ['reports', 'Report cards'], ['hours', 'Hours log'], ['literacy', 'Reading & languages'], ['curriculum', 'Curriculum'], ['careers', 'Careers & coding'], ['tutor', 'AI tutor'], ['settings', 'Settings']];
+    const tabs = [['overview', 'Overview'], ['week', 'Weekly check-in'], ['reports', 'Report cards'], ['hours', 'Hours log'], ['literacy', 'Reading & languages'], ['curriculum', 'Curriculum'], ['careers', 'Electives & careers'], ['tutor', 'AI tutor'], ['settings', 'Settings']];
     const main = h('main', { class: 'wrap' }, modeBanner(),
       h('nav', { class: 'tabs', role: 'tablist' }, tabs.map(([k, n]) => h('button', { role: 'tab', 'aria-selected': S.ptab === k ? 'true' : 'false', class: 'tab' + (S.ptab === k ? ' on' : ''), onclick: () => { S.ptab = k; render(); } }, n))));
     const body = { overview: pOverview, week: pWeek, reports: pReports, hours: pHours, literacy: pLiteracy, curriculum: pCurriculum, careers: pCareers, tutor: pTutor, settings: pSettings }[S.ptab]();
@@ -1296,7 +1301,7 @@
     go('spell', { play: 1 });
   }
   function spellAnswer(val) {
-    const sp = S.sp, w = sp.words[sp.at][0]; val = String(val || '').trim();
+    const sp = S.sp, w = sp.words[sp.at][0]; val = normSp(val);
     if (!val) return;
     if (sp.phase === 'fix') { if (val.toLowerCase() === w.toLowerCase()) spellNext(); else { sp.fixErr = true; render(); } return; }
     sp.last = val;
@@ -1340,6 +1345,7 @@
     main.appendChild(h('header', { class: 'lit-head' }, h('p', { class: 'eyebrow' }, 'Spelling'), h('h1', null, 'Spelling practice'),
       h('p', { class: 'lede' }, 'Listen to each word in a sentence, then type it. Words you miss come back for review a few days later until you\'ve got them.'),
       h('div', { class: 'grade-switch' }, h('label', { for: 'sp-g' }, 'Word lists for'), h('select', { id: 'sp-g', onchange: (e) => { L.sg = Number(e.target.value); saveLit(k.id); render(); } }, Array.from({ length: maxG }, (_, i) => h('option', { value: i + 1, selected: g === i + 1 ? true : null }, GRADE_NAME(i + 1) + (i + 1 === k.grade ? ' (my grade)' : '')))))));
+    { const wc = wodCard(k); if (wc) main.appendChild(wc); }
     if (!Player.synth) main.appendChild(h('div', { class: 'banner' }, 'This browser can\'t read words aloud, so each word will flash for a few seconds instead. Look at it, then type it from memory.'));
     const due = trickyDue(k.id), allT = Object.keys(L.tricky || {});
     if (allT.length) main.appendChild(h('article', { class: 'card tricky-card' }, h('div', null, h('h3', null, 'My tricky words'), h('p', { class: 'muted small' }, due.length ? due.length + ' ready to review today · ' + allT.length + ' on your list' : 'Nothing due today. ' + allT.length + ' word' + (allT.length === 1 ? '' : 's') + ' will come back soon.')),
@@ -1864,8 +1870,9 @@
   const checkState = (kidId, key) => ((dayDoc(kidId).checks || {})[key]) || null;
 
   /* today's plan: built once per day from where the learner is, sized to the grade band */
+  const PLAN_V = 2;
   function buildPlan(k) {
-    const r = dayRec(k.id); if (r.plan) return r.plan;
+    const r = dayRec(k.id); if (r.plan && r.pv === PLAN_V) return r.plan;
     const g = k.grade, pb = planBand(g), dow = new Date().getDay(), doy = Math.floor(Date.now() / 864e5);
     const items = [];
     if (dueChecks(k.id).length) items.push({ id: 'warm', kind: 'warm', t: 'Warm-up: quick check on past lessons', min: 5 });
@@ -1875,20 +1882,23 @@
       if (n >= want) break; const nx = nextUnitFor(k, s); if (!nx) continue;
       items.push({ id: 'u:' + nx.key, kind: 'unit', key: nx.key, t: nx.t, min: [20, 25, 25, 30][pb] }); n++;
     }
+    if (twOn(k) && dow >= 1 && dow <= 5) { const th = twTheme(), nt = twNext(twPeek(k.id, th));
+      if (nt != null) items.push({ id: 'theme', kind: 'theme', t: 'Theme week ' + th.e + ' ' + th.t + ': ' + (nt < 4 ? 'Day ' + (nt + 1) + ', ' + th.days[nt].t : 'Day 5, show what you know'), min: [25, 25, 30, 30][pb] }); }
     if (dow === 2 || dow === 4) { const qp = questProgress(k.id);
       if (qp && qp.next >= 0) items.push({ id: 'quest', kind: 'quest', t: 'Quest: ' + qp.q.steps[qp.next].t, min: [15, 20, 25, 30][pb] });
       else if (!qp && !(questDoc(k.id).hist || []).length) items.push({ id: 'quest', kind: 'quest', t: 'Choose your first Quest', min: 10 }); }
     if ((dow === 1 || dow === 3) && carOn(k)) { const cn = carNext(k); if (cn) items.push({ id: 'trade', kind: 'trade', t: 'Trades: ' + cn.m.t, min: [15, 20, 20, 25][pb] }); }
     items.push({ id: 'read', kind: 'read', t: 'Read a book', min: [15, 20, 25, 30][pb] });
     if (pb < 3 || trickyDue(k.id).length) items.push({ id: 'spell', kind: 'spell', t: trickyDue(k.id).length ? 'Spelling: review tricky words' : 'Spelling practice', min: 10 });
+    if ((SPELL[k.grade] || []).length) items.push({ id: 'wod', kind: 'wod', t: 'Word of the Day: hear it, spell it', min: 2 });
     const wk = weekStart(), cu = conundrumFor(k);
     if (dow === 3 && cu && !(dayDoc(k.id).con || {})[cu.id]) items.push({ id: 'con', kind: 'con', t: 'Conundrum of the week: ' + cu.t, min: 15 });
     else if (pb > 0 || [1, 3, 5].includes(dow)) items.push({ id: 'write', kind: 'write', t: 'Journal: write about today\'s prompt', min: [10, 10, 15, 15][pb] });
     items.push({ id: 'span', kind: 'span', t: langDue(k.id).length ? 'Spanish: review words' : 'Spanish practice', min: 10 });
-    if (pb > 0) items.push({ id: 'fun', kind: 'fun', t: 'Fun pick: you choose!', min: [0, 10, 10, 20][pb] });
+    { const el = electiveFor(k, dow); items.push({ id: 'fun', kind: 'fun', el, t: 'Elective: ' + ELECT[el][0], min: [10, 10, 15, 20][pb] }); }
     if (dow === WQ_DAY) items.push({ id: 'wq', kind: 'wq', t: 'Weekly quiz: everything you learned this week', min: [10, 10, 15, 15][pb] });
     else items.push({ id: 'chal', kind: 'chal', t: 'Daily challenge (5 questions)', min: 5 });
-    r.plan = items; r.wk = wk; saveDay(k.id);
+    r.plan = items; r.pv = PLAN_V; r.wk = wk; saveDay(k.id);
     return items;
   }
   // The next lesson in a subject follows the difficulty path. A lesson only comes back on purpose:
@@ -1922,6 +1932,9 @@
     if (it.kind === 'span') { S.es = null; return go('spanish'); }
     if (it.kind === 'con') return go('conundrum');
     if (it.kind === 'quest') return go('quest');
+    if (it.kind === 'wod') { S.sp = null; return go('spell'); }
+    if (it.kind === 'theme') { S.twDay = null; return go('theme'); }
+    if (it.kind === 'fun' && it.el && ELECT[it.el]) return ELECT[it.el][1](k);
     if (it.kind === 'trade') { const cn = carNext(k); S.carT = cn ? CAR.tracks.indexOf(cn.tr) : 0; S.carM = cn ? cn.i : null; return go('career'); }
   }
   function todayCard(k) {
@@ -1939,7 +1952,12 @@
     items.forEach((it) => {
       const ok = itemDone(k, it);
       const li = h('li', { class: 'plan-item' + (ok ? ' done' : '') }, h('span', { class: 'tick', 'aria-hidden': 'true' }, ok ? '✓' : ''), h('span', { class: 'pi-t' }, it.t, h('small', null, ' · ' + it.min + ' min')));
-      if (it.kind === 'fun') {
+      if (it.kind === 'fun' && it.el && ELECT[it.el]) {
+        li.appendChild(ok ? h('span', { class: 'small muted' }, 'Done') : h('span', { class: 'fun-picks' },
+          h('button', { type: 'button', class: 'btn primary xs', onclick: () => ELECT[it.el][1](k) }, 'Start'),
+          h('details', { class: 'el-more' }, h('summary', null, 'Choose another'), h('span', { class: 'el-chips' }, electAvail(k).filter((x) => x !== it.el).map((x) => h('button', { type: 'button', class: 'chip-btn', onclick: () => ELECT[x][1](k) }, ELECT[x][0])))),
+          h('button', { type: 'button', class: 'btn ghost xs', onclick: () => { markAct(k.id, 'fun'); render(); } }, 'I did it ✓')));
+      } else if (it.kind === 'fun') {
         li.appendChild(ok ? h('span', { class: 'small muted' }, 'Done') : h('span', { class: 'fun-picks' },
           [['Code Lab', () => { S.codeL = null; go('code'); }], ['AI & Me', () => go('course', { g: k.grade, s: 'ai' })], ['Money Smart', () => go('course', { g: k.grade, s: 'fin' })], ['A book', () => go('reading')], ['More Spanish', () => { S.es = null; go('spanish'); }]].map(([n, f]) => h('button', { type: 'button', class: 'chip-btn', onclick: f }, n)),
           h('button', { type: 'button', class: 'btn ghost xs', onclick: () => { markAct(k.id, 'fun'); render(); } }, 'I did it ✓')));
@@ -2351,6 +2369,7 @@
       wrap.appendChild(box);
     });
     wrap.appendChild(pCode());
+    wrap.appendChild(pElectives());
     return wrap;
   }
 
@@ -2552,6 +2571,300 @@
         !p ? h('p', { class: 'small muted' }, 'Off') : h('p', { class: 'small' }, (p.t === 'blocks' ? '🧩 Blocks' : '🐍 Python') + ' · ' + p.done + ' of ' + p.total + ' lessons complete' + (p.done < p.total ? ' · next: ' + (p.list.find((L) => !(p.t === 'blocks' ? bDone(codeDoc(k.id).b[L.id]) : pDone(k.id, L))) || {}).t : ''))));
     });
     return box;
+  }
+
+  /* ─────────────── Word of the Day (one new spelling word a day) ─────────────── */
+  const normSp = (v) => String(v || '').trim().replace(/[‘’]/g, "'");
+  const wodPool = (g) => (SPELL[g] || []).flatMap((l) => l.w.map((x) => ({ w: x[0], s: x[1], id: l.id })));
+  function wodToday(k) {
+    const L = litDoc(k.id), t = todayStr(); L.wod = L.wod || { hist: {}, streak: 0, n: 0 }; const W = L.wod; W.hist = W.hist || {};
+    if (W.day === t && W.w) return W;
+    const sp = L.spell || {}, pass = settings().passMark; let cand = null;
+    for (let g = k.grade; g <= 12 && !cand; g++) {
+      const pool = wodPool(g).filter((x) => !W.hist[x.w]); if (!pool.length) continue;
+      const ids = [...new Set(pool.map((x) => x.id))], fresh = ids.find((id) => !((sp[id] || {}).best >= pass)) || ids[0];
+      cand = pool.filter((x) => x.id === fresh);
+    }
+    if (!cand) { W.hist = {}; cand = wodPool(k.grade); }
+    if (!cand || !cand.length) return null;
+    const p = cand[Math.floor(Date.now() / 864e5) % cand.length];
+    Object.assign(W, { day: t, w: p.w, s: p.s, id: p.id, ok: null, fix: false, done: false }); saveLit(k.id);
+    return W;
+  }
+  function wodFinish(k, W, firstTry) {
+    const L = litDoc(k.id), y = (() => { const d = new Date(); d.setDate(d.getDate() - 1); return todayStr(d); })();
+    W.streak = W.last === y ? (W.streak || 0) + 1 : W.last === W.day ? (W.streak || 1) : 1; W.last = W.day; W.done = true; W.ok = firstTry; W.hist[W.w] = W.day; W.n = (W.n || 0) + 1;
+    if (!firstTry) { L.tricky = L.tricky || {}; const t = L.tricky[W.w]; L.tricky[W.w] = { id: W.id, box: 0, due: addDays(1), miss: ((t && t.miss) || 0) + 1 }; }
+    saveLit(k.id); markAct(k.id, 'wod'); checkBadges(k.id);
+  }
+  function wodCard(k) {
+    const W = wodToday(k); if (!W) return null;
+    const head = h('div', { class: 'card-head' }, h('div', null, h('p', { class: 'eyebrow' }, 'Word of the Day'), h('h3', null, W.done ? W.w : 'Can you spell today\'s word?')), W.streak > 1 && W.last ? h('span', { class: 'wod-streak', title: 'Days in a row' }, '🔥 ' + W.streak + ' days') : null);
+    const box = h('section', { class: 'card wod-card' + (W.done ? ' done' : '') }, head);
+    if (W.done) {
+      box.appendChild(h('p', null, W.s));
+      box.appendChild(h('p', { class: 'small ' + (W.ok ? 'good' : 'muted') }, W.ok ? '✓ You spelled it on the first try! A new word comes tomorrow.' : 'You practiced it. It\'s on your tricky words list so it will come back for review.'));
+      if (Player.synth) box.appendChild(h('button', { type: 'button', class: 'btn ghost sm', onclick: () => say(W.w + '. ' + W.s, 0.85) }, icon('voice'), ' Hear it again'));
+      return box;
+    }
+    const hear = () => say(W.w + '. ' + W.s + ' ' + W.w + '.', 0.8);
+    const inp = h('input', { type: 'text', class: 'wod-in', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'Type the word of the day' });
+    const msg = h('p', { class: 'small', 'aria-live': 'polite' });
+    const check = () => {
+      const v = normSp(inp.value); if (!v) { inp.focus(); return; }
+      const right = v.toLowerCase() === W.w.toLowerCase();
+      if (W.fix) { if (right) { wodFinish(k, W, false); toast('Nice fix! See you tomorrow for a new word.'); render(); } else { msg.textContent = 'Not quite. Look carefully: ' + W.w; inp.select(); } return; }
+      if (right) { wodFinish(k, W, true); toast('✓ Correct! Word of the Day done.'); render(); return; }
+      W.fix = true; saveLit(k.id); render();
+    };
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+    box.appendChild(h('p', { class: 'wod-sent' }, blankOut(W.s, W.w)));
+    if (W.fix) box.appendChild(h('div', { class: 'wod-fix' }, h('p', { class: 'small' }, 'Almost! The word is:'), h('p', { class: 'wod-word' }, W.w), h('p', { class: 'small muted' }, 'Type it correctly to finish. It will come back on your tricky words list.')));
+    const peek = h('button', { type: 'button', class: 'btn ghost sm', onclick: () => { peek.textContent = W.w; setTimeout(() => { peek.textContent = 'Show me the word (3 seconds)'; }, 3000); } }, 'Show me the word (3 seconds)');
+    box.appendChild(h('div', { class: 'actions' }, Player.synth ? h('button', { type: 'button', class: 'btn ghost sm', onclick: hear }, icon('voice'), ' Hear the word') : (W.fix ? null : peek), inp, h('button', { type: 'button', class: 'btn primary sm', onclick: check }, 'Check')));
+    box.appendChild(msg);
+    return box;
+  }
+
+  /* ─────────────── Typing (elective) ─────────────── */
+  const TYP = window.LH_TYPING || { lessons: [], tests: [[]], goals: [[8, 85]], posture: [] };
+  const typOn = (k) => !!k && TYP.lessons.length > 0 && kidPlan(k.id).typing !== false;
+  const typDoc = (kidId) => { const d = dayDoc(kidId); d.typ = d.typ || {}; d.typ.l = d.typ.l || {}; d.typ.t = d.typ.t || []; return d.typ; };
+  const typGoal = (k) => TYP.goals[planBand(k.grade)] || TYP.goals[0];
+  const typPassed = (kidId, L) => !!(typDoc(kidId).l[L.id] || {}).ok;
+  const typOpen = (k, i) => i === 0 || settings().freeRoam || typPassed(k.id, TYP.lessons[i - 1]);
+  function typProgress(k) {
+    const T = typDoc(k.id), done = TYP.lessons.filter((L) => typPassed(k.id, L)).length;
+    const best = T.t.reduce((a, t) => (!a || t.wpm > a.wpm ? t : a), null);
+    return { done, total: TYP.lessons.length, best, next: TYP.lessons.findIndex((L) => !typPassed(k.id, L)) };
+  }
+  const KB_ROWS = ['1234567890', 'qwertyuiop', 'asdfghjkl;', 'zxcvbnm,./'];
+  const FINGER = {}; ['1qaz', '2wsx', '3edc', '45rtfgvb', '67yuhjnm', '8ik,', '9ol.', '0p;/'].forEach((s, i) => { for (const c of s) FINGER[c] = i; }); FINGER[' '] = 8;
+  const FINGER_NAME = ['left pinky', 'left ring finger', 'left middle finger', 'left index finger', 'right index finger', 'right middle finger', 'right ring finger', 'right pinky', 'thumb'];
+  const SHIFTED = { '?': '/', '!': '1', ':': ';' };
+  function keyFor(ch) { if (ch === ' ') return { k: ' ', sh: false }; if (SHIFTED[ch]) return { k: SHIFTED[ch], sh: true }; const lo = ch.toLowerCase(); return { k: lo, sh: ch !== lo }; }
+  function fingerTip(ch) { const kf = keyFor(ch), f = FINGER[kf.k]; if (f == null) return ''; return 'use your ' + FINGER_NAME[f] + (kf.sh ? ' + Shift (' + (f < 4 ? 'right' : 'left') + ' pinky)' : ''); }
+  function keyboardEl() {
+    const kb = h('div', { class: 'kb', 'aria-hidden': 'true' });
+    KB_ROWS.forEach((row, ri) => {
+      const r = h('div', { class: 'kb-row r' + ri });
+      if (ri === 3) r.appendChild(h('span', { class: 'kb-key wide f0', 'data-k': 'shiftL' }, 'Shift'));
+      for (const c of row) r.appendChild(h('span', { class: 'kb-key f' + FINGER[c] + (c === 'f' || c === 'j' ? ' bump' : ''), 'data-k': c }, /[a-z]/.test(c) ? c.toUpperCase() : c));
+      if (ri === 3) r.appendChild(h('span', { class: 'kb-key wide f7', 'data-k': 'shiftR' }, 'Shift'));
+      kb.appendChild(r);
+    });
+    kb.appendChild(h('div', { class: 'kb-row' }, h('span', { class: 'kb-key space f8', 'data-k': ' ' }, 'space')));
+    kb.appendChild(h('div', { class: 'kb-legend small' }, ['L pinky', 'L ring', 'L middle', 'L index', 'R index', 'R middle', 'R ring', 'R pinky', 'Thumbs'].map((n, i) => h('span', { class: 'kb-lg f' + i }, n))));
+    return kb;
+  }
+  function highlightKey(kb, ch) {
+    kb.querySelectorAll('.kb-key.next').forEach((e) => e.classList.remove('next'));
+    if (ch == null) return; const kf = keyFor(ch), f = FINGER[kf.k];
+    kb.querySelectorAll('.kb-key').forEach((e) => { const d = e.getAttribute('data-k'); if (d === kf.k || (kf.sh && d === (f < 4 ? 'shiftR' : 'shiftL'))) e.classList.add('next'); });
+  }
+  function typeBox(text, opt) {
+    const spans = [...text].map((c) => h('span', { class: 'tc' + (c === ' ' ? ' sp' : '') }, c));
+    const st = { pos: 0, keys: 0, err: 0, t0: 0, t1: 0, done: false };
+    const inp = h('input', { class: 'typ-input', type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', 'aria-label': 'Type the text shown' });
+    const box = h('div', { class: 'typ-box' }, h('div', { class: 'typ-text' }, spans), inp);
+    const hint = h('p', { class: 'typ-hint small' });
+    const stats = () => { const ok = spans.filter((s) => s.classList.contains('ok')).length, ms = Math.max(1000, (st.t1 || Date.now()) - (st.t0 || Date.now())); return { ok, keys: st.keys, err: st.err, ms, wpm: Math.round((ok / 5) / (ms / 60000)), acc: st.keys ? Math.round(((st.keys - st.err) / st.keys) * 100) : 0 }; };
+    const paint = () => { spans.forEach((s, i) => s.classList.toggle('cur', i === st.pos)); const ch = text[st.pos]; if (opt.kb) highlightKey(opt.kb, ch); hint.textContent = ch == null ? '' : 'Next: ' + (ch === ' ' ? 'space' : ch) + ' — ' + fingerTip(ch); };
+    const finish = () => { if (st.done) return; st.done = true; st.t1 = Date.now(); inp.blur(); if (opt.kb) highlightKey(opt.kb, null); opt.onDone(stats()); };
+    const typeCh = (c) => {
+      if (st.done || st.pos >= text.length) return;
+      if (!st.t0) { st.t0 = Date.now(); if (opt.onStart) opt.onStart(); }
+      st.keys++; const good = c === text[st.pos]; if (!good) st.err++;
+      spans[st.pos].classList.remove('ok', 'bad'); spans[st.pos].classList.add(good ? 'ok' : 'bad'); st.pos++; paint();
+      if (st.pos >= text.length) finish();
+    };
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Backspace') { e.preventDefault(); if (st.pos > 0 && !st.done) { st.pos--; spans[st.pos].classList.remove('ok', 'bad'); paint(); } } else if (e.key === 'Enter' || e.key === 'Tab') e.preventDefault(); });
+    inp.addEventListener('input', () => { const v = inp.value; inp.value = ''; for (const c of v) typeCh(c === '’' ? "'" : c); });
+    box.addEventListener('click', () => inp.focus());
+    paint();
+    return { el: h('div', { class: 'typ-wrap' }, box, hint), focus: () => inp.focus(), finish, stats, st };
+  }
+  function typCard(k) {
+    if (!typOn(k)) return null; const p = typProgress(k), g = typGoal(k);
+    return h('section', { class: 'card car-card' }, h('div', { class: 'card-head' }, h('h3', null, 'Typing'), h('span', { class: 'bonus-tag' }, 'Elective')),
+      h('div', { class: 'quest-row' }, h('span', { class: 'quest-e', 'aria-hidden': 'true' }, '⌨️'), h('div', null, h('b', null, p.done + ' of ' + p.total + ' lessons'), h('div', { class: 'small muted' }, p.best ? 'Best speed: ' + p.best.wpm + ' WPM · goal ' + g[0] + ' WPM' : 'Goal: ' + g[0] + ' words per minute at ' + g[1] + '% accuracy'))),
+      bar(Math.round((p.done / p.total) * 100), 'ela'), h('button', { class: 'btn primary sm', onclick: () => { S.typL = null; S.typRun = null; go('typing'); } }, 'Open Typing'));
+  }
+  function viewTyping() {
+    const k = kidById(S.who); if (!k) return viewPicker();
+    if (!Timer.on || Timer.on.kidId !== k.id || Timer.on.subj !== 'type') Timer.start(k.id, 'type');
+    const main = h('main', { class: 'wrap typing' }), T = typDoc(k.id), goal = typGoal(k), p = typProgress(k);
+    if (!typOn(k)) { main.appendChild(h('p', null, 'Typing is turned off. Ask your grown-up.')); return h('div', null, kidBar(), main); }
+    if (S.typL == null) {
+      main.appendChild(h('button', { class: 'btn ghost sm back', onclick: () => go('home') }, '← Dashboard'));
+      main.appendChild(h('header', { class: 'lit-head' }, h('p', { class: 'eyebrow' }, 'Elective'), h('h1', null, '⌨️ Typing'), h('p', { class: 'lede' }, 'Learn to type without looking at the keys. Each lesson adds a few new keys. Pass a lesson with ' + goal[1] + '% accuracy to unlock the next one.')));
+      main.appendChild(h('details', { class: 'card typ-posture' }, h('summary', null, 'How to sit and where to put your fingers'), h('ul', { class: 'points' }, TYP.posture.map((x) => h('li', null, x)))));
+      main.appendChild(h('section', { class: 'card typ-goal' }, h('div', null, h('h3', null, 'Speed check'), h('p', { class: 'small' }, 'Your ' + GRADE_NAME(k.grade) + ' goal: ' + goal[0] + ' words per minute with ' + goal[1] + '% accuracy.' + (p.best ? ' Your best: ' + p.best.wpm + ' WPM at ' + p.best.acc + '%.' : ''))),
+        h('button', { class: 'btn primary sm', onclick: () => { S.typL = 'test'; S.typRun = null; render(); } }, '1-minute speed check')));
+      main.appendChild(h('div', { class: 'car-prog' }, bar(Math.round((p.done / p.total) * 100), 'ela'), h('span', { class: 'small' }, p.done + ' of ' + p.total + ' lessons passed')));
+      main.appendChild(h('ol', { class: 'units' }, TYP.lessons.map((L, i) => {
+        const r = T.l[L.id], open = typOpen(k, i);
+        const st = r && r.ok ? ['mastered', 'Passed · ' + r.acc + '% · ' + r.wpm + ' WPM'] : !open ? ['new', '🔒 Pass the previous lesson first'] : r ? ['trying', 'Best ' + r.acc + '% accuracy'] : ['new', 'Not started'];
+        return h('li', { class: 'unit ' + st[0] }, h('button', { class: 'unit-btn', disabled: open ? null : true, onclick: () => { S.typL = i; S.typRun = null; render(); } }, h('span', { class: 'unit-n' }, 'Lesson ' + (i + 1)), h('span', { class: 'unit-t' }, L.t), h('span', { class: 'watched-tag' }), h('span', { class: 'pill ' + st[0] }, st[1])));
+      })));
+      return h('div', null, kidBar(), main);
+    }
+    main.appendChild(h('button', { class: 'btn ghost sm back', onclick: () => { S.typL = null; S.typRun = null; render(); } }, '← All typing lessons'));
+    const kb = keyboardEl();
+    if (S.typL === 'test') {
+      const run = S.typRun || (S.typRun = {});
+      main.appendChild(h('header', { class: 'lit-head' }, h('p', { class: 'eyebrow' }, 'Typing · Speed check'), h('h1', null, '1-minute speed check'), h('p', { class: 'lede' }, 'The clock starts when you type the first letter. Type as much as you can in one minute. Accuracy matters!')));
+      if (run.res) { main.appendChild(typResult(k, run.res, true)); return h('div', null, kidBar(), main); }
+      const band = TYP.tests[planBand(k.grade)] || TYP.tests[0], text = (band[T.t.length % band.length] + ' ').repeat(3).trim();
+      const clock = h('b', { class: 'typ-clock' }, '1:00');
+      let iv = null; const end = () => { clearInterval(iv); tb.finish(); };
+      const tb = typeBox(text, { kb, onStart: () => { const t0 = Date.now(); iv = setInterval(() => { const left = Math.max(0, 60 - Math.floor((Date.now() - t0) / 1000)); clock.textContent = '0:' + String(left).padStart(2, '0'); if (!document.body.contains(clock)) clearInterval(iv); if (left <= 0) end(); }, 250); },
+        onDone: (s) => { clearInterval(iv); const res = { wpm: s.wpm, acc: s.acc, at: Date.now() }; T.t.push(res); if (T.t.length > 40) T.t.shift(); saveDay(k.id); markAct(k.id, 'fun'); Timer.accrue(); Timer.flush(); checkBadges(k.id); run.res = res; render(); } });
+      main.appendChild(h('section', { class: 'card typ-stage' }, h('div', { class: 'typ-top' }, h('span', { class: 'small muted' }, 'Time left'), clock), tb.el, kb));
+      setTimeout(() => tb.focus(), 60);
+      return h('div', null, kidBar(), main);
+    }
+    const i = S.typL, L = TYP.lessons[i]; const run = S.typRun || (S.typRun = { line: 0, ok: 0, keys: 0, err: 0, ms: 0 });
+    main.appendChild(h('header', { class: 'lit-head' }, h('p', { class: 'eyebrow' }, 'Typing · Lesson ' + (i + 1) + ' of ' + TYP.lessons.length), h('h1', null, L.t), h('p', { class: 'lede' }, L.tip)));
+    if (run.res) { main.appendChild(typResult(k, run.res, false, i)); return h('div', null, kidBar(), main); }
+    const tb = typeBox(L.lines[run.line], { kb, onDone: (s) => {
+      run.ok += s.ok; run.keys += s.keys; run.err += s.err; run.ms += s.ms; run.line++;
+      if (run.line < L.lines.length) { render(); return; }
+      const acc = run.keys ? Math.round(((run.keys - run.err) / run.keys) * 100) : 0, wpm = Math.round((run.ok / 5) / (run.ms / 60000)), ok = acc >= goal[1];
+      const prev = T.l[L.id] || {}; T.l[L.id] = { ok: !!prev.ok || ok, acc: Math.max(prev.acc || 0, acc), wpm: Math.max(prev.wpm || 0, wpm), at: Date.now() };
+      saveDay(k.id); markAct(k.id, 'fun'); Timer.accrue(); Timer.flush(); checkBadges(k.id); run.res = { acc, wpm, ok }; render();
+    } });
+    main.appendChild(h('section', { class: 'card typ-stage' }, h('div', { class: 'typ-top' }, h('span', { class: 'small muted' }, 'Line ' + (run.line + 1) + ' of ' + L.lines.length), h('span', { class: 'small muted' }, 'Backspace fixes a mistake')), tb.el, kb));
+    setTimeout(() => tb.focus(), 60);
+    return h('div', null, kidBar(), main);
+  }
+  function typResult(k, res, test, i) {
+    const goal = typGoal(k), hitSpeed = res.wpm >= goal[0], hitAcc = res.acc >= goal[1];
+    const box = h('section', { class: 'card typ-result' + (test ? '' : res.ok ? ' pass' : ' retry') },
+      h('div', { class: 'typ-nums' }, h('div', null, h('b', null, res.wpm), h('span', null, 'words per minute')), h('div', null, h('b', null, res.acc + '%'), h('span', null, 'accuracy'))),
+      h('p', null, test ? (hitSpeed && hitAcc ? '🎉 You reached your ' + GRADE_NAME(k.grade) + ' goal!' : hitAcc ? 'Great accuracy! Keep practicing lessons and your speed will grow. Goal: ' + goal[0] + ' WPM.' : 'Slow down a little and aim for ' + goal[1] + '% accuracy first. Speed comes next.')
+        : res.ok ? '✓ Lesson passed! The next lesson is unlocked.' : 'Almost! You need ' + goal[1] + '% accuracy to pass. Go a little slower and keep your fingers on the home row.'));
+    const acts = h('div', { class: 'actions' }, h('button', { class: 'btn ' + (test || !res.ok ? 'primary' : 'ghost'), onclick: () => { S.typRun = null; render(); } }, test ? 'Try again' : res.ok ? 'Practice again' : 'Try again'));
+    if (!test && res.ok && i + 1 < TYP.lessons.length) acts.appendChild(h('button', { class: 'btn primary', onclick: () => { S.typL = i + 1; S.typRun = null; render(); } }, 'Next lesson →'));
+    acts.appendChild(h('button', { class: 'btn ghost', onclick: () => { S.typL = null; S.typRun = null; render(); } }, 'All lessons'));
+    box.appendChild(acts);
+    return box;
+  }
+
+  /* ─────────────── Elective rotation ─────────────── */
+  function electiveFor(k, dow) {
+    const code = !!codeProgress(k), typ = typOn(k), wkn = Math.floor(Date.parse(weekStart()) / 6048e5);
+    let x = { 1: 'type', 2: 'code', 3: 'type', 4: 'aifin', 5: 'type' }[dow] || 'type';
+    if (x === 'type' && !typ) x = code ? 'code' : 'aifin';
+    if (x === 'code' && !code) x = typ ? 'type' : 'aifin';
+    if (x === 'aifin') x = wkn % 2 ? 'ai' : 'fin';
+    return x;
+  }
+  const ELECT = {
+    type: ['Typing', () => { S.typL = null; S.typRun = null; go('typing'); }],
+    code: ['Code Lab', () => { S.codeL = null; go('code'); }],
+    ai: ['AI & Me', (k) => go('course', { g: k.grade, s: 'ai' })],
+    fin: ['Money Smart', (k) => go('course', { g: k.grade, s: 'fin' })],
+    read: ['A book', () => go('reading')],
+    span: ['More Spanish', () => { S.es = null; go('spanish'); }]
+  };
+  const electAvail = (k) => Object.keys(ELECT).filter((x) => (x !== 'type' || typOn(k)) && (x !== 'code' || codeProgress(k)));
+
+  /* ─────────────── Theme Weeks (unit studies) ─────────────── */
+  const TW = window.LH_THEMES || [];
+  const twOn = (k) => !!k && TW.length > 0 && (kidPlan(k.id).themes === true || (kidPlan(k.id).themes !== false && k.grade <= 5));
+  const twById = (id) => TW.find((t) => t.id === id);
+  function twTheme() {
+    const f = fam(), wk = weekStart(); f.tw = f.tw || {}; f.tw.pick = f.tw.pick || {};
+    let id = f.tw.pick[wk];
+    if (!id || !twById(id)) {
+      const used = Object.keys(f.tw.pick).sort().map((w) => f.tw.pick[w]);
+      const t = TW.find((x) => !used.includes(x.id)) || TW.slice().sort((a, b) => used.lastIndexOf(a.id) - used.lastIndexOf(b.id))[0];
+      id = t.id; f.tw.pick[wk] = id; saveFamily();
+    }
+    return twById(id);
+  }
+  const twKey = (th) => weekStart() + '|' + th.id;
+  const twPeek = (kidId, th) => ((dayDoc(kidId).tw || {})[twKey(th)]) || { d: {} };
+  function twRec(kidId, th) { const d = dayDoc(kidId); d.tw = d.tw || {}; return d.tw[twKey(th)] || (d.tw[twKey(th)] = { d: {} }); }
+  const twCount = (r) => Object.keys((r && r.d) || {}).length;
+  const twNext = (r) => { const i = [0, 1, 2, 3, 4].find((x) => !((r && r.d) || {})[x]); return i == null ? null : i; };
+  const twWeeksDone = (kidId) => Object.values(dayDoc(kidId).tw || {}).filter((r) => twCount(r) >= 5).length;
+  const ytSearch = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  const seededShuffle = (arr, seed) => { let x = 0; for (const c of seed) x = (x * 31 + c.charCodeAt(0)) >>> 0; return arr.map((v, i) => [((x ^ (i * 2654435761)) >>> 0) % 1000, v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]); };
+  function themeCard(k) {
+    if (!twOn(k)) return null; const th = twTheme(), r = twPeek(k.id, th), n = twCount(r);
+    return h('section', { class: 'card car-card tw-card' }, h('div', { class: 'card-head' }, h('h3', null, 'Theme week'), h('span', { class: 'small muted' }, n + ' of 5 days')),
+      h('div', { class: 'quest-row' }, h('span', { class: 'quest-e', 'aria-hidden': 'true' }, th.e), h('div', null, h('b', null, th.t), h('div', { class: 'small muted' }, th.blurb))),
+      bar(n * 20, th.s), h('button', { class: 'btn primary sm', onclick: () => { S.twDay = null; go('theme'); } }, n >= 5 ? 'Look back at this week' : 'Open theme week'));
+  }
+  function viewTheme() {
+    const k = kidById(S.who); if (!k) return viewPicker();
+    const th = twTheme(); if (!Timer.on || Timer.on.kidId !== k.id || Timer.on.subj !== th.s) Timer.start(k.id, th.s);
+    const main = h('main', { class: 'wrap theme-week' }), r = twPeek(k.id, th);
+    if (S.twDay == null) { const n = twNext(r); S.twDay = n == null ? 4 : n; }
+    const di = S.twDay;
+    main.appendChild(h('button', { class: 'btn ghost sm back', onclick: () => go('home') }, '← Dashboard'));
+    main.appendChild(h('header', { class: 'lit-head tw-head' }, h('p', { class: 'eyebrow' }, 'Theme week · ' + (th.s === 'sci' ? 'Science' : 'Social studies')), h('h1', null, h('span', { 'aria-hidden': 'true' }, th.e + ' '), th.t), h('p', { class: 'lede' }, th.blurb)));
+    main.appendChild(h('div', { class: 'tw-tabs', role: 'tablist' }, [0, 1, 2, 3, 4].map((i) => h('button', { type: 'button', role: 'tab', 'aria-selected': i === di ? 'true' : 'false', class: 'tw-tab' + (i === di ? ' on' : '') + (r.d[i] ? ' done' : ''), onclick: () => { S.twDay = i; render(); } },
+      h('b', null, (r.d[i] ? '✓ ' : '') + 'Day ' + (i + 1)), h('span', null, i < 4 ? th.days[i].t : 'Show what you know')))));
+    const finishDay = (i) => { const rec = twRec(k.id, th); rec.d[i] = Date.now(); saveDay(k.id); markAct(k.id, 'theme'); Timer.accrue(); Timer.flush(); checkBadges(k.id);
+      if (twCount(rec) >= 5) { confetti(); toast('Theme week complete! 🎉'); } else toast('Day ' + (i + 1) + ' done!'); const n = twNext(rec); S.twDay = n == null ? i : n; render(); };
+    if (di < 4) {
+      const d = th.days[di], older = k.grade >= 4;
+      main.appendChild(h('section', { class: 'card tw-step' }, h('h2', { class: 'mini' }, '📖 Read: ' + d.t), h('p', { class: 'tw-read' }, d.read),
+        older && d.deep ? h('div', { class: 'tw-deep' }, h('h3', { class: 'mini' }, 'Go deeper'), h('p', null, d.deep)) : null,
+        Player.synth ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => say(d.read + (older && d.deep ? ' ' + d.deep : ''), 0.92) }, icon('voice'), ' Read it to me') : null));
+      main.appendChild(h('section', { class: 'card tw-step' }, h('h2', { class: 'mini' }, '🎬 Watch'), h('p', { class: 'small' }, 'Watch one short video (under 10 minutes) with a grown-up. Good channels: SciShow Kids, Crash Course Kids, National Geographic Kids, PBS. A grown-up should pick the video.'),
+        h('a', { class: 'btn ghost sm', href: ytSearch(d.vid), target: '_blank', rel: 'noopener noreferrer' }, 'Find a video: ' + d.vid + ' ↗')));
+      main.appendChild(h('section', { class: 'card tw-step' }, h('h2', { class: 'mini' }, '✂️ Make: ' + d.make.t), h('h3', { class: 'mini' }, 'You need'), h('ul', { class: 'points' }, d.make.need.map((x) => h('li', null, x))), h('h3', { class: 'mini' }, 'Steps'), h('ol', { class: 'points' }, d.make.steps.map((x) => h('li', null, x)))));
+      main.appendChild(h('div', { class: 'actions tw-finish' }, r.d[di] ? h('span', { class: 'done-pill' }, '✓ Day ' + (di + 1) + ' done') : h('button', { class: 'btn primary', onclick: () => finishDay(di) }, 'I read, watched and made it! Finish Day ' + (di + 1) + ' ✓')));
+      return h('div', null, kidBar(), main);
+    }
+    const qz = r.quiz, ans = S.twAns && S.twAns.id === twKey(th) ? S.twAns : (S.twAns = { id: twKey(th), a: {} });
+    const qs = th.quiz.map((q) => ({ q: q[0], a: q[1], opts: seededShuffle(q.slice(1), q[0]) }));
+    const sec = h('section', { class: 'card tw-step tw-quiz' }, h('h2', { class: 'mini' }, '🧠 Show what you know'), h('p', { class: 'small' }, qz ? 'You scored ' + qz.score + '%. Here are the answers.' : 'Answer the questions about this week\'s theme, then check your answers.'));
+    qs.forEach((q, qi) => {
+      const fs = h('fieldset', { class: 'tw-q' }, h('legend', null, (qi + 1) + '. ' + q.q));
+      q.opts.forEach((o) => { const right = o === q.a, chosen = qz ? (qz.a || {})[qi] === o : ans.a[qi] === o;
+        fs.appendChild(h('label', { class: 'tw-opt' + (qz ? (right ? ' right' : chosen ? ' wrong' : '') : '') }, h('input', { type: 'radio', name: 'twq' + qi, value: o, disabled: qz ? true : null, checked: chosen ? true : null, onchange: () => { ans.a[qi] = o; } }), ' ' + o + (qz && right ? ' ✓' : ''))); });
+      sec.appendChild(fs);
+    });
+    if (!qz) sec.appendChild(h('button', { class: 'btn primary', onclick: () => {
+      if (Object.keys(ans.a).length < qs.length) { toast('Answer every question first.'); return; }
+      const right = qs.filter((q, qi) => ans.a[qi] === q.a).length; const rec = twRec(k.id, th); rec.quiz = { score: Math.round((right / qs.length) * 100), a: Object.assign({}, ans.a), at: Date.now() }; saveDay(k.id); render(); } }, 'Check my answers'));
+    main.appendChild(sec);
+    main.appendChild(h('section', { class: 'card tw-step' }, h('h2', { class: 'mini' }, '🎤 Show and tell'), h('p', null, 'Show your family your favorite thing you made this week. Tell them 3 facts you learned about ' + th.t.toLowerCase() + ' and one question you still wonder about.')));
+    main.appendChild(h('div', { class: 'actions tw-finish' }, r.d[4] ? h('span', { class: 'done-pill' }, '✓ Theme week finished') : h('button', { class: 'btn primary', disabled: qz ? null : true, onclick: () => finishDay(4) }, qz ? 'I did show and tell! Finish the week ✓' : 'Check your quiz answers first')));
+    return h('div', null, kidBar(), main);
+  }
+  function pElectives() {
+    const wrap = h('section', null);
+    const th = twTheme(), wk = weekStart(), f = fam();
+    const tbox = h('article', { class: 'card' }, h('h2', null, 'Theme weeks'),
+      h('p', { class: 'small' }, 'Each week is a science or social studies theme. Days 1–4: read, watch one short video, and make something hands-on. Day 5: a quick quiz and show-and-tell. Time counts toward science or social studies. On by default for grades 1–5.'),
+      h('p', { class: 'small muted' }, 'Videos open as a YouTube search, so please pick and preview the video with your child.'),
+      h('div', { class: 'grade-switch' }, h('label', { for: 'tw-pick' }, 'This week\'s theme'), h('select', { id: 'tw-pick', onchange: (e) => { f.tw.pick[wk] = e.target.value; saveFamily(); toast('This week\'s theme is now ' + twById(e.target.value).t + '.'); render(); } }, TW.map((t) => h('option', { value: t.id, selected: t.id === th.id ? true : null }, t.e + ' ' + t.t + (t.s === 'sci' ? ' (science)' : ' (social studies)'))))));
+    kids().forEach((k) => {
+      const on = twOn(k), r = twPeek(k.id, th);
+      tbox.appendChild(h('div', { class: 'code-kid' }, h('div', { class: 'card-head' }, h('h3', null, k.name + ' · ' + GRADE_NAME(k.grade)),
+        h('label', { class: 'check small' }, h('input', { type: 'checkbox', checked: on ? true : null, onchange: (e) => { k.plan = Object.assign(kidPlan(k.id), { themes: e.target.checked }); saveFamily(); render(); } }), ' Theme weeks')),
+        on ? h('p', { class: 'small' }, 'This week: ' + twCount(r) + ' of 5 days' + (r.quiz ? ' · quiz ' + r.quiz.score + '%' : '') + ' · ' + twWeeksDone(k.id) + ' theme week' + (twWeeksDone(k.id) === 1 ? '' : 's') + ' finished in all') : h('p', { class: 'small muted' }, 'Off')));
+    });
+    const past = Object.keys(f.tw.pick).filter((w) => w < wk).sort().reverse().slice(0, 8);
+    if (past.length) tbox.appendChild(h('details', null, h('summary', null, 'Past theme weeks'), h('ul', { class: 'points small' }, past.map((w) => { const t = twById(f.tw.pick[w]); return h('li', null, fmtDate(w) + ': ' + (t ? t.e + ' ' + t.t : '—') + ' · ' + kids().map((k) => k.name + ' ' + twCount((dayDoc(k.id).tw || {})[w + '|' + f.tw.pick[w]]) + '/5').join(', ')); }))));
+    wrap.appendChild(tbox);
+    const ybox = h('article', { class: 'card' }, h('h2', null, 'Typing & the elective rotation'),
+      h('p', { class: 'small' }, 'Every day\'s plan has one elective: Monday Typing · Tuesday Code Lab · Wednesday Typing · Thursday AI & Me or Money Smart (alternating weeks) · Friday Typing. Your child can choose another elective from the plan.'),
+      h('p', { class: 'small muted' }, 'Typing teaches touch typing from the home row up, with an on-screen keyboard that shows which finger to use. Goals by grade band: grades 1–2: 8 WPM, 3–5: 15 WPM, 6–8: 25 WPM, 9–12: 35 WPM. Time is logged as Keyboarding.'));
+    kids().forEach((k) => {
+      const on = typOn(k), p = on ? typProgress(k) : null;
+      ybox.appendChild(h('div', { class: 'code-kid' }, h('div', { class: 'card-head' }, h('h3', null, k.name),
+        h('label', { class: 'check small' }, h('input', { type: 'checkbox', checked: kidPlan(k.id).typing !== false ? true : null, onchange: (e) => { k.plan = Object.assign(kidPlan(k.id), { typing: e.target.checked }); saveFamily(); render(); } }), ' Typing')),
+        p ? h('p', { class: 'small' }, p.done + ' of ' + p.total + ' lessons passed' + (p.best ? ' · best speed ' + p.best.wpm + ' WPM at ' + p.best.acc + '% (goal ' + typGoal(k)[0] + ')' : ' · no speed check yet')) : h('p', { class: 'small muted' }, 'Off')));
+    });
+    wrap.appendChild(ybox);
+    return wrap;
   }
 
   function questProgress(kidId) { const a = questDoc(kidId).active; if (!a) return null; const q = questById(a.id); if (!q) return null; const done = q.steps.filter((s, i) => a.steps[i]).length; return { q, a, done, total: q.steps.length, next: q.steps.findIndex((s, i) => !a.steps[i]) }; }
