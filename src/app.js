@@ -63,7 +63,8 @@
     { id: 'hablo', n: '¡Hablo español!', d: 'Mastered every Spanish 2 lesson' },
     { id: 'wordday', n: 'Word wizard', d: 'Did 20 Words of the Day' },
     { id: 'typist', n: 'Keyboard pro', d: 'Passed 10 typing lessons' },
-    { id: 'themer', n: 'Theme explorer', d: 'Finished 3 theme weeks' }
+    { id: 'themer', n: 'Theme explorer', d: 'Finished 3 theme weeks' },
+    { id: 'robloxer', n: 'Game maker', d: 'Finished a Roblox Studio track' }
   ];
 
   /* ─────────────── tiny helpers ─────────────── */
@@ -291,6 +292,7 @@
     { const cd = dd.code || {}, L = window.LH_CODE || { blocks: [], python: [] }; const nb = L.blocks.filter((x) => { const r = (cd.b || {})[x.id]; return r && r.best >= pass && (r.un || r.cdo); }).length; const np = L.python.filter((x) => x.ex.every((e) => (((cd.p || {})[x.id] || {})[e.id] || {}).ok)).length; earn('coder', nb + np >= 5); }
     earn('trades', Object.values(dd.car || {}).some((t) => t && t.done));
     earn('wordday', ((lit.wod || {}).n || 0) >= 20); earn('typist', Object.values((dd.typ || {}).l || {}).filter((x) => x && x.ok).length >= 10); earn('themer', twWeeksDone(kidId) >= 3);
+    { const kk = kidById(kidId), rp = kk ? rbxProgress(kk) : null; earn('robloxer', !!(rp && rp.complete)); }
     earn('weekly', Object.values(dd.weeks || {}).filter((w) => w.quiz && w.quiz.first.score >= 80).length >= 4);
     if (got.length) { saveKid(kidId); got.forEach((id) => { toast('Badge earned: ' + BADGES.find((b) => b.id === id).n, 'badge'); THEMES.filter((t) => t.b === id).forEach((t) => toast('New background unlocked: ' + t.n + '! Pick it in My themes.', 'badge')); }); }
   }
@@ -341,7 +343,7 @@
     const root = $('#app'); root.innerHTML = '';
     const scr = {
       loading: viewLoading, auth: viewAuth, setup: viewSetup, picker: viewPicker, pin: viewPin,
-      home: viewKidHome, course: viewCourse, lesson: viewLesson, quiz: viewQuiz, result: viewResult, parent: viewParent, spell: viewSpell, reading: viewReading, journal: viewJournal, spanish: viewSpanish, mq: viewMQ, conundrum: viewConundrum, quest: viewQuest, career: viewCareer, code: viewCode, typing: viewTyping, theme: viewTheme
+      home: viewKidHome, course: viewCourse, lesson: viewLesson, quiz: viewQuiz, result: viewResult, parent: viewParent, spell: viewSpell, reading: viewReading, journal: viewJournal, spanish: viewSpanish, mq: viewMQ, conundrum: viewConundrum, quest: viewQuest, career: viewCareer, code: viewCode, typing: viewTyping, theme: viewTheme, roblox: viewRoblox
     }[S.screen] || viewPicker;
     if (S.who) Player.applyKid(S.who);
     root.appendChild(scr());
@@ -2021,6 +2023,7 @@
     const main = h('main', { class: 'wrap quiz' });
     if (M.done && M.kind === 'wq') { main.appendChild(wqResult(k, M)); return h('div', null, kidBar(), main); }
     if (M.done && M.kind === 'code') { main.appendChild(codeResult(k, M)); return h('div', null, kidBar(), main); }
+    if (M.done && M.kind === 'rbx') { main.appendChild(rbxResult(k, M)); return h('div', null, kidBar(), main); }
     if (M.done && M.kind === 'car') { main.appendChild(carResult(k, M)); return h('div', null, kidBar(), main); }
     if (M.done) {
       const weak = Object.entries(M.per).filter(([key, [r, t]]) => r < Math.ceil(t * 0.67)).map(([key]) => unitOf(key));
@@ -2037,11 +2040,11 @@
       return h('button', { class: cls, disabled: answered ? true : null, onclick: () => { M.picked = n; markSeen(S.who, item); const ok = ch === item.a; item.ok = ok; if (ok) M.right++; const p = M.per[item.key] || (M.per[item.key] = [0, 0]); p[1]++; if (ok) p[0]++; render(); } }, h('span', { class: 'letter' }, 'ABCD'[n]), h('span', null, ch));
     }));
     const ok = answered && item.choices[M.picked] === item.a;
-    main.appendChild(h('div', { class: 'quiz-head' }, h('p', { class: 'eyebrow' }, (M.kind === 'wq' ? 'Weekly quiz' : M.kind === 'car' ? 'Career Paths' : M.kind === 'code' ? 'Code Lab' : M.kind === 'chal' ? 'Daily challenge' : 'Warm-up') + ' · ' + item.from), h('div', { class: 'q-progress' }, 'Question ' + (M.at + 1) + ' of ' + M.qs.length), bar(Math.round((M.at / M.qs.length) * 100), 'sci')));
+    main.appendChild(h('div', { class: 'quiz-head' }, h('p', { class: 'eyebrow' }, (M.kind === 'wq' ? 'Weekly quiz' : M.kind === 'car' ? 'Career Paths' : M.kind === 'code' ? 'Code Lab' : M.kind === 'rbx' ? 'Roblox Studio' : M.kind === 'chal' ? 'Daily challenge' : 'Warm-up') + ' · ' + item.from), h('div', { class: 'q-progress' }, 'Question ' + (M.at + 1) + ' of ' + M.qs.length), bar(Math.round((M.at / M.qs.length) * 100), 'sci')));
     const hear = (item.sayText || item.esSay) && Player.synth ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => (item.esSay ? sayEs(item.esSay) : say(item.sayText, 0.85)) }, icon('voice'), item.esSay ? ' Escuchar' : ' Hear the sentence') : null;
     main.appendChild(h('section', { class: 'q-card' }, h('h1', { class: 'q-text' }, item.q), pic(item.v), item.esIt ? h('div', { class: 'wq-es' }, esPic(item.esIt, true)) : null, hear, choices,
       answered ? h('div', { class: 'feedback ' + (ok ? 'ok' : 'no'), role: 'status' }, lumi(ok ? 'cheer' : 'oops', ok ? pick(CHEER) : 'Not quite. The answer is ' + item.a + '.')) : null,
-      h('div', { class: 'q-actions' }, h('button', { class: 'btn ghost sm', onclick: () => { S.mq = null; go('home'); } }, 'Leave'), answered ? h('button', { class: 'btn primary', onclick: () => { if (M.at < M.qs.length - 1) { M.at++; M.picked = null; render(); } else if (M.kind === 'wq') finishWQ(k); else if (M.kind === 'car') finishCar(k); else if (M.kind === 'code') finishCode(k); else finishMQ(k); } }, M.at < M.qs.length - 1 ? 'Next question' : 'See my score') : null)));
+      h('div', { class: 'q-actions' }, h('button', { class: 'btn ghost sm', onclick: () => { S.mq = null; go('home'); } }, 'Leave'), answered ? h('button', { class: 'btn primary', onclick: () => { if (M.at < M.qs.length - 1) { M.at++; M.picked = null; render(); } else if (M.kind === 'wq') finishWQ(k); else if (M.kind === 'car') finishCar(k); else if (M.kind === 'code') finishCode(k); else if (M.kind === 'rbx') finishRbx(k); else finishMQ(k); } }, M.at < M.qs.length - 1 ? 'Next question' : 'See my score') : null)));
     return h('div', null, kidBar(), main);
   }
 
@@ -2391,7 +2394,8 @@
     const p = codeProgress(k); if (!p) return null;
     return h('section', { class: 'card car-card' }, h('div', { class: 'card-head' }, h('h3', null, 'Code Lab'), h('span', { class: 'bonus-tag' }, 'Bonus')),
       h('div', { class: 'quest-row' }, h('span', { class: 'quest-e', 'aria-hidden': 'true' }, p.t === 'blocks' ? '🧩' : '🐍'), h('div', null, h('b', null, p.t === 'blocks' ? 'Coding with blocks' : 'Python'), h('div', { class: 'small muted' }, p.complete ? 'Track complete! 🏅' : p.done + ' of ' + p.total + ' lessons done'))),
-      bar(Math.round((p.done / p.total) * 100), 'ai'), h('button', { class: 'btn primary sm', onclick: () => { S.codeL = null; go('code'); } }, 'Open Code Lab'));
+      bar(Math.round((p.done / p.total) * 100), 'ai'), h('div', { class: 'actions' }, h('button', { class: 'btn primary sm', onclick: () => { S.codeL = null; go('code'); } }, 'Open Code Lab'),
+        rbxProgress(k) ? h('button', { class: 'btn ghost sm', onclick: () => { S.rbxL = null; go('roblox'); } }, (rbxTrack(k) === 'builder' ? '🧱' : '🟥') + ' Roblox Studio') : null));
   }
 
   /* Python engine */
@@ -2489,12 +2493,13 @@
     const k = kidById(S.who); if (!k) return viewPicker();
     if (!Timer.on || Timer.on.kidId !== k.id || Timer.on.subj !== 'code') Timer.start(k.id, 'code');
     const p = codeProgress(k), main = h('main', { class: 'wrap career code-lab' });
-    if (!p) { main.appendChild(h('p', null, 'Code Lab is turned off. Ask your grown-up.')); return h('div', null, kidBar(), main); }
+    if (!p) { const rc = rbxCard(k); main.appendChild(h('button', { class: 'btn ghost sm back', onclick: () => go('home') }, '← Dashboard')); main.appendChild(rc || h('p', null, 'Code Lab is turned off. Ask your grown-up.')); return h('div', null, kidBar(), main); }
     const blocks = p.t === 'blocks';
     if (S.codeL == null) {
       main.appendChild(h('button', { class: 'btn ghost sm back', onclick: () => go('home') }, '← Dashboard'));
       main.appendChild(h('header', { class: 'lit-head' }, h('p', { class: 'eyebrow' }, 'Code Lab · Bonus'), h('h1', null, blocks ? '🧩 Coding with blocks' : '🐍 Python'),
         h('p', { class: 'lede' }, blocks ? 'Learn to think like a coder with games at home and puzzles on Code.org.' : 'Write real Python code right here. Run it, check it, and build your own programs.')));
+      { const rc = rbxCard(k); if (rc) main.appendChild(rc); }
       main.appendChild(h('div', { class: 'car-prog' }, bar(Math.round((p.done / p.total) * 100), 'ai'), h('span', { class: 'small' }, p.done + ' of ' + p.total + ' lessons complete')));
       main.appendChild(h('ol', { class: 'units' }, p.list.map((L, i) => { const open = codeUnlocked(k, p.t, i), done = blocks ? bDone(codeDoc(k.id).b[L.id]) : pDone(k.id, L);
         const nOk = blocks ? 0 : L.ex.filter((x) => ((codeDoc(k.id).p[L.id] || {})[x.id] || {}).ok).length;
@@ -2559,18 +2564,97 @@
       h('div', { class: 'actions' }, h('button', { class: 'btn primary', onclick: () => { S.mq = null; S.codeL = M.li; go('code'); } }, 'Back to the lesson'),
         res.pass && nxt != null ? h('button', { class: 'btn ghost', onclick: () => { S.mq = null; S.codeL = nxt; go('code'); } }, 'Next: ' + CODE.blocks[nxt].t) : null));
   }
+  function rbxSel(k) {
+    const cur = kidPlan(k.id).rbx || 'auto', rp = rbxProgress(k);
+    const sel = h('select', { 'aria-label': 'Roblox Studio track for ' + k.name, onchange: (e) => { k.plan = Object.assign(kidPlan(k.id), { rbx: e.target.value === 'auto' ? undefined : e.target.value }); saveFamily(); render(); } },
+      [['auto', 'By grade (' + (k.grade <= 5 ? 'Builder' : 'Scripting') + ')'], ['builder', 'Builder (no code)'], ['scripter', 'Scripting (Luau)'], ['off', 'Off']].map(([v, n]) => h('option', { value: v, selected: cur === v ? true : null }, n)));
+    return h('div', { class: 'rbx-parent' }, h('label', { class: 'small' }, 'Roblox Studio: '), sel, rp ? h('span', { class: 'small muted' }, ' ' + rp.done + ' of ' + rp.total + ' missions') : null);
+  }
   function pCode() {
     const box = h('article', { class: 'card' }, h('h2', null, 'Code Lab (bonus)'),
-      h('p', { class: 'small' }, 'Blocks (grades 1–5): coding games at home plus Code.org\'s free Course B. Python (grades 6–12): real code that runs inside Lantern with automatic checking; Lumi can give hints without writing the answer. A Chromebook works for both; a physical keyboard helps for Python.'),
+      h('p', { class: 'small' }, 'Roblox Studio (needs a Windows or Mac computer): Builder missions with no code for younger learners, and Luau scripting missions for older learners; each mission is checked off after building it in Studio plus a quick check. Blocks (grades 1–5): coding games at home plus Code.org\'s free Course B. Python (grades 6–12): real code that runs inside Lantern with automatic checking; Lumi can give hints without writing the answer. A Chromebook works for both; a physical keyboard helps for Python.'),
       h('p', { class: 'small muted' }, 'It is bonus work: it adds badges and hours but never lowers grade completion. A high school learner who finishes the Python track gets "Introduction to Programming (Python)" on the transcript for 0.5 credit.'));
     kids().forEach((k) => {
       const p = codeProgress(k), cur = kidPlan(k.id).code || 'auto';
       const sel = h('select', { 'aria-label': 'Code Lab track for ' + k.name, onchange: (e) => { k.plan = Object.assign(kidPlan(k.id), { code: e.target.value === 'auto' ? undefined : e.target.value }); saveFamily(); render(); } },
         [['auto', 'By grade (' + (k.grade <= 5 ? 'Blocks' : 'Python') + ')'], ['blocks', 'Blocks'], ['python', 'Python'], ['off', 'Off']].map(([v, n]) => h('option', { value: v, selected: cur === v ? true : null }, n)));
       box.appendChild(h('div', { class: 'code-kid' }, h('div', { class: 'card-head' }, h('h3', null, k.name), sel),
+        rbxSel(k),
         !p ? h('p', { class: 'small muted' }, 'Off') : h('p', { class: 'small' }, (p.t === 'blocks' ? '🧩 Blocks' : '🐍 Python') + ' · ' + p.done + ' of ' + p.total + ' lessons complete' + (p.done < p.total ? ' · next: ' + (p.list.find((L) => !(p.t === 'blocks' ? bDone(codeDoc(k.id).b[L.id]) : pDone(k.id, L))) || {}).t : ''))));
     });
     return box;
+  }
+
+  /* ─────────────── Code Lab: Roblox Studio track (bonus) ───────────────
+     day-{kidId}.code.r = { missionId: { built, best, last, tries, at, done } } */
+  const RBX = window.LH_ROBLOX || { builder: [], scripter: [], safety: [] };
+  const rbxTrack = (k) => { const v = kidPlan(k.id).rbx; return v === 'off' || v === false ? null : v === 'builder' || v === 'scripter' ? v : k.grade <= 5 ? 'builder' : 'scripter'; };
+  const rbxDoc = (kidId) => { const c = codeDoc(kidId); c.r = c.r || {}; return c.r; };
+  const rbxDone = (r) => !!(r && r.built && (r.best || 0) >= settings().passMark);
+  function rbxProgress(k) {
+    const t = rbxTrack(k); if (!t || !(RBX[t] || []).length) return null; const list = RBX[t];
+    const done = list.filter((L) => rbxDone(rbxDoc(k.id)[L.id])).length;
+    return { t, list, done, total: list.length, complete: done === list.length };
+  }
+  const rbxOpen = (k, list, i) => i === 0 || rbxDone(rbxDoc(k.id)[list[i - 1].id]);
+  function viewRoblox() {
+    const k = kidById(S.who); if (!k) return viewPicker();
+    if (!Timer.on || Timer.on.kidId !== k.id || Timer.on.subj !== 'code') Timer.start(k.id, 'code');
+    const p = rbxProgress(k), main = h('main', { class: 'wrap career code-lab rbx' });
+    if (!p) { main.appendChild(h('p', null, 'Roblox Studio is turned off. Ask your grown-up.')); return h('div', null, kidBar(), main); }
+    const builder = p.t === 'builder', R = rbxDoc(k.id);
+    if (S.rbxL == null) {
+      main.appendChild(h('button', { class: 'btn ghost sm back', onclick: () => { S.codeL = null; go('code'); } }, '← Code Lab'));
+      main.appendChild(h('header', { class: 'lit-head' }, h('p', { class: 'eyebrow' }, 'Code Lab · Roblox Studio'), h('h1', null, builder ? '🧱 Roblox Builder' : '🟥 Roblox Scripting with Luau'),
+        h('p', { class: 'lede' }, builder ? 'Build your own Roblox worlds: blocks, colors, an obstacle course, mountains and lakes. No typing code needed yet!' : 'Write real Luau code in Roblox Studio: make lava, coins, doors, moving platforms and a leaderboard, then build your own obby game.')));
+      main.appendChild(h('section', { class: 'card rbx-note' }, h('h3', null, '💻 You need a Windows or Mac computer'), h('p', { class: 'small' }, 'Roblox Studio is free but does not run on a Chromebook. Do each mission on the computer, then come back here to check it off and take the quick check.'),
+        h('details', null, h('summary', null, 'Safety rules for Roblox'), h('ul', { class: 'points small' }, RBX.safety.map((x) => h('li', null, x)))),
+        h('div', { class: 'actions' }, h('a', { class: 'btn ghost sm', href: RBX.studio, target: '_blank', rel: 'noopener noreferrer' }, 'Get Roblox Studio ↗'), h('a', { class: 'btn ghost sm', href: RBX.docs, target: '_blank', rel: 'noopener noreferrer' }, 'Roblox Creator Docs ↗'))));
+      main.appendChild(h('div', { class: 'car-prog' }, bar(Math.round((p.done / p.total) * 100), 'ai'), h('span', { class: 'small' }, p.done + ' of ' + p.total + ' missions complete')));
+      main.appendChild(h('ol', { class: 'units' }, p.list.map((L, i) => {
+        const r = R[L.id] || {}, open = rbxOpen(k, p.list, i), done = rbxDone(r);
+        const st = done ? ['mastered', 'Complete'] : !open ? ['new', '🔒 Finish the previous mission first'] : r.built || r.best != null ? ['trying', (r.built ? 'Built ✓' : 'Not built yet') + (r.best != null ? ' · check ' + r.best + '%' : '')] : ['new', 'Not started'];
+        return h('li', { class: 'unit ' + st[0] }, h('button', { class: 'unit-btn', disabled: open ? null : true, onclick: () => { S.rbxL = i; render(); } }, h('span', { class: 'unit-n' }, 'Mission ' + (i + 1)), h('span', { class: 'unit-t' }, L.t), h('span', { class: 'watched-tag' }), h('span', { class: 'pill ' + st[0] }, st[1])));
+      })));
+      return h('div', null, kidBar(), main);
+    }
+    const i = S.rbxL, L = p.list[i], r = R[L.id] || (R[L.id] = {});
+    main.appendChild(h('button', { class: 'btn ghost sm back', onclick: () => { S.rbxL = null; render(); } }, '← All missions'));
+    main.appendChild(h('header', { class: 'lit-head' }, h('p', { class: 'eyebrow' }, (builder ? '🧱 Roblox Builder' : '🟥 Roblox Scripting') + ' · Mission ' + (i + 1) + ' of ' + p.total), h('h1', null, L.t)));
+    main.appendChild(h('section', { class: 'card car-step' }, h('h2', { class: 'mini' }, 'Big ideas'), h('ul', { class: 'points' }, L.l.map((x) => h('li', null, x))), Player.synth ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => say(L.l.join(' '), 0.95) }, icon('voice'), ' Read it to me') : null));
+    main.appendChild(h('section', { class: 'card car-step' }, h('h2', { class: 'mini' }, '🛠️ Do it in Roblox Studio'), h('ol', { class: 'points' }, L.steps.map((x) => h('li', null, x)))));
+    if (L.code) {
+      const copy = h('button', { type: 'button', class: 'btn ghost sm', onclick: () => { try { navigator.clipboard.writeText(L.code).then(() => toast('Code copied. Typing it yourself helps you learn even more!')); } catch (e) { toast('Select the code and copy it.'); } } }, 'Copy code');
+      main.appendChild(h('section', { class: 'card car-step' }, h('h2', { class: 'mini' }, '⌨️ The code (Luau)'), h('p', { class: 'small' }, 'Type it into your Script in Studio. Typing it yourself, instead of pasting, helps you learn it. Indents use the Tab key.'),
+        h('pre', { class: 'code-ed rbx-code' }, L.code), h('div', { class: 'actions' }, copy)));
+    }
+    if (L.ch) main.appendChild(h('section', { class: 'card car-step' }, h('h2', { class: 'mini' }, '⭐ Challenge (optional)'), h('p', null, L.ch)));
+    main.appendChild(h('section', { class: 'card car-step' }, h('h2', { class: 'mini' }, 'Check it off'),
+      h('div', { class: 'actions' }, r.built ? h('span', { class: 'done-pill' }, '✓ Built in Studio') : h('button', { class: 'btn primary sm', onclick: () => { r.built = Date.now(); if (rbxDone(r) && !r.done) r.done = Date.now(); markAct(k.id, 'fun'); saveDay(k.id); checkBadges(k.id); render(); } }, 'I built it in Studio ✓')),
+      h('p', { class: 'small' }, (r.best != null ? 'Quick check best: ' + r.best + '%. ' : '') + 'Build it and score ' + settings().passMark + '% on the quick check to unlock the next mission.'),
+      h('button', { class: 'btn ' + (r.best != null ? 'ghost' : 'primary') + ' sm', onclick: () => { const qs = buildQuestions({ q: L.q }, k.id, 5).map((q) => Object.assign(q, { key: 'rbx:' + L.id, from: 'Roblox · ' + L.t })); S.mq = { kind: 'rbx', qs, at: 0, right: 0, picked: null, per: {}, li: i, t: p.t }; go('mq'); } }, r.best != null ? 'Take the quick check again' : 'Start the quick check')));
+    const nxt = i + 1 < p.total && rbxOpen(k, p.list, i + 1) ? i + 1 : null;
+    main.appendChild(h('nav', { class: 'lesson-nav' }, i > 0 ? h('button', { class: 'btn ghost sm', onclick: () => { S.rbxL = i - 1; render(); } }, '← Previous mission') : h('span'), nxt != null ? h('button', { class: 'btn primary sm', onclick: () => { S.rbxL = nxt; render(); } }, 'Next mission →') : h('span')));
+    return h('div', null, kidBar(), main);
+  }
+  function finishRbx(k) {
+    const M = S.mq, L = RBX[M.t][M.li], r = rbxDoc(k.id)[L.id] || (rbxDoc(k.id)[L.id] = {}), score = Math.round((M.right / M.qs.length) * 100);
+    Object.assign(r, { best: Math.max(score, r.best || 0), last: score, tries: (r.tries || 0) + 1, at: Date.now() }); if (!r.done && rbxDone(r)) r.done = Date.now();
+    markAct(k.id, 'fun'); saveDay(k.id); Timer.accrue(); Timer.flush(); checkBadges(k.id);
+    M.done = true; M.res = { score, pass: score >= settings().passMark, built: !!r.built }; if (M.res.pass) setTimeout(confetti, 50); render();
+  }
+  function rbxResult(k, M) {
+    const res = M.res, list = RBX[M.t], nxt = M.li + 1 < list.length ? M.li + 1 : null;
+    return h('section', { class: 'result-card ' + (res.pass ? 'pass' : 'retry') }, ring(res.score, M.right + ' of ' + M.qs.length, 'lg'),
+      lumi(res.pass ? 'cheer' : 'think', res.pass ? (res.built ? 'Mission complete, game maker!' : 'Great! Now build it in Studio and check it off.') : 'Look at the big ideas again and try once more.'), h('h1', null, res.pass ? 'Quick check passed' : 'Almost there'),
+      h('div', { class: 'actions' }, h('button', { class: 'btn primary', onclick: () => { S.mq = null; S.rbxL = M.li; go('roblox'); } }, 'Back to the mission'),
+        res.pass && res.built && nxt != null ? h('button', { class: 'btn ghost', onclick: () => { S.mq = null; S.rbxL = nxt; go('roblox'); } }, 'Next: ' + list[nxt].t) : null));
+  }
+  function rbxCard(k) {
+    const p = rbxProgress(k); if (!p) return null;
+    return h('section', { class: 'card rbx-entry' }, h('div', { class: 'quest-row' }, h('span', { class: 'quest-e', 'aria-hidden': 'true' }, p.t === 'builder' ? '🧱' : '🟥'),
+      h('div', null, h('b', null, p.t === 'builder' ? 'Roblox Builder' : 'Roblox Scripting (Luau)'), h('div', { class: 'small muted' }, p.complete ? 'Track complete! 🏅' : p.done + ' of ' + p.total + ' missions · needs a Windows or Mac computer'))),
+      bar(Math.round((p.done / p.total) * 100), 'ai'), h('button', { class: 'btn primary sm', onclick: () => { S.rbxL = null; go('roblox'); } }, 'Open Roblox Studio missions'));
   }
 
   /* ─────────────── Word of the Day (one new spelling word a day) ─────────────── */
@@ -2632,7 +2716,7 @@
   const typDoc = (kidId) => { const d = dayDoc(kidId); d.typ = d.typ || {}; d.typ.l = d.typ.l || {}; d.typ.t = d.typ.t || []; return d.typ; };
   const typGoal = (k) => TYP.goals[planBand(k.grade)] || TYP.goals[0];
   const typPassed = (kidId, L) => !!(typDoc(kidId).l[L.id] || {}).ok;
-  const typOpen = (k, i) => i === 0 || settings().freeRoam || typPassed(k.id, TYP.lessons[i - 1]);
+  const typOpen = (k, i) => i === 0 || typPassed(k.id, TYP.lessons[i - 1]);
   function typProgress(k) {
     const T = typDoc(k.id), done = TYP.lessons.filter((L) => typPassed(k.id, L)).length;
     const best = T.t.reduce((a, t) => (!a || t.wpm > a.wpm ? t : a), null);
@@ -2766,9 +2850,10 @@
     ai: ['AI & Me', (k) => go('course', { g: k.grade, s: 'ai' })],
     fin: ['Money Smart', (k) => go('course', { g: k.grade, s: 'fin' })],
     read: ['A book', () => go('reading')],
-    span: ['More Spanish', () => { S.es = null; go('spanish'); }]
+    span: ['More Spanish', () => { S.es = null; go('spanish'); }],
+    rbx: ['Roblox Studio', () => { S.rbxL = null; go('roblox'); }]
   };
-  const electAvail = (k) => Object.keys(ELECT).filter((x) => (x !== 'type' || typOn(k)) && (x !== 'code' || codeProgress(k)));
+  const electAvail = (k) => Object.keys(ELECT).filter((x) => (x !== 'type' || typOn(k)) && (x !== 'code' || codeProgress(k)) && (x !== 'rbx' || rbxProgress(k)));
 
   /* ─────────────── Theme Weeks (unit studies) ─────────────── */
   const TW = window.LH_THEMES || [];
